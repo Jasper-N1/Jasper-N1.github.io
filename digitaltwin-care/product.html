@@ -38,11 +38,19 @@ h1 em { color: var(--product-accent); font-style: normal; }
 .hero-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: .65rem 1rem; border: 1px solid var(--product-accent); border-radius: 6px; color: var(--product-accent); font-weight: 600; text-decoration: none; }
 .hero-actions .primary { background: var(--product-accent); color: #fff; }
 .hero-actions a:hover { box-shadow: 0 0 0 2px #006d9925; }
-.hero-stage { margin-block: clamp(36px, 5vw, 87px) 0; }
-.hero-stage .window-bar { justify-content: space-between; }
+.hero-stage { margin-block: clamp(36px, 5vw, 87px) 0; scroll-margin-top: calc(var(--bar) + 12px); }
+.hero-stage .window-bar { justify-content: space-between; flex-wrap: wrap; }
 .hero-stage .window-bar::before { content: none; }
-.hero-motion { padding: .15rem .4rem; border: 1px solid #a8c3c9; border-radius: 5px; background: #fff; color: var(--product-accent); font: 500 .8rem var(--sans); cursor: pointer; }
-.hero-motion:hover { background: #eaf1f0; }
+.workspace-controls { display: flex; flex-wrap: wrap; gap: 5px; }
+.workspace-view[aria-pressed=true] { background: #dceef3; border-color: #007da7; }
+.workspace-view:focus-visible { outline: 2px solid var(--product-accent); outline-offset: 3px; }
+.workspace-dashboard { text-align: left; padding: clamp(14px, 3vw, 36px); background: #fff; }
+.workspace-dashboard > header { margin-bottom: 1rem; }
+.workspace-dashboard > header h2 { font-size: clamp(1.7rem, 3vw, 2.7rem); }
+.workspace-dashboard > header p { margin: .3rem 0 0; color: var(--product-muted); }
+.hero-demo[hidden], .workspace-dashboard[hidden] { display: none; }
+.hero-motion, .workspace-view { padding: .15rem .4rem; border: 1px solid #a8c3c9; border-radius: 5px; background: #fff; color: var(--product-accent); font: 500 .8rem var(--sans); cursor: pointer; }
+.hero-motion:hover, .workspace-view:hover { background: #eaf1f0; }
 .hero-motion:focus-visible { outline: 2px solid var(--product-accent); outline-offset: 3px; }
 .hero-demo { display: block; width: 100%; height: auto; aspect-ratio: 2; background: #fff; }
 .product-window { overflow: hidden; margin: 0; border: 1px solid #b9cdd0; border-radius: 9px; background: #fff; box-shadow: 0 12px 28px #304b551a; }
@@ -100,8 +108,7 @@ h1 em { color: var(--product-accent); font-style: normal; }
   .signup-intro { padding: 24px; }
   .signup-benefits { padding: 16px 24px 20px; }
 }
-.visualisation-dashboard-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .45rem 1rem; margin-bottom: .65rem; }
-.visualisation-dashboard-head a { color: var(--product-accent); text-underline-offset: 3px; }
+.visualisation-dashboard-link { display: inline-block; margin-top: .8rem; color: var(--product-accent); text-underline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -126,13 +133,41 @@ h1 em { color: var(--product-accent); font-style: normal; }
         <a class="primary" href="index.html#s6">Build my free twin</a>
       </div>
     </div>
-    <div class="hero-stage">
+    <div class="hero-stage" id="sample-workspace">
       <figure class="product-window">
         <figcaption class="window-bar">
           <span>Digital Twin · Sample workspace</span>
-          <button class="hero-motion" type="button" hidden>Pause animation</button>
+          <div class="workspace-controls" role="group" aria-label="Sample workspace views">
+            <button class="workspace-view" type="button" aria-controls="workspace-demo" aria-pressed="true" hidden>Demo</button>
+            <button class="workspace-view" type="button" aria-controls="workspace-dashboard" aria-pressed="false" hidden>Dashboard</button>
+            <button class="hero-motion" type="button" hidden>Pause animation</button>
+          </div>
         </figcaption>
-        <video class="hero-demo" width="2160" height="1080" muted loop playsinline preload="none" poster="product-previews/chat-start.webp" data-src="product-previews/chat-workflow.mp4?v=2" aria-label="Demo of asking a health question, receiving an answer and opening the evidence panel."></video>
+        <video id="workspace-demo" class="hero-demo" width="2160" height="1080" muted loop playsinline preload="none" poster="product-previews/chat-start.webp" data-src="product-previews/chat-workflow.mp4?v=3" aria-label="Demo of asking a health question, opening the evidence, and exploring Jasper’s health dashboard."></video>
+        <section class="workspace-dashboard" id="workspace-dashboard" aria-labelledby="workspace-dashboard-title" hidden>
+          <header>
+            <h2 id="workspace-dashboard-title">Health at a glance</h2>
+            <p>Jasper’s example lab results, weight and wearable readings.</p>
+          </header>
+            <div class="health-dashboard" data-health-dashboard>
+              <div class="dashboard-metrics" aria-label="Choose a health metric">
+                <div class="metric-group dashboard-recorded"><h2>Lab results &amp; weight</h2></div>
+                <div class="metric-group dashboard-wearables"><h2>Wearable signals · Simulated</h2></div>
+              </div>
+              <div class="dashboard-trend">
+                <header>
+                  <div><h2>Trend</h2><p class="dashboard-status"></p></div>
+                  <output class="dashboard-reading" aria-live="polite"></output>
+                </header>
+                <div class="dashboard-chart"></div>
+                <div class="dashboard-controls">
+                  <label>Reading date<select class="dashboard-dates"></select></label>
+                  <a class="dashboard-source" href="examples.html#health-summary">View source in Examples</a>
+                </div>
+              </div>
+              <noscript><p><a href="examples.html#health-summary">See the readings on the Examples page</a>.</p></noscript>
+            </div>
+        </section>
       </figure>
     </div>
   </header>
@@ -181,28 +216,11 @@ h1 em { color: var(--product-accent); font-style: normal; }
             <p>Compare results over time and open the readings that make up a trend.</p>
           </div>
           <div class="feature-stage">
-            <div class="visualisation-dashboard-head">
-              <strong>Jasper’s example dashboard</strong>
-              <a href="dashboard.html">Open full dashboard</a>
-            </div>
-            <div class="health-dashboard" data-health-dashboard>
-              <div class="dashboard-metrics" aria-label="Choose a health metric">
-                <div class="metric-group dashboard-recorded"><h4>Lab results &amp; weight</h4></div>
-                <div class="metric-group dashboard-wearables"><h4>Wearable signals · Simulated</h4></div>
-              </div>
-              <div class="dashboard-trend">
-                <header>
-                  <div><h4>Trend</h4><p class="dashboard-status"></p></div>
-                  <output class="dashboard-reading" aria-live="polite"></output>
-                </header>
-                <div class="dashboard-chart"></div>
-                <div class="dashboard-controls">
-                  <label>Reading date<select class="dashboard-dates"></select></label>
-                  <a class="dashboard-source" href="examples.html#health-summary">View source in Examples</a>
-                </div>
-              </div>
-              <noscript><p><a href="examples.html#health-summary">See the readings on the Examples page</a>.</p></noscript>
-            </div>
+            <figure class="product-window">
+              <figcaption class="window-bar">Data visualisation · Example</figcaption>
+              <img src="product-previews/charts.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The demo Biomarkers view with an expanded chart and source readings.">
+            </figure>
+            <a class="visualisation-dashboard-link" href="dashboard.html" data-open-workspace-dashboard>Explore the dashboard in the sample workspace</a>
           </div>
         </section>
         <section class="feature" id="wearables" aria-labelledby="wearables-title">
@@ -282,12 +300,16 @@ h1 em { color: var(--product-accent); font-style: normal; }
   const video = document.querySelector(".hero-demo");
   const control = document.querySelector(".hero-motion");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const dashboard = document.getElementById("workspace-dashboard");
+  const views = [...document.querySelectorAll(".workspace-view")];
+  let resumeDemo = true;
+  views.forEach(view => { view.hidden = false; });
 
   async function play() {
     if (!video.hasAttribute("src")) video.src = video.dataset.src;
     try {
       await video.play();
-      control.hidden = reducedMotion.matches;
+      control.hidden = reducedMotion.matches || video.hidden;
     } catch {
       control.hidden = true;
     }
@@ -299,11 +321,36 @@ h1 em { color: var(--product-accent); font-style: normal; }
       video.removeAttribute("src");
       video.load();
       control.hidden = true;
-    } else {
+    } else if (!video.hidden && resumeDemo) {
       play();
     }
   }
 
+  function showWorkspaceView(showDashboard) {
+    if (showDashboard === video.hidden) return;
+    if (showDashboard) {
+      resumeDemo = !video.paused || !video.hasAttribute("src");
+      video.pause();
+    }
+    video.hidden = showDashboard;
+    dashboard.hidden = !showDashboard;
+    for (const view of views) {
+      view.setAttribute("aria-pressed", String(view.getAttribute("aria-controls") === (showDashboard ? dashboard.id : video.id)));
+    }
+    control.hidden = showDashboard || reducedMotion.matches;
+    if (!showDashboard && resumeDemo) updateMotion();
+  }
+
+  for (const view of views) {
+    view.addEventListener("click", () => showWorkspaceView(view.getAttribute("aria-controls") === dashboard.id));
+  }
+  document.querySelector("[data-open-workspace-dashboard]").addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    showWorkspaceView(true);
+    location.hash = "sample-workspace";
+    views.find(view => view.getAttribute("aria-controls") === dashboard.id).focus({ preventScroll: true });
+  });
   control.addEventListener("click", () => {
     if (video.paused) play();
     else video.pause();
