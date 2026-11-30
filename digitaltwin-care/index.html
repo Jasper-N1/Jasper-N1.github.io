@@ -372,7 +372,6 @@
   }
   .plat .intervention-viz { display:grid; grid-template-rows:41px 1fr auto; min-height:326px; background:transparent; border-color:#a1b9b7; }
   .intervention-viz .ph2 { background:transparent; }
-  .plat .intervention-viz .intervention-heat { inset:0 auto auto 0; z-index:0; pointer-events:none; }
   .intervention-legend { position:absolute; top:54px; left:15px; color:#69665e; font:500 10px/1.3 var(--mono); }
   .intervention-legend span { display:block; color:var(--blue-text); }
   .intervention-score { grid-row:2; position:relative; z-index:1; margin:10px 10px 10px 36%;
@@ -1855,6 +1854,67 @@ if (LITE) document.documentElement.classList.add("lite");
   }
   const wireCv = both.map((v, i) => { const c = document.createElement("canvas"); c.className = "wire-cv"; c.setAttribute("aria-hidden", "true"); v.after(c); return c; });
   const wireG = wireCv.map(c => c.getContext("2d"));
+  const heatCard = document.querySelector(".intervention-viz");
+  const heatButtons = [...heatCard.querySelectorAll(".viz-tabs button")];
+  const heatPalette = document.createElement("canvas");
+  heatPalette.width = 360;
+  heatPalette.height = 738;
+  const heatContext = heatPalette.getContext("2d");
+  let heatSelection = -1;
+  const thermalRegions = [
+    [[.49,.51],[.43,.69],[.59,.72]], [[.55,.27],[.48,.38]], [[.50,.105],[.55,.28]]
+  ];
+  function paintHeatPalette(selected) {
+    if (heatSelection === selected) return;
+    heatSelection = selected;
+    const {width:w,height:h} = heatPalette, g = heatContext;
+    g.clearRect(0,0,w,h);
+    const coverage = g.createLinearGradient(0,0,0,h);
+    coverage.addColorStop(0,"rgba(45,147,191,.62)");
+    coverage.addColorStop(.45,"rgba(47,161,164,.60)");
+    coverage.addColorStop(1,"rgba(57,160,141,.59)");
+    g.fillStyle=coverage;
+    g.fillRect(0,0,w,h);
+    const intensity = .87;
+    // Two soft lobes and a cooler neck keep the brain outline distinct.
+    const brainHeat = [
+      [.456,.082,.048,.036,.92], [.544,.082,.048,.036,.92],
+      [.474,.107,.042,.025,.74], [.526,.107,.042,.025,.74],
+      [.50,.171,.09,.057,.49]
+    ];
+    for (const [x,y,rx,ry,strength] of brainHeat) {
+      g.save();
+      g.translate(x*w,y*h);
+      g.scale(rx*w,ry*h);
+      const cool=g.createRadialGradient(0,0,.15,0,0,1);
+      cool.addColorStop(0,`rgba(31,154,199,${strength})`);
+      cool.addColorStop(.55,`rgba(38,180,184,${strength*.78})`);
+      cool.addColorStop(1,"rgba(39,181,186,0)");
+      g.fillStyle=cool;
+      g.fillRect(-1,-1,2,2);
+      g.restore();
+    }
+    const radius=w*.36;
+    thermalRegions[Math.max(0,selected)].forEach(([u,z])=>{
+      const cx=u*w, cy=z*h;
+      const color=g.createRadialGradient(cx,cy,0,cx,cy,radius);
+      color.addColorStop(0,`rgba(250,71,45,${intensity})`);
+      color.addColorStop(.34,`rgba(255,161,44,${intensity*.85})`);
+      color.addColorStop(.66,`rgba(39,196,168,${intensity*.72})`);
+      color.addColorStop(1,"rgba(0,150,214,0)");
+      g.fillStyle=color;g.fillRect(cx-radius,cy-radius,2*radius,2*radius);
+    });
+  }
+  // Paint the temperature colours into the wire itself so they share its frame and scroll position.
+  function heatClip(body) {
+    if (!document.body.hasAttribute("data-twin-scan") || steps.classList.contains("capture-in-view")) return null;
+    const card = heatCard.getBoundingClientRect();
+    const left = Math.max(card.left + 1, body.left), right = Math.min(card.right - 1, body.right);
+    const top = Math.max(card.top + 1, body.top), bottom = Math.min(card.bottom - 1, body.bottom);
+    if (card.bottom <= 0 || card.top >= innerHeight || right <= left || bottom <= top) return null;
+    const x = heatPalette.width / body.width, y = heatPalette.height / body.height;
+    return [(left-body.left)*x, (top-body.top)*y, (right-left)*x, (bottom-top)*y].map(Math.round);
+  }
   const wirePainted = [null, null];
   const scanOrCapture = () => steps.classList.contains("capture-in-view") || document.body.hasAttribute("data-twin-scan");
   (function wireLoop(now) {
@@ -1880,16 +1940,28 @@ if (LITE) document.documentElement.classList.add("lite");
       c.style.display = "block";
       const cw = 360, ch = 738;
       const fadeKey = wireFade ? wireFade.map(y => Math.round(y - r.top)).join(":") : "";
-      const key = `${f}:${cw}:${ch}:${fadeKey}`;
+      const clip = i === 0 ? heatClip(r) : null;
+      const selection = clip ? Math.max(0, heatButtons.findIndex(button => button.getAttribute("aria-pressed") === "true")) : -1;
+      const key = `${f}:${cw}:${ch}:${fadeKey}:${selection}:${clip || ""}`;
       if (wirePainted[i] === key) return;
       wirePainted[i] = key;
-      c.dataset.paint = key;
       if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
       g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, cw, ch); g.drawImage(sh, sx, sy, 360, 738, 0, 0, cw, ch);
       g.globalCompositeOperation = "source-in"; g.fillStyle = i === 0 ? "#1c1b17" : "#ffffff"; g.fillRect(0, 0, cw, ch);
       if (wireFade) { const s = ch / r.height, y0 = (wireFade[0] - r.top) * s, y1 = (wireFade[1] - r.top) * s;
         if (y1 > 0 && y0 < ch) { const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(1, "rgba(0,0,0,1)");
-          g.globalCompositeOperation = "destination-in"; g.fillStyle = gr; g.fillRect(0, 0, cw, ch); } } });
+          g.globalCompositeOperation = "destination-in"; g.fillStyle = gr; g.fillRect(0, 0, cw, ch); } }
+      if (clip) {
+        paintHeatPalette(selection);
+        g.save();
+        g.beginPath();
+        g.rect(...clip);
+        g.clip();
+        g.globalCompositeOperation = "source-atop";
+        g.drawImage(heatPalette, 0, 0);
+        g.restore();
+      }
+    });
     requestAnimationFrame(wireLoop); })(0);
   let lineBot = null, bmClip = null, heroLand = () => false, land3d = () => {}, t3Active = false;
   // the 3D walking twin (twin3d.js, from the digital-twin pages): which body region each reading lights
@@ -2488,16 +2560,6 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
 (() => { // platform visuals, in the site's line language: wavy field lines, hatching, ink and one blue, mono labels
   const viz = [...document.querySelectorAll(".plat canvas[data-viz]")].map(cv => ({ cv, g: cv.getContext("2d"), kind: cv.dataset.viz, vis: false, W: 0, H: 0, st: {} }));
   const intervention = document.querySelector(".intervention-viz");
-  const captureSteps = document.getElementById("s3");
-  const heatCanvas = document.createElement("canvas");
-  heatCanvas.className = "intervention-heat";
-  heatCanvas.width = 360;
-  heatCanvas.height = 738;
-  heatCanvas.setAttribute("role","img");
-  heatCanvas.setAttribute("aria-label","Illustrative heat map following the moving digital twin");
-  heatCanvas.hidden = true;
-  intervention.prepend(heatCanvas);
-  const heatContext = heatCanvas.getContext("2d");
   let heatVisible = false;
   const io = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -2505,7 +2567,6 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       else viz.find(item => item.cv === entry.target).vis = entry.isIntersecting;
     });
     document.body.toggleAttribute("data-twin-scan",heatVisible || viz.some(v=>v.vis && v.kind==="stream"));
-    if (!heatVisible) heatCanvas.hidden = true;
   }, { rootMargin:"100px" });
   viz.forEach(v => io.observe(v.cv));
   io.observe(intervention);
@@ -2605,74 +2666,6 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
     }
     g.globalAlpha=1;
   };
-  const thermalRegions = [
-    [[.49,.51],[.43,.69],[.59,.72]], [[.55,.27],[.48,.38]], [[.50,.105],[.55,.28]]
-  ];
-  let heatPaint;
-  const thermal = () => {
-    const bounds = scanWire.getBoundingClientRect();
-    const card = intervention.getBoundingClientRect();
-    const opacity = Math.max(0,Math.min(1,card.bottom/90,(innerHeight-card.top)/90));
-    const overlaps = bounds.width > 0 && bounds.height > 0 &&
-      bounds.right > card.left && bounds.left < card.right &&
-      bounds.bottom > card.top && bounds.top < card.bottom;
-    if (!overlaps || !opacity || !scanWire.dataset.paint) {
-      heatCanvas.hidden = true;
-      return;
-    }
-    const w=heatCanvas.width, h=heatCanvas.height, g=heatContext;
-    heatCanvas.hidden = false;
-    const x = bounds.left - card.left - intervention.clientLeft;
-    const y = bounds.top - card.top - intervention.clientTop;
-    heatCanvas.style.transform = `translate(${x}px,${y}px)`;
-    heatCanvas.style.width = bounds.width+"px";
-    heatCanvas.style.height = bounds.height+"px";
-    heatCanvas.style.opacity = opacity;
-    const selected = buttons.findIndex(button=>button.getAttribute("aria-pressed")==="true");
-    const paint = scanWire.dataset.paint + ":" + selected;
-    if (paint === heatPaint) return;
-    heatPaint = paint;
-    g.clearRect(0,0,w,h);
-    const coverage = g.createLinearGradient(0,0,0,h);
-    coverage.addColorStop(0,"rgba(45,147,191,.62)");
-    coverage.addColorStop(.45,"rgba(47,161,164,.60)");
-    coverage.addColorStop(1,"rgba(57,160,141,.59)");
-    g.fillStyle=coverage;
-    g.fillRect(0,0,w,h);
-    const intensity = .87;
-    // Two soft lobes and a cooler neck keep the brain outline distinct.
-    const brainHeat = [
-      [.456,.082,.048,.036,.92], [.544,.082,.048,.036,.92],
-      [.474,.107,.042,.025,.74], [.526,.107,.042,.025,.74],
-      [.50,.171,.09,.057,.49]
-    ];
-    for (const [x,y,rx,ry,strength] of brainHeat) {
-      g.save();
-      g.translate(x*w,y*h);
-      g.scale(rx*w,ry*h);
-      const cool=g.createRadialGradient(0,0,.15,0,0,1);
-      cool.addColorStop(0,`rgba(31,154,199,${strength})`);
-      cool.addColorStop(.55,`rgba(38,180,184,${strength*.78})`);
-      cool.addColorStop(1,"rgba(39,181,186,0)");
-      g.fillStyle=cool;
-      g.fillRect(-1,-1,2,2);
-      g.restore();
-    }
-    const radius=w*.36;
-    thermalRegions[Math.max(0,selected)].forEach(([u,z])=>{
-      const cx=u*w, cy=z*h;
-      const color=g.createRadialGradient(cx,cy,0,cx,cy,radius);
-      color.addColorStop(0,`rgba(250,71,45,${intensity})`);
-      color.addColorStop(.34,`rgba(255,161,44,${intensity*.85})`);
-      color.addColorStop(.66,`rgba(39,196,168,${intensity*.72})`);
-      color.addColorStop(1,"rgba(0,150,214,0)");
-      g.fillStyle=color;g.fillRect(cx-radius,cy-radius,2*radius,2*radius);
-    });
-    g.save();g.globalCompositeOperation="destination-in";
-    g.filter="blur(1px)";
-    g.drawImage(scanWire,0,0,w,h);
-    g.restore();
-  };
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const reasoning = (v,t) => {
     const {g,W,H}=v, still=reducedMotion.matches;
@@ -2724,8 +2717,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const F = { stream, base: reasoning }; let last = performance.now();
   (function frame(now) { requestAnimationFrame(frame); const t = now / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
     viz.forEach(v => { if (!v.vis) return; fit(v); v.g.clearRect(0, 0, v.W, v.H); F[v.kind](v, t, dt); });
-    if (heatVisible && !captureSteps.classList.contains("capture-in-view")) thermal();
-    else if (!heatCanvas.hidden) heatCanvas.hidden = true; })(last);
+  })(last);
 })();
 </script>
 <script>
