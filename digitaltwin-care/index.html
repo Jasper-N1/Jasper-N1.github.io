@@ -1096,13 +1096,13 @@
     border-radius: 8px; overflow: hidden; background: #fffcf2; color: var(--ink); }
   .bento-feature h3 { margin: 0; max-width: 24ch; font: 400 clamp(25px, 2.1vw, 37px)/1.03 var(--serif); letter-spacing: -.025em; }
   .bento-feature p { margin: 9px 0 0; max-width: 31ch; font: 400 clamp(14px, 1.1vw, 17px)/1.43 var(--sans); }
-  .bento-feature > a, .bento-cta a { display: inline-flex; align-items: center; gap: 9px; align-self: flex-start; min-height: 44px;
+  .bento-feature > a, .bento-cta a, .bento-download { display: inline-flex; align-items: center; gap: 9px; align-self: flex-start; min-height: 44px;
     color: inherit; font: 600 14px var(--sans); text-decoration: none; }
   .bento-heading-link { color:inherit; text-decoration:none; }
   .bento-heading-link:hover { text-decoration:underline; text-underline-offset:4px; }
-  .bento-feature > a span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #006d91; color: white; }
-  .bento-feature > a:hover, .bento-cta a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .bento-feature > a:focus-visible, .bento-cta a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .bento-feature > a span, .bento-download span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #006d91; color: white; }
+  .bento-feature > a:hover, .bento-cta a:hover, .bento-download:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .bento-feature > a:focus-visible, .bento-cta a:focus-visible, .bento-download:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   .bento-feature img { position: absolute; z-index: -2; }
   .bento-photo { color: #fffaf0; background: #193643; }
   .bento-photo img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -1326,7 +1326,7 @@
       <article><h3><a href="product.html#parsing">Parsing</a></h3><p>Turn lab PDFs and medical records into readings you can compare.</p></article>
       <article><h3><a href="privacy.html">Secure by design</a></h3><p>See how N1 protects your health information and what you control.</p></article>
       <article><h3><a href="product.html#chat">Chat</a></h3><p>Ask what changed and which records support the answer.</p></article>
-      <article><h3>Shareable reports</h3><p>Take a summary to your next appointment.</p><p><a href="Digital Twin Care Health Assessment - 2026 - Updated.pdf" download>Download Jasper’s example report (PDF)</a></p></article>
+      <article><h3>Shareable reports</h3><p>Take a summary to your next appointment.</p><a class="bento-download" href="Digital Twin Care Health Assessment - 2026 - Updated.pdf" download aria-label="Download Jasper’s example report (PDF)">Download example report <span aria-hidden="true">↓</span></a></article>
       <div class="bento-cta"><p>Start building your digital twin</p><a href="#s6">Get started <span aria-hidden="true">→</span></a></div>
     </div>
   </div>
