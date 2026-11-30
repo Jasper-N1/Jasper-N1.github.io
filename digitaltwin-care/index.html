@@ -807,69 +807,35 @@
   #twinHero { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; display: none; }
   #heroStream { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; display: none; }
 
-  .capture-readings.capture-intake { position:absolute; z-index:1; left:var(--edge); top:28%; width:min(46%,570px); }
-  .intake-caption { margin:0 0 8px; font:500 10px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:#575c57; }
-  .intake-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-  .intake-card.intake-primary { grid-column:1/-1; display:block; padding:clamp(11px,1.4vw,18px);
-    background:#edf1eb; border-color:#b0c7c0; }
-  .intake-primary .intake-stages { margin:0 0 9px; padding-bottom:7px; border-bottom:1px solid #bed0c9; }
-  .intake-document-flow { display:grid; grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr); gap:8px; align-items:stretch; }
-  .intake-sheet,.intake-extracted { position:relative; min-width:0; padding:clamp(6px,1.2vw,13px); border-radius:5px; }
-  .intake-sheet { overflow:hidden; border:1px solid #c6d2cb; background:#fffdf5; }
-  .intake-extracted { border:1px solid #afc9c2; background:#e3eee8; }
-  .intake-document-flow > span { align-self:center; text-align:center; color:#557d78; }
-  .intake-field { display:block; margin:0 0 5px; font:500 9px/1.2 var(--mono); text-transform:uppercase; color:#41615b; }
-  .intake-sheet .intake-title { overflow-wrap:anywhere; }
-  .intake-sheet .intake-source-line { display:block; width:76%; height:3px; margin-top:6px; border-radius:2px; background:#d7e0d8; }
-  .intake-sheet mark { display:block; width:fit-content; margin-top:6px; padding:2px 4px; background:#dfebe6; color:#334d46; font:500 10px/1.2 var(--mono); }
-  .intake-primary[data-phase="0"] .intake-sheet::after { content:""; position:absolute; inset:8px 4px auto; height:1px;
-    background:#0096ac; box-shadow:0 0 6px #0096ac88; animation:intake-paper-scan .8s ease-in-out infinite alternate; }
-  .intake-primary[data-phase="1"] .intake-sheet mark { background:#c4e4dd; }
-  .intake-primary[data-phase="1"] .intake-extracted .intake-result { animation:intake-extract .5s ease-out; }
-  .intake-primary[data-phase="2"] .intake-extracted { background:#d4e9df; }
-  .intake-primary[data-phase="2"] .intake-label-ready::before { content:"✓ "; }
-  @keyframes intake-paper-scan { to { transform:translateY(43px); } }
-  .intake-card { --intake-accent:#3c7872; display:grid; grid-template-columns:35px minmax(0,1fr);
-    gap:7px; align-items:center; min-width:0; padding:8px 9px; border:1px solid #d4dbd1;
-    border-radius:8px; background:#f8f8f0f2; }
-  .intake-card[data-kind="record"] { --intake-accent:#006b92; background:#eef5f4fa; border-color:#aac7c9; }
-  .intake-card[data-kind="workout"] { --intake-accent:#82653e; }
-  .intake-card[data-kind="photo"] { --intake-accent:#70618d; }
-  .intake-art { width:32px; height:32px; position:relative; display:grid; place-items:center; overflow:hidden;
-    border-radius:6px; border:1px solid currentColor; color:var(--intake-accent); }
-  .intake-art svg { width:27px; height:27px; display:block; }
-  .intake-title { margin:0; color:var(--ink); font:600 clamp(13px,1.15vw,16px)/1.2 var(--sans); }
-  .intake-result { margin:2px 0 0; color:#414b45; font:500 clamp(11px,.9vw,13px)/1.25 var(--sans); }
-  .intake-stages { display:flex; gap:4px 8px; flex-wrap:wrap; margin:5px 0 0; padding:0; list-style:none;
-    font:500 9px/1.2 var(--mono); text-transform:uppercase; color:#59615a; }
-  .intake-stages li+li::before { content:"→"; margin-right:8px; color:#69766e; }
-  .intake-stages [aria-current="step"] { color:var(--intake-accent); font-weight:700; }
-  .intake-card[data-phase="0"] .intake-result { opacity:.7; }
-  .intake-card[data-phase="2"] .intake-art { background:#e0eeea; }
-  .intake-card[data-kind="record"][data-phase="0"] .intake-art::after {
-    content:""; position:absolute; inset:5px 5px auto; height:1px; background:currentColor;
-    animation:intake-scan .9s ease-in-out infinite alternate;
+  .s3 .st .intake-example-note { color:#575c57 !important; margin:8px 0 0; font:500 10px/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; }
+  .capture-intake { position:absolute; inset:0; z-index:1; pointer-events:none; }
+  .intake-card { position:absolute; top:0; left:0; width:186px; opacity:0; display:grid;
+    grid-template-columns:40px minmax(0,1fr); gap:8px; align-items:center; padding:7px;
+    color:#184b55; background:#faf9f0; border:1px solid #a9c5c5; border-radius:8px;
+    box-shadow:0 5px 14px #183b3f12; }
+  .intake-art { display:grid; place-items:center; height:40px; border-radius:5px; color:#097499; background:#e8f1ef; overflow:hidden; }
+  .intake-art svg { width:30px; height:30px; }
+  .intake-card h3,.intake-card strong,.intake-card small { display:block; margin:0; overflow-wrap:anywhere; }
+  .intake-card h3,.intake-card small { font:500 8px/1.25 var(--mono); text-transform:uppercase; letter-spacing:.02em; }
+  .intake-card strong { margin:3px 0; font:600 12px/1.12 var(--sans); color:var(--ink); }
+  .intake-card[data-visual="dna"] .intake-art,.intake-card[data-visual="sleep"] .intake-art { color:#6e578a; background:#efeaf3; }
+  .intake-card[data-visual="meal"] .intake-art,.intake-card[data-visual="pill"] .intake-art { color:#815d36; background:#f5eee0; }
+  .intake-card:is([data-visual="xray"],[data-visual="ct"],[data-visual="mri"]) .intake-art {
+    background:#10242c url("intake-imaging.webp") left top/200% 200%; }
+  .intake-card[data-visual="ct"] .intake-art { background-position:right top; }
+  .intake-card[data-visual="mri"] .intake-art { background-position:left bottom; }
+  .s3:not([data-i="0"]) .steps, .s3[data-i] .build-scene, .s3[data-i] .analyse-scene,
+  .s3[data-i] .stage .improve-viz { display:none !important; }
+  @media(max-width:800px) {
+    .intake-card { width:145px; grid-template-columns:32px minmax(0,1fr); gap:5px; padding:5px; }
+    .intake-art { height:33px; }
+    .intake-art svg { width:25px; height:25px; }
+    .intake-card strong { font-size:11px; }
   }
-  .intake-card[data-kind="record"][data-phase="1"] .intake-art svg { animation:intake-extract .55s ease-out; }
-  .intake-card[data-kind="sync"][data-phase="0"] .intake-art svg { animation:intake-sync .8s ease-in-out infinite alternate; }
-  .intake-card[data-kind="photo"][data-phase="1"] .intake-art svg { animation:intake-frame .6s ease-out; }
-  .intake-card[data-kind="workout"][data-phase="1"] .intake-art svg { animation:intake-workout .6s ease-out; transform-origin:50% 85%; }
-  @keyframes intake-scan { to { transform:translateY(31px); } }
-  @keyframes intake-extract { from { transform:translateX(-5px); opacity:.45; } }
-  @keyframes intake-sync { from { opacity:.4; transform:scale(.86); } }
-  @keyframes intake-frame { from { transform:scale(1.16); opacity:.4; } }
-  @keyframes intake-workout { from { transform:scaleY(.45); } }
-  @media(max-width:800px){
-    .capture-readings.capture-intake { left:var(--g); right:var(--g); top:auto; bottom:4%; width:auto; }
-    .intake-cards { gap:5px; }
-    .intake-card:not(.intake-primary) { grid-template-columns:24px minmax(0,1fr); gap:5px; padding:5px; }
-    .intake-card:not(.intake-primary) .intake-stages { gap:1px 3px; font-size:8px; }
-    .intake-card:not(.intake-primary) .intake-stages li+li::before { margin-right:3px; }
-    .intake-art { width:24px; height:24px; }
-    .intake-art svg { width:22px; height:22px; }
-    @keyframes intake-scan { to { transform:translateY(21px); } }
+  @media(prefers-reduced-motion:reduce) {
+    .intake-cards { position:absolute; inset:auto var(--g) 5%; display:grid; grid-template-columns:repeat(2,minmax(0,186px)); gap:6px; }
+    .intake-card:nth-child(-n+6) { position:relative; width:100%; opacity:1 !important; transform:none !important; }
   }
-  @media(prefers-reduced-motion:reduce){ .intake-card .intake-art::after,.intake-card .intake-art svg,.intake-primary .intake-sheet::after,.intake-primary .intake-extracted .intake-result { animation:none !important; } }
 
   /* ---- full-screen scene: you, and your twin beside you ---- */
   .fs { position: relative; z-index: 1; height: 160vh !important; min-height: 0 !important; overflow: visible !important; background: var(--bg); cursor: auto; }
@@ -1255,8 +1221,7 @@
     <div class="stage" id="s3stage">
       <div class="capture-scene">
         <canvas class="capture-streams" aria-hidden="true"></canvas>
-        <div class="capture-readings capture-intake" role="region" aria-label="Sample health data intake">
-          <p class="intake-caption">Sample data intake</p>
+        <div class="capture-intake" role="region" aria-label="Sample health data intake">
           <div class="intake-cards"></div>
         </div>
       </div>
@@ -1280,7 +1245,7 @@
       </div>
     </div>
     <div class="steps"><p class="st-kick">How it works</p>
-      <div class="st on"><h3>Connect all your data</h3></div>
+      <div class="st on"><h3>Connect all your data</h3><p class="intake-example-note">Sample data intake</p></div>
       <div class="st"><h3>We build your twin</h3></div>
       <div class="st"><h3>We show you what’s most important</h3></div>
       <div class="st"><h3>And how to improve</h3></div>
@@ -1554,7 +1519,7 @@ if (LITE) document.documentElement.classList.add("lite");
     const x = narrow ? 50 : twinX;
     // centred in the space under the menu bar, with a little air above the head and below the feet
     const barH = Math.max(64, Math.min(96, innerWidth * .06)), avail = height - barH;
-    const center = narrow ? height * .30 : barH + avail / 2;
+    const center = narrow ? height * (.30 + .16 * p) : barH + avail / 2;
     const size = narrow ? Math.min(height * .50, innerWidth * 1.2) : Math.min(avail * .9 / .936, innerWidth * .81);
 
     let px = x, pCenter = center, pSize = size, photoScroll = null;
@@ -1579,7 +1544,6 @@ if (LITE) document.documentElement.classList.add("lite");
     if (blue.bottom < height) both.forEach(v => v.classList.add("is-scrub"));
     video.classList.toggle("ghost", blue.bottom < height * .98 && stage.top > height * .55);
     base = { px, top, size: pSize, H: height, photoScroll, stageBottom: stage.bottom };
-    impOn = inSteps && index === 3 && stage.bottom > height - 4 && !document.hidden;
     if (impOn) both.forEach(v => v.classList.add("is-scrub"));
     if (!heroRaf && (capture || (inSteps && index === 1))) { heroLast = 0; heroRaf = requestAnimationFrame(heroLoop); }
     if (!impOn) { imp.t = 0; imp.i = 0; }
@@ -2109,11 +2073,6 @@ if (LITE) document.documentElement.classList.add("lite");
       const clip = clipTop > 0 || clipBot < H ? `inset(${Math.max(0, clipTop - top) / Hh * 100}% 0 ${Math.max(0, top + Hh - clipBot) / Hh * 100}% 0)` : "";
       if (el.style.clipPath !== clip) el.style.clipPath = clip;
     }
-    { const fr = fsEl.getBoundingClientRect(), sr = steps.getBoundingClientRect();
-      const inHead = false; // no cards over the header
-      const inSt = hiBuild >= 1 && (si0 === 1 || si0 === 2) && sr.top < H * .3 && sr.bottom > H * .7;
-      bmClip = inSt ? { top: Math.max(sr.top, bandTop > 0 ? bandTop : 0), bottom: Math.min(sr.bottom, H) } : fr;
-      bmUpdate((inHead || inSt) && W > 700, now, cx, top, Wh, Hh); }
     const elTop = cur.top - cur.size / 2, elBot = cur.top + cur.size / 2;
     const cut = !hiOK ? `inset(${Math.max(-5, (bandTop - elTop) / cur.size * 100).toFixed(2)}% -30% -5% -30%)` : full ? "" : `inset(${Math.max(-5, (bandTop - elTop) / cur.size * 100).toFixed(2)}% -30% ${Math.max(-5, (elBot - bandBot) / cur.size * 100).toFixed(2)}% -30%)`;
     both.forEach(v => { if (v.style.clipPath !== cut) v.style.clipPath = cut; v.classList.toggle("is-swapped", full); });
@@ -2159,20 +2118,49 @@ if (LITE) document.documentElement.classList.add("lite");
   // ---- Capture: each sample record sends one signal to a matching area of the model ----
   const capCv = steps.querySelector(".capture-streams"), cg = capCv.getContext("2d");
   const intakeCards = steps.querySelector(".intake-cards");
-  let capOn = false, capRaf = 0, capLast = 0, intakeTime = 0, intakeBatch = 0;
-  const captureFlights = [], captureFocus = new Map();
-  const captureBatches = [
-    [["record","Lab report · PDF","Lipid panel · LDL 2.98 mmol/L","heart","LDL cholesterol","2.98 mmol/L"],["sync","Wearable","Resting heart rate · 53 bpm","heart"],["photo","Meal photo","Lunch photo · stored with meal log","gut"]],
-    [["record","Clinic letter · PDF","Follow-up · blood pressure review","arm","Follow-up topic","Blood pressure review"],["record","Imaging report · PDF","MRI · knee meniscus finding","knee"],["workout","Exercise log","Walk · 42 minutes","legs"]],
-    [["record","Lab report · scanned page","Kidney panel · creatinine 119.4 µmol/L","kidneys","Creatinine","119.4 µmol/L"],["record","Prescription · PDF","Medication and dose recorded","liver"],["sync","Sleep tracker","Sleep duration · 6 h 40 min","nerves"]],
-    [["record","Spirometry report · PDF","Lung function · FEV1 3.9 L","lungs","FEV1","3.9 L"],["photo","Meal photo","Breakfast photo · stored with meal log","gut"],["workout","Strength training","Dumbbell session · logged","shoulder"]]
-  ];
-  const intakeTypes = {
-    record:{input:"Reading the document…",steps:["Parse","Extract","Add"],path:"M6 3h8l4 4v14H6z M14 3v5h4 M9 11h6m-6 4h6m-6 3h4"},
-    sync:{input:"Connecting to the device…",steps:["Connect","Sync","Updated"],path:"M4 9a8 8 0 0 1 14-3l2 3m0-5v5h-5 M20 15a8 8 0 0 1-14 3l-2-3m0 5v-5h5"},
-    photo:{input:"Uploading the image…",steps:["Upload","Store","Saved"],path:"M3 5h18v14H3z M7 15l3-3 3 3 3-5 4 6 M9 9h.01"},
-    workout:{input:"Recording the session…",steps:["Log","Summarise","Added"],path:"M4 19V14h4v5m2 0V10h4v9m2 0V5h4v14M2 21h20"}
+  let capOn = false, capRaf = 0, capLast = 0, intakeTime = 0;
+  const captureFocus = new Map();
+  const intakeVisuals = {
+    document:"M4 2h14l6 6v22H4zM18 2v7h6M8 13h11M8 18h10M8 23h7",
+    pulse:"M1 17h6l4-7 5 13 5-17 4 11h6",
+    sleep:"M3 25v-8m6 8V10m6 15V6m6 19V12m6 13V9",
+    glucose:"M2 24l5-3 5-12 5 8 5-7 8 5",
+    dna:"M8 2c0 14 16 14 16 28M24 2C24 16 8 16 8 30M9 5h14M12 10h8m-8 12h8M9 27h14",
+    meal:"M3 6h26v20H3zM6 22l6-6 4 3 5-7 5 10M9 12h.01",
+    activity:"M3 26V17h6v9m4 0V11h6v15m4 0V6h6v20",
+    pill:"M5 27a6 6 0 0 1 0-9L18 5a6 6 0 0 1 9 9L14 27a6 6 0 0 1-9 0zm7-16 9 9",
+    scale:"M4 5h24v22H4zM9 15a7 7 0 0 1 14 0m-7 0 4-4",
+    family:"M12 3h8v6h-8zM3 23h8v6H3zm18 0h8v6h-8zM16 9v7M7 23v-7h18v7"
   };
+  const intakeRecords = [
+    ["Lab results","LDL · 2.98 mmol/L","heart","document","Read → Extract"],
+    ["Wearable","Resting pulse · 53 bpm","heart","pulse","Sync"],
+    ["Knee MRI","Imaging report","knee","mri","Read → Extract"],
+    ["Clinic letter","Blood pressure review","arm","document","Read → Extract"],
+    ["Genetics","APOE · E3 / E3","torso","dna","Read → Add"],
+    ["Sleep tracker","6 h 40 min","nerves","sleep","Sync"],
+    ["Chest X-ray","Imaging report","lungs","xray","Read → Extract"],
+    ["Home blood pressure","132 / 62 mmHg","arm","pulse","Add reading"],
+    ["Meal photo","Lunch photo","gut","meal","Save photo"],
+    ["Prescription","Medicine and dose","liver","pill","Read → Extract"],
+    ["Exercise log","Walk · 42 min","legs","activity","Add activity"],
+    ["Glucose monitor","5.2 mmol/L","metabolic","glucose","Sync"],
+    ["Head CT","Imaging report","nerves","ct","Read → Extract"],
+    ["Body composition","Weight · 81.9 kg","torso","scale","Add reading"],
+    ["Family history","Cardiac history","heart","family","Add note"],
+    ["Food log","Fibre · 18 g","gut","document","Add entry"],
+    ["Lab results","Creatinine · 119.4 µmol/L","kidneys","document","Read → Extract"],
+    ["Lung function","Spirometry report","lungs","pulse","Read → Extract"]
+  ].map(([title,value,region,visual,status]) => {
+    const card = document.createElement("article");
+    card.className = "intake-card";
+    card.dataset.visual = visual;
+    const icon = intakeVisuals[visual];
+    const art = icon ? `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="${icon}"/></svg>` : "";
+    card.innerHTML = `<div class="intake-art" aria-hidden="true">${art}</div><div><h3>${title}</h3><strong>${value}</strong><small>${status}</small></div>`;
+    intakeCards.append(card);
+    return {card,region};
+  });
   const captureRegions = {
     heart:[[.60,.285,.15,.075]],
     nerves:[[.54,.085,.18,.075],[.50,.34,.08,.17]],
@@ -2203,78 +2191,54 @@ if (LITE) document.documentElement.classList.add("lite");
     return {height, width, left: box.left + (box.width - width) / 2,
       top: box.top + .03 * box.height - .019 * height};
   }
-  function setIntakeBatch(batch, still = false) {
-    intakeCards.innerHTML = captureBatches[batch].map(([kind,title,result,,field,value],i) => {
-      const {steps,path,input} = intakeTypes[kind];
-      const phase = still ? 2 : 0;
-      const labels = steps.map((label,i) => `<li${i===phase?' aria-current="step"':''}>${label}</li>`).join("");
-      if (i===0) return `<article class="intake-card intake-primary" data-kind="record" data-phase="${phase}">
-        <ol class="intake-stages">${labels}</ol>
-        <div class="intake-document-flow">
-          <div class="intake-sheet"><span class="intake-field">Source document</span><h3 class="intake-title">${title}</h3>
-            <span class="intake-source-line" aria-hidden="true"></span><mark>${field} · ${value}</mark></div>
-          <span aria-hidden="true">→</span>
-          <div class="intake-extracted"><span class="intake-field intake-label-ready">${still ? "Added to the twin" : "Reading the page"}</span>
-            <p class="intake-result">${still ? field+" · "+value : "Locating the result…"}</p></div>
-        </div>
-      </article>`;
-      return `<article class="intake-card" data-kind="${kind}" data-phase="${phase}"><div class="intake-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg></div><div><h3 class="intake-title">${title}</h3><p class="intake-result">${still ? result : input}</p><ol class="intake-stages">${labels}</ol></div></article>`;
-    }).join("");
-  }
-  setIntakeBatch(0,motion.matches);
-  function updateIntake(now, dt) {
-    intakeTime += dt;
-    if (intakeTime>=4.9) {
-      intakeTime=0;
-      intakeBatch=(intakeBatch+1)%captureBatches.length;
-      setIntakeBatch(intakeBatch);
-    }
-    [...intakeCards.children].forEach((row,i) => {
-      const elapsed=intakeTime-i*.48;
-      const phase=elapsed<1.05 ? 0 : elapsed<2.25 ? 1 : 2;
-      if (Number(row.dataset.phase)===phase) return;
-      row.dataset.phase=phase;
-      const record=captureBatches[intakeBatch][i];
-      if (i===0) {
-        row.querySelector(".intake-label-ready").textContent=phase===1 ? "Extracted reading" : "Added to the twin";
-        row.querySelector(".intake-result").textContent=record[4]+" · "+record[5];
-      } else if (phase===(row.dataset.kind==="photo" ? 2 : 1)) {
-        row.querySelector(".intake-result").textContent=record[2];
-      }
-      row.querySelector("[aria-current]").removeAttribute("aria-current");
-      row.querySelectorAll("li")[phase].setAttribute("aria-current","step");
-      if (phase===2) captureFlights.push({start:now,row,region:captureBatches[intakeBatch][i][3],travel:560});
-    });
-  }
+  const intakeSpacing = 860, intakeDuration = intakeRecords.length * intakeSpacing;
+  const intakeLanes = [[-1,.35],[1,.25],[-1,.63],[1,.53],[-1,.84],[1,.80]];
+  const intakeEase = t => t*t*(3-2*t);
   function capLoop(now) {
     if (!capOn) {
-      capRaf = 0; cg.clearRect(0,0,capCv.width,capCv.height); captureFlights.length = 0; captureFocus.clear();
-      intakeTime = 0; intakeBatch = 0; setIntakeBatch(0,motion.matches); return;
+      capRaf = 0; cg.clearRect(0,0,capCv.width,capCv.height); captureFocus.clear();
+      intakeTime = 0;
+      intakeRecords.forEach(record => { record.card.style.opacity = 0; record.landed = false; });
+      return;
     }
-    const dt = capLast ? Math.min(.05,(now-capLast)/1000) : 0; capLast = now;
+    if (capLast) intakeTime += Math.min(50,now-capLast);
+    capLast = now;
     const cr = capCv.getBoundingClientRect(), dpr = Math.min(2,devicePixelRatio || 1);
     const w = Math.round(cr.width*dpr), h = Math.round(cr.height*dpr);
     if (capCv.width !== w || capCv.height !== h) { capCv.width = w; capCv.height = h; }
     cg.setTransform(dpr,0,0,dpr,0,0); cg.clearRect(0,0,cr.width,cr.height);
-    updateIntake(now,dt);
-    for(let i=captureFlights.length-1; i>=0 && cur; i--) {
-      const {start,row,region,travel} = captureFlights[i], body = captureBody();
-      const [u,v] = captureRegions[region][0], reading = row.getBoundingClientRect();
-      const [dx,dy] = captureOffset(region);
-      const x1 = body.left + (u + dx) * body.width - cr.left, y1 = body.top + (v + dy) * body.height - cr.top;
-      const x0 = Math.min(reading.right + 4 - cr.left, x1 - 26), y0 = reading.top + reading.height * .5 - cr.top;
-      const progress = Math.min(1,(now-start)/travel);
-      const position = p => [x0 + (x1-x0)*p, y0 + (y1-y0)*p*p*(3-2*p)];
-      if (progress === 1) {
-        captureFocus.set(region,now);
-        captureFlights.splice(i,1);
-      } else {
-        for (let j = 7; j >= 0; j--) {
-          const distance = Math.max(0,progress-j*.036), [x,y] = position(distance);
-          cg.fillStyle = `rgba(0,150,214,${(8-j)/8})`; cg.beginPath(); cg.arc(x,y,j ? 1.4 : 3.1,0,Math.PI*2); cg.fill();
-        }
+    const body = captureBody(), narrow = cr.width <= 800;
+    const center = body.left + body.width/2 - cr.left;
+    const cardWidth = narrow ? 145 : 186;
+    intakeRecords.forEach((record,i) => {
+      const {card,region} = record, offset = i*intakeSpacing;
+      const age = intakeTime<offset ? -1 : (intakeTime-offset)%intakeDuration;
+      if (age<0 || age>3260) {
+        if (card.style.opacity!=="0") card.style.opacity = 0;
+        record.landed = false;
+        return;
       }
-    }
+      const [side,lane] = intakeLanes[i%intakeLanes.length];
+      const reach = body.width*.42 + cardWidth*.64 + (narrow ? 0 : (i%3)*38);
+      const x0 = Math.max(cardWidth/2+8,Math.min(cr.width-cardWidth/2-8,center+side*reach));
+      const y0 = cr.height*(narrow ? .39+(lane-.25)*.78 : lane);
+      const [u,v] = captureRegions[region][0], [dx,dy] = captureOffset(region);
+      const x1 = body.left+(u+dx)*body.width-cr.left, y1 = body.top+(v+dy)*body.height-cr.top;
+      const p = intakeEase(Math.max(0,Math.min(1,(age-1310)/1450)));
+      const appear = intakeEase(Math.min(1,age/380));
+      const point = t => [x0+(x1-x0)*t,y0+(y1-y0)*t+side*Math.sin(Math.PI*t)*Math.min(cr.height*.12,84)];
+      const [x,y] = point(p);
+      card.style.transform = `translate3d(${x}px,${y+(1-appear)*13}px,0) translate(-50%,-50%) scale(${(.83+.17*appear)*(1-.78*p)})`;
+      card.style.opacity = appear*(1-Math.max(0,(p-.73)/.27));
+      if (p === 1 && !record.landed) { captureFocus.set(region,now); record.landed = true; }
+      if (p > 0 && p < 1) for (let j=0;j<10;j++) {
+        const t = p-j*.028;
+        if (t<0) break;
+        const [tx,ty] = point(t);
+        cg.fillStyle = `rgba(0,135,182,${.86*(1-j/10)})`;
+        cg.beginPath(); cg.arc(tx,ty,j ? 1.55 : 3,0,2*Math.PI); cg.fill();
+      }
+    });
     capRaf = requestAnimationFrame(capLoop);
   }
   function revealCaptureRegion(now, body) {
