@@ -2475,6 +2475,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
 (() => { // platform visuals, in the site's line language: wavy field lines, hatching, ink and one blue, mono labels
   const viz = [...document.querySelectorAll(".plat canvas[data-viz]")].map(cv => ({ cv, g: cv.getContext("2d"), kind: cv.dataset.viz, vis: false, W: 0, H: 0, st: {} }));
   const intervention = document.querySelector(".intervention-viz");
+  const captureSteps = document.getElementById("s3");
   const heatCanvas = document.createElement("canvas");
   heatCanvas.className = "intervention-heat";
   heatCanvas.width = 360;
@@ -2714,7 +2715,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const F = { stream, base: reasoning }; let last = performance.now();
   (function frame(now) { requestAnimationFrame(frame); const t = now / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
     viz.forEach(v => { if (!v.vis) return; fit(v); v.g.clearRect(0, 0, v.W, v.H); F[v.kind](v, t, dt); });
-    if (heatVisible) thermal(); })(last);
+    if (heatVisible && !captureSteps.classList.contains("capture-in-view")) thermal();
+    else if (!heatCanvas.hidden) heatCanvas.hidden = true; })(last);
 })();
 </script>
 <script>
