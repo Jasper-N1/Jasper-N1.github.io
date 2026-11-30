@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
 <link rel="stylesheet" href="site-menu.css?v=5">
 <link rel="stylesheet" href="site-footer.css?v=1">
+<link rel="stylesheet" href="example-workspace.css">
 <script src="health-review.js"></script>
 <style>
 :root{
@@ -21,7 +22,7 @@
   --g:clamp(20px,3.3vw,64px); --max:1200px; --edge:max(var(--g),calc((100% - var(--max))/2)); --paper:#fffcf2; --hair:1px solid rgba(28,27,23,.16); --hair-soft:1px solid rgba(28,27,23,.09); --r:6px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 16px)}
+html{scroll-padding-top:calc(var(--bar) + 16px)}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{width:calc(100% - 2 * var(--g));max-width:var(--max);margin-inline:auto}
@@ -73,7 +74,6 @@ section{position:relative}
 }
 body[data-example="jy"] .examples-cover{display:none}
 .example-tools{transition:opacity .24s ease,visibility .24s}
-body[data-cover-visible]:not([data-example="jy"]) .example-tools{opacity:0;visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.example-tools{transition:none}}
 
 #health-summary{padding-top:14px}
@@ -118,17 +118,17 @@ body[data-cover-visible]:not([data-example="jy"]) .example-tools{opacity:0;visib
 @media(max-width:1000px){.rings{grid-template-columns:1fr 1fr}.clockwrap{grid-template-columns:1fr}}
 
 /* model zoom */
-#model{--model-step:51svh;--model-top:calc(var(--bar,65px) + 12px);--model-height:calc(100svh - var(--model-top) - 12px);scroll-margin-top:70px}
+#model{--model-step:51svh;--model-top:calc(var(--bar,65px) + 56px);--model-height:calc(100svh - var(--model-top) - 12px);scroll-margin-top:70px}
 .model-track{height:calc(var(--model-step) * 8 + var(--model-height))}
 .model-layout{position:sticky;top:var(--model-top);height:var(--model-height);display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);
-  grid-template-rows:auto minmax(0,1fr);gap:12px;min-width:0}
-.model-stage{grid-column:2;grid-row:2;min-width:0;min-height:0;overflow:hidden}
-.model-readings{grid-column:3;grid-row:2;align-self:start;max-height:100%;min-width:0;overflow:auto}
+  grid-template-columns:minmax(0,3fr) minmax(220px,1fr);
+  grid-template-rows:minmax(0,1fr);gap:12px;min-width:0}
+.model-stage{grid-column:1;grid-row:1;min-width:0;min-height:0;overflow:hidden}
+.model-readings{grid-column:2;grid-row:1;align-self:start;max-height:100%;min-width:0;overflow:auto}
 .model-stage svg{display:block;width:100%;height:100%}
 .model-stage:has(.model-frame[data-active]:not(#model-body)) svg{mask-image:linear-gradient(to bottom,#000 calc(100% - 24px),transparent)}
-.model-selectors{grid-column:1/-1;grid-row:1;display:flex;justify-content:safe center;gap:6px;overflow-x:auto;padding:3px}
-.model-selectors button{flex:none;font:inherit;font-size:13px;padding:7px 11px;background:var(--paper);color:var(--ink);border:var(--hair);border-radius:999px;cursor:pointer}
+.model-selectors{grid-column:1/-1;grid-row:1;display:flex;flex-wrap:wrap;justify-content:center;align-content:start;gap:6px;padding:4px}
+.model-selectors button{flex:none;min-height:36px;font:inherit;font-size:13px;padding:7px 11px;background:var(--paper);color:var(--ink);border:var(--hair);border-radius:999px;cursor:pointer}
 .model-selectors button[aria-pressed="true"]{background:var(--action);border-color:var(--action);color:#fff}
 .model-selectors button:focus-visible{outline:2px solid var(--action);outline-offset:1px}
 .model-images{opacity:.64}
@@ -158,9 +158,9 @@ body[data-cover-visible]:not([data-example="jy"]) .example-tools{opacity:0;visib
 #model [hidden]{display:none}
 @media(max-width:850px){
   #model{--model-step:58svh}
-  .model-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1.8fr) minmax(0,1fr);gap:8px}
-  .model-stage{grid-column:1;grid-row:2}
-  .model-readings{grid-column:1;grid-row:3}
+  .model-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.8fr) minmax(0,1fr);gap:8px}
+  .model-stage{grid-column:1;grid-row:1}
+  .model-readings{grid-column:1;grid-row:2}
   .model-card{padding:10px 12px}
   .model-card p{font-size:12px}
   .model-data-row{padding:4px 0}
@@ -173,7 +173,7 @@ body[data-cover-visible]:not([data-example="jy"]) .example-tools{opacity:0;visib
 .review-nav{margin-bottom:10px}
 .review-nav button,.review-chapters button{border:var(--hair);background:var(--paper);color:var(--ink);font:inherit;font-size:13px;min-height:36px;padding:6px 10px;border-radius:6px;cursor:pointer;text-align:left}
 .review-nav button[aria-pressed="true"],.review-chapters button[aria-pressed="true"]{background:var(--action);color:white;border-color:var(--action)}
-.review-layout{display:grid;grid-template-columns:minmax(150px,.35fr) minmax(0,1fr);gap:14px;align-items:start}
+.review-layout{display:grid;grid-template-columns:minmax(0,1fr)}
 .review-chapters{display:grid;gap:5px}
 .review-panel{min-width:0}
 .review-panel h3{font-size:clamp(27px,4vw,45px);line-height:1.05;margin:4px 0 8px}
@@ -561,25 +561,41 @@ select,.sel{font:14px var(--sans);text-transform:none;letter-spacing:0;color:var
 }
 
 /* Example navigation */
-.example-tools{width:calc(100% - 2 * var(--g));max-width:1200px;margin:16px auto 0;border:var(--hair);border-radius:10px;background:var(--paper);box-shadow:0 10px 24px #1c1b1710;color:var(--ink);font:500 13px var(--sans)}
+body{overflow-x:clip}
+.examples-layout{display:grid;grid-template-columns:var(--workspace-sidebar) minmax(0,1fr);align-items:start;min-height:75vh;width:min(var(--workspace-width),calc(100% - 40px));margin-inline:auto}
+.example-tools{position:sticky;top:var(--bar);z-index:9;background:var(--bg);color:var(--ink);font:500 13px var(--sans)}
+.examples-main{min-width:0;container-type:inline-size;background:#f8f6ee;border-left:var(--hair-soft)}
+.examples-main [id],.examples-main #model,.examples-main #patient-profile{scroll-margin-top:40px}
+.workspace-bar{position:sticky;top:var(--bar);z-index:8;display:flex;align-items:center;gap:12px;min-height:48px;padding:6px var(--g);border-bottom:var(--hair-soft);background:#f8f6ee;font-size:13px;color:var(--ink2)}
+.workspace-bar strong{color:var(--ink)}
+.workspace-toggle{padding:5px 9px;border:var(--hair);border-radius:5px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+.examples-layout:has(.example-tools[hidden]){grid-template-columns:minmax(0,1fr)}
+.example-tools-sections :is(a,summary)[aria-current]{color:#005775;font-weight:600;box-shadow:inset 2px 0 var(--action)}
+.example-tools-panel .jy-tools{display:none}
+body[data-example="jy"] .jy-tools{display:block}
+body[data-example="jy"] .jasper-tools{display:none}
+.examples-main > section.sec{padding-block:clamp(28px,5vw,70px)}
+.examples-main .examples-cover{height:min(560px,78cqw);margin:12px 0 26px}
+.workspace-bar [hidden],.examples-main > [hidden],.example-tools[hidden]{display:none!important}
+
 .example-choice{position:relative;z-index:2}
-.example-name{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:9px 14px 8px;border:0;border-bottom:var(--hair-soft);border-radius:9px 9px 0 0;background:transparent;color:var(--ink);font:400 28px/1.1 var(--serif);text-align:left;cursor:pointer}
+.example-name{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:9px 14px 8px;border:0;border-bottom:var(--hair-soft);border-radius:9px 9px 0 0;background:transparent;color:var(--ink);font:600 15px/1.1 var(--sans);text-align:left;cursor:pointer}
 .example-profile{display:flex;align-items:center;gap:10px;min-width:0}
 .example-avatar{width:34px;height:34px;flex:none;object-fit:cover;object-position:center;border-radius:50%;display:block;border:1px solid var(--line)}
 body[data-example="jy"] .example-avatar{display:none}
-.example-name:hover,.example-name[aria-expanded="true"]{background:#edf3ee}
+.example-name:hover,.example-name[aria-expanded="true"]{color:var(--action)}
 .example-name svg{color:var(--action);transition:transform .2s}
 .example-name[aria-expanded="true"] svg{transform:rotate(180deg)}
 .example-options{position:absolute;top:calc(100% + 5px);inset-inline:6px;max-width:260px;padding:4px;border:var(--hair);border-radius:8px;background:var(--paper);box-shadow:0 8px 22px #1c1b1726}
 .example-option{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:42px;padding:8px 10px;border:0;border-radius:5px;background:none;color:var(--ink);font:500 15px var(--sans);text-align:left;cursor:pointer}
-.example-option:hover,.example-option:focus-visible{background:#edf3ee}
-.example-option[aria-pressed="true"]{background:#dceef1;color:#005d7d}
+.example-option:hover{color:var(--action)}
+.example-option[aria-pressed="true"]{color:#005d7d;font-weight:600}
 .example-option:not([aria-pressed="true"]) svg{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.example-name svg{transition:none}}
 .example-tools svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .example-tools-panel{max-height:calc(100vh - var(--bar) - 74px);max-height:calc(100dvh - var(--bar) - 74px);overflow:auto;padding:14px 12px 12px}
 .example-tools-label{margin:0 0 6px;font:500 10px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
-.example-tools-sections{list-style:none;margin:0;padding:0;max-height:min(48dvh,400px);overflow:auto;scrollbar-width:thin;scrollbar-color:#bcbcb1 transparent;padding-right:4px}
+.example-tools-sections{list-style:none;margin:0;padding:0;scrollbar-width:thin;scrollbar-color:#bcbcb1 transparent;padding-right:4px}
 .example-tools-sections::-webkit-scrollbar{width:5px}
 .example-tools-sections::-webkit-scrollbar-thumb{background:#bcbcb1;border-radius:8px}
 .example-index-group + .example-index-group{border-top:var(--hair-soft);margin-top:8px;padding-top:9px}
@@ -588,21 +604,28 @@ body[data-example="jy"] .example-avatar{display:none}
 .example-tools-sections a{display:flex;align-items:center;gap:9px;min-height:32px;padding:5px 7px;color:var(--ink);text-decoration:none;line-height:1.3;border-radius:5px}
 
 .example-tools-actions{display:grid;gap:5px;margin-top:12px;padding-top:12px;border-top:var(--hair-soft)}
-.example-tool-action{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:6px 8px;border:var(--hair);border-radius:6px;background:#fffdf8;color:var(--ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.example-tool-action{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:6px 8px;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
 .example-tool-action svg{color:var(--action)}
 .example-tool-action small{margin-left:auto;font:500 10px var(--mono);color:var(--ink2)}
-.example-tools-sections a:hover,.example-tool-action:hover{background:#e6f0ef;color:var(--action)}
+.example-tools-sections a:hover,.example-tool-action:hover{color:var(--action)}
+.section-controls summary{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:32px;padding:5px 7px;line-height:1.3;border-radius:5px;cursor:pointer;list-style:none}
+.section-controls summary::-webkit-details-marker{display:none}
+.section-controls summary::after{content:"";width:6px;height:6px;flex:none;margin-right:4px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(-45deg)}
+.section-controls[open] summary::after{transform:rotate(45deg)}
+.section-controls summary:hover{color:var(--action)}
+.section-controls-panel{margin:4px 0 6px 8px;border-left:var(--hair-soft);padding-left:8px}
+@media(pointer:coarse){.section-controls summary{min-height:44px}}
+.section-controls .control-label{display:block;margin:9px 0 5px;color:var(--ink2);font-size:12px}
+.section-controls :is(.model-selectors,.review-nav,.review-chapters,.seg,.filters,.exctl){display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:4px 0!important;padding:0;overflow:visible}
+.example-tools .section-controls-panel button{width:100%;max-width:none;min-height:32px;padding:5px 9px;border:0;border-radius:0;background:transparent;color:var(--ink);font:inherit;text-align:left;white-space:normal}
+.example-tools .section-controls-panel button:hover{color:var(--action)}
+.example-tools .section-controls-panel button:is(.on,[aria-pressed="true"]){color:#005775;font-weight:600;box-shadow:inset 2px 0 var(--action)}
+@media(pointer:coarse){.example-tools .section-controls-panel button{min-height:44px}}
+.section-controls :is(input,select){max-width:100%}
+.section-controls .exctl label{display:grid}
+.section-controls .exctl .dnav{width:36px;height:32px}
 .example-tools :focus-visible{outline:2px solid var(--action);outline-offset:-2px}
 @media(pointer:coarse){.example-tools-sections a,.example-tool-action{min-height:44px}}
-@media(min-width:1780px){
-  .example-tools{position:fixed;top:calc(var(--bar) + 12px);left:max(20px,calc(var(--edge) - 276px));width:224px;margin:0;z-index:9}
-}
-@media(min-width:901px) and (max-width:1779px){
-  .examples-layout{display:grid;grid-template-columns:clamp(188px,17vw,224px) minmax(0,1fr);gap:clamp(24px,3vw,48px);width:calc(100% - 2 * var(--g));max-width:1472px;margin-inline:auto;align-items:start}
-  .example-tools{position:sticky;top:calc(var(--bar) + 12px);z-index:9;width:100%;margin:12px 0 0}
-  .examples-main{min-width:0;container-type:inline-size}
-  .examples-main .wrap{width:100%}
-}
 @container (max-width:990px){
   .draws,.logs,.exlib{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sechead,.exgrid,.tsgrid{grid-template-columns:minmax(0,1fr)}
@@ -611,17 +634,18 @@ body[data-example="jy"] .example-avatar{display:none}
   .sxlist>div>:nth-child(n+4){display:none}
   #wear .card,#train .card,#lab .card,.provenance-table{overflow-x:auto}
 }
-@media(max-width:900px){
-  .example-tools-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;max-height:224px;align-items:start}
-  .example-index-group + .example-index-group{border-top:0;margin-top:0;padding-top:0}
-  .example-tools-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .example-tools-actions .example-tools-label{grid-column:1/-1}
+@media(max-width:760px){
+  .examples-layout{grid-template-columns:minmax(0,1fr);width:100%}
+  .examples-main{display:contents}
+  .workspace-bar{grid-row:1}
+  .example-tools{position:static;border-right:0;border-bottom:var(--hair-soft)}
+  .examples-main .examples-cover{height:min(420px,88vw)}
 }
 #day{width:min(1220px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:26px 0;border:var(--hair);border-radius:12px;background:var(--paper);color:var(--ink)}
 #day::backdrop{background:#14232b70}
 #day .sechead{margin-bottom:20px}
 #jyPreview{display:none;min-height:60vh;padding:clamp(96px,12vw,180px) 0}
-body[data-example="jy"] .examples-main > section:not(#jyPreview),body[data-example="jy"] .examples-main > .page-note,body[data-example="jy"] .example-tools-panel{display:none}
+body[data-example="jy"] .examples-main > section:not(#jyPreview),body[data-example="jy"] .page-note,body[data-example="jy"] .endcta{display:none}
 body[data-example="jy"] .example-name{border-radius:9px;border-bottom:0}
 body[data-example="jy"] #jyPreview{display:block}
 /* Body systems */
@@ -686,12 +710,8 @@ button.report-source{background:none;border:0;padding:0;text-decoration:underlin
   <a class="sign" href="index.html#s6"><span class="l">Build my free twin</span><span class="s">Build my twin</span> <span aria-hidden="true">→</span></a>
 </nav>
 
-<div class="examples-cover" id="examples-cover">
-      <img class="hero-portrait" src="jasper-portrait-original.webp" width="720" height="720" alt="Jasper smiling in a burgundy sweater" fetchpriority="high" decoding="async">
-    </div>
-
 <div class="examples-layout">
-<aside class="example-tools" aria-label="Example navigation">
+<aside id="workspace-sidebar" class="example-tools" aria-label="Example navigation">
   <div class="example-choice">
     <button class="example-name" id="examplePicker" type="button" aria-label="Example twin: Jasper" aria-expanded="false" aria-controls="exampleOptions">
       <span class="example-profile">
@@ -706,6 +726,7 @@ button.report-source{background:none;border:0;padding:0;text-decoration:underlin
     </div>
   </div>
   <div class="example-tools-panel">
+    <div class="jy-tools"><nav class="example-tools-sections" aria-label="JY’s health"><a href="#jyPreview" aria-current="page">Overview</a></nav></div>
     <div class="jasper-tools">
     <nav class="example-tools-sections" aria-label="Explore Jasper’s health">
       <div class="example-index-group" role="group" aria-labelledby="exampleGroup0">
@@ -765,11 +786,19 @@ button.report-source{background:none;border:0;padding:0;text-decoration:underlin
 </aside>
 
 <main class="examples-main">
+<div class="workspace-bar">
+  <button class="workspace-toggle" type="button" aria-expanded="true" aria-controls="workspace-sidebar" hidden>Sections</button>
+  <span>Examples / <span id="workspace-person">Jasper</span> / <strong id="workspace-view">Overview</strong></span>
+</div>
 <section id="jyPreview" aria-labelledby="jyPreviewTitle">
   <div class="wrap">
     <h2 id="jyPreviewTitle" tabindex="-1">Work in progress</h2>
   </div>
 </section>
+
+<div class="examples-cover" id="examples-cover">
+      <img class="hero-portrait" src="jasper-portrait-original.webp" width="720" height="720" alt="Jasper smiling in a burgundy sweater" fetchpriority="high" decoding="async">
+    </div>
 
 <section id="patient-profile" aria-labelledby="patient-profile-title">
   <div class="wrap">
@@ -1192,7 +1221,7 @@ button.report-source{background:none;border:0;padding:0;text-decoration:underlin
           <div><div class="k" style="margin-bottom:8px">By weekday</div><svg id="tswd" viewBox="0 0 480 200"></svg></div>
           <div><div class="k" style="margin-bottom:8px">Distribution · histogram and density</div><svg id="tshist" viewBox="0 0 480 200"></svg></div></div>
         <div class="k" style="margin:10px 0 6px">Anomalous days · click to open</div><div class="seg" id="tsanom"></div></div>
-      <div class="card c7"><div class="lab"><div><div class="k">Multiple regression · standardised effects with 95% CI · click a bar to plot it</div><h4>What drives tomorrow's <select id="drvt" class="sel inl"><option value="rec">recovery</option><option value="hrv">HRV</option><option value="rhr">resting HR</option><option value="sleep">sleep</option></select></h4></div></div><svg id="drv" viewBox="0 0 700 360"></svg><div class="k" id="drvstats" style="margin-top:6px"></div></div>
+      <div class="card c7"><div class="lab"><div><div class="k">Multiple regression · standardised effects with 95% CI · click a bar to plot it</div><h4>What drives tomorrow’s readings</h4><select id="drvt" class="sel inl"><option value="rec">recovery</option><option value="hrv">HRV</option><option value="rhr">resting HR</option><option value="sleep">sleep</option></select></div></div><svg id="drv" viewBox="0 0 700 360"></svg><div class="k" id="drvstats" style="margin-top:6px"></div></div>
       <div class="card c5"><div class="lab"><div><div class="k">Using the model on the left</div><h4>What if…</h4></div></div><div id="whatif" class="whatif"></div></div>
       <div class="card c12"><div class="lab"><div><div class="k">Correlation matrix · clustered · • = p &lt; 0.05 · click a cell to explore the pair</div><h4>Everything against everything</h4></div></div><svg id="cmx" viewBox="0 0 1000 1000"></svg></div>
       <div class="card c6"><div class="lab"><div><div class="k">Energy in − energy out, against the scale</div><h4>Energy balance</h4></div></div><svg id="enb" viewBox="0 0 600 300"></svg><div class="legend" style="color:var(--ink2)"><span><i style="background:#D99A20"></i>Predicted from intake & expenditure</span><span><i style="background:#1C1B17"></i>Measured · N1 weights</span></div><div class="tsst" id="enbstats" style="margin-top:12px"></div></div>
@@ -1227,6 +1256,9 @@ button.report-source{background:none;border:0;padding:0;text-decoration:underlin
   </div>
 </section>
 
+</main>
+</div>
+
 <section class="endcta">
   <div class="wrap">
     <div class="num" style="justify-content:center">This could be you</div>
@@ -1239,8 +1271,6 @@ button.report-source{background:none;border:0;padding:0;text-decoration:underlin
   <div><span class="logo">digitaltwin<i style="color:var(--blue);font-style:normal">.</i>care</span><br>Example page built from Jasper Middendorp's own N1 record, read on 26 November 2026.</div>
   <div>Labs, weights, body fat, blood pressure, and supplements are real records in N1. Meals, schedule and the training plan come from the health note in N1. Whoop, Apple Watch Ultra, macros, session logs and genetics are simulated for this example and marked as such. This page shows data; it is not medical advice. Nothing in N1 was changed.</div>
 </div></div>
-</main>
-</div>
 <script src="site-footer.js?v=1"></script>
 
 <div class="drawer" id="drawer"><div class="dbox"><div class="top"><div><div class="k" id="dg"></div><h3 id="dn"></h3></div><button class="x" id="dx_">×</button></div><svg id="dchart" viewBox="0 0 800 300"></svg><table class="dtable" id="dt"></table></div></div>
@@ -1880,12 +1910,6 @@ wearableSnapshot("Resting heart rate","bpm","rhr",rhr7,"#wear",true);
 wearableSnapshot("Heart rate variability","ms","hrv",hrv7,"#wear",true);
 wearableSnapshot("VO₂ max","ml/kg/min","vo2",T.vo2,"#vo2");
 
-const portraitCover = $("examples-cover");
-const coverObserver = new IntersectionObserver(([entry]) => {
-  document.body.toggleAttribute("data-cover-visible", entry.isIntersecting);
-}, {rootMargin: "-" + document.querySelector(".bar").offsetHeight + "px 0px 0px"});
-coverObserver.observe(portraitCover);
-
 const examplePicker = $("examplePicker");
 const exampleOptions = $("exampleOptions");
 const exampleChoices = [...exampleOptions.querySelectorAll("[data-twin]")];
@@ -1914,6 +1938,7 @@ exampleChoices.forEach(choice => {
     setExamplePicker(false, true);
     if (!changed) return;
     if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    document.dispatchEvent(new Event("examplechange"));
     window.scrollTo({ top: 0, behavior: "instant" });
   });
 });
@@ -2006,7 +2031,24 @@ ring(0, 0, 1, "", "Activity · so far", "", "", `Move 312 / 700 kcal · Exercise
   const camera = track.querySelector("#model-camera");
   const readings = track.querySelector(".model-readings");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const views = {body: [-60,-24,620,1392], lungs: [-24,113,570,450], heart: [44,128,520,425], liver: [0, 290, 500, 415], kidneys: [4, 355, 500, 415], gut: [0, 399, 500, 445], blood: [-155, -24, 820, 1370], muscle: [-24, 605, 450, 410], brain: [45, -32, 410, 340]};
+  // Each target gives the anatomical center and minimum visible area in image coordinates.
+  const targets = {
+    body: [250, 672, 540, 1392],
+    lungs: [250, 337, 520, 300],
+    heart: [250, 350, 520, 215],
+    liver: [204, 472, 250, 230],
+    kidneys: [250, 550, 260, 245],
+    gut: [250, 612, 265, 285],
+    blood: [250, 435, 380, 475],
+    muscle: [250, 820, 305, 390],
+    brain: [250, 115, 200, 225]
+  };
+  function viewFor(key, aspect) {
+    const [cx, cy, minWidth, minHeight] = targets[key];
+    const width = Math.max(minWidth, minHeight * aspect);
+    const height = width / aspect;
+    return [cx - width / 2, cy - height / 2, width, height];
+  }
   const lab = (name, label = name) => {
     const reading = byName(name);
     return ROW(label, reading.v, reading.unit, reading.lo, reading.hi, "N1 lab · " + fd(reading.date), reading.pts);
@@ -2090,14 +2132,18 @@ ring(0, 0, 1, "", "Activity · so far", "", "", `Move 312 / 700 kcal · Exercise
       const top = parseFloat(getComputedStyle(layout).top);
       const distance = track.getBoundingClientRect().height - layout.getBoundingClientRect().height;
       const start = track.getBoundingClientRect().top + scrollY - top;
-      scrollTo({top:start + distance * index / (systems.length - 1),behavior:reduced.matches ? "instant" : "smooth"});
+      const current = camera.viewBox.baseVal;
+      const from = [current.x, current.y, current.width, current.height];
+      scrollTo({top:start + distance * index / (systems.length - 1),behavior:"instant"});
+      selection = reduced.matches ? null : {from, started:performance.now(), scroll:scrollY};
+      schedule();
     };
     selectors.appendChild(button);
     return button;
   });
 
-  let active = 0, frame = 0, previousBox = "";
-  function draw() {
+  let active = 0, frame = 0, previousBox = "", selection = null;
+  function draw(now) {
     frame = 0;
     const rect = track.getBoundingClientRect();
     const top = parseFloat(getComputedStyle(layout).top);
@@ -2118,8 +2164,21 @@ ring(0, 0, 1, "", "Activity · so far", "", "", `Move 312 / 700 kcal · Exercise
     const index = Math.floor(progress), fraction = progress-index;
     const transition = clamp((fraction-.25)/.5,0,1);
     const eased = transition*transition*(3-2*transition);
-    const from = views[systems[index][0]], to = views[systems[Math.min(systems.length-1,index+1)][0]];
-    const box = (reduced.matches ? views[systems[active][0]] : from.map((v,i)=>v+(to[i]-v)*eased)).join(" ");
+    const aspect = camera.clientWidth / camera.clientHeight;
+    if (!Number.isFinite(aspect) || aspect <= 0) return;
+    const from = viewFor(systems[index][0], aspect);
+    const to = viewFor(systems[Math.min(systems.length - 1, index + 1)][0], aspect);
+    let bounds = reduced.matches ? viewFor(systems[active][0], aspect) :
+      from.map((value, i) => value + (to[i] - value) * eased);
+    if (selection && (Math.abs(scrollY - selection.scroll) > 2 || reduced.matches)) selection = null;
+    if (selection) {
+      const progress = clamp((now - selection.started) / 420, 0, 1);
+      const ease = progress * progress * (3 - 2 * progress);
+      bounds = bounds.map((value, i) => selection.from[i] + (value - selection.from[i]) * ease);
+      if (progress < 1) schedule();
+      else selection = null;
+    }
+    const box = bounds.join(" ");
     if (box !== previousBox) {
       camera.setAttribute("viewBox",box);
       previousBox = box;
@@ -2129,7 +2188,7 @@ ring(0, 0, 1, "", "Activity · so far", "", "", `Move 312 / 700 kcal · Exercise
     if (!frame) frame = requestAnimationFrame(draw);
   }
   addEventListener("scroll",schedule,{passive:true});
-  addEventListener("resize",schedule);
+  new ResizeObserver(schedule).observe(camera);
   reduced.addEventListener("change",schedule);
   schedule();
 })();
@@ -3319,6 +3378,105 @@ document.querySelectorAll(".sechead .num b").forEach((b, k) => b.textContent = S
       if (!chart.closest(".report-concept") && chart.getBoundingClientRect().height >= 56) chartObserver.observe(chart);
     });
   }
+</script>
+<script>
+(() => {
+  const main = document.querySelector(".examples-main");
+  const sidebar = document.querySelector(".example-tools");
+  const toggle = document.querySelector(".workspace-toggle");
+  const links = [...sidebar.querySelectorAll(".jasper-tools nav a")];
+  const sectionId = item => item.dataset.section || item.hash.slice(1);
+  const sections = [...main.querySelectorAll(":scope > section[id]")]
+    .filter(section => links.some(link => sectionId(link) === section.id));
+  const compact = matchMedia("(max-width:760px)");
+  const bar = document.querySelector(".workspace-bar");
+
+  const controlsBySection = {
+    model: ["Body systems", [[null, ".model-selectors"]]],
+    "health-review": ["Review chapters", [["Category", ".review-nav"], ["Chapter", ".review-chapters"]]],
+    labs: ["Filter markers", [[null, "#filters"]]],
+    food: ["Meal controls", [["Meal map metric", "#mmetric"], ["Meal filters", "#mxf"]]],
+    train: ["Session filters", [[null, "#sxf"]]],
+    lab: ["Analysis controls", [["Compare signals", ".exctl"], ["Suggested comparisons", "#expre"], ["Time-series signal", "#tsm"], ["Regression outcome", "#drvt"]]]
+  };
+
+  const expandable = new Map();
+  let activeSection;
+  for (const [id, [title, groups]] of Object.entries(controlsBySection)) {
+    const link = links.find(item => item.hash === "#" + id);
+    const section = document.getElementById(id);
+    const details = document.createElement("details");
+    details.className = "section-controls";
+    const summary = document.createElement("summary");
+    summary.textContent = link.textContent;
+    summary.dataset.section = id;
+    summary.addEventListener("click", () => {
+      if (!details.open && activeSection !== id) location.hash = id;
+    });
+    const panel = document.createElement("div");
+    panel.className = "section-controls-panel";
+    panel.setAttribute("aria-label", title);
+    panel.setAttribute("role", "group");
+    details.append(summary, panel);
+    for (const [label, selector] of groups) {
+      const control = section.querySelector(selector);
+      if (label) {
+        const caption = document.createElement(control.matches("select") ? "label" : "div");
+        caption.className = "control-label";
+        caption.textContent = label;
+        if (control.matches("select")) caption.htmlFor = control.id;
+        panel.append(caption);
+      }
+      panel.append(control);
+    }
+    links[links.indexOf(link)] = summary;
+    expandable.set(id, details);
+    link.replaceWith(details);
+  }
+
+  // Close the mobile menu before the camera reads its position in the page.
+  sidebar.addEventListener("click", event => {
+    if (compact.matches && event.target.closest(".model-selectors button")) setSidebar(false);
+  }, true);
+
+  function setSidebar(open) {
+    sidebar.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+
+  function updateCurrentSection() {
+    const jy = document.body.dataset.example === "jy";
+    const threshold = bar.getBoundingClientRect().bottom + 24;
+    const current = sections.findLast(section => section.getBoundingClientRect().top <= threshold) || sections[0];
+    const next = jy ? null : current.id;
+    if (activeSection !== next) {
+      const previous = expandable.get(activeSection);
+      if (previous) previous.open = false;
+      activeSection = next;
+      const dropdown = expandable.get(next);
+      if (dropdown) dropdown.open = true;
+    }
+    const selected = jy ? null : links.find(link => sectionId(link) === next);
+    for (const link of links) {
+      if (link === selected) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+    document.getElementById("workspace-person").textContent = jy ? "JY" : "Jasper";
+    document.getElementById("workspace-view").textContent = selected?.textContent || "Overview";
+  }
+
+  toggle.hidden = false;
+  setSidebar(!compact.matches);
+  toggle.addEventListener("click", () => setSidebar(sidebar.hidden));
+  compact.addEventListener("change", event => setSidebar(!event.matches));
+  sidebar.addEventListener("click", event => {
+    if (compact.matches && event.target.closest('a[href^="#"]')) setSidebar(false);
+  });
+  document.addEventListener("examplechange", updateCurrentSection);
+  window.addEventListener("scroll", updateCurrentSection, {passive:true});
+  window.addEventListener("resize", updateCurrentSection);
+  updateCurrentSection();
+})();
 </script>
 <script src="site-menu.js" defer></script>
 </body>
