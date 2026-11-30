@@ -1221,7 +1221,7 @@
   <div class="pin2">
 
     <div class="prow"><div class="ptx" data-bounce><h3>Continuous data</h3><p class="pbody">Your twin automatically brings in new readings from connected sensors and wearables alongside your lab results and other health records. It shows what’s missing, why it matters, and what information could fill the gap.</p></div>
-      <div class="pviz sensing-scan" data-bounce><div class="sensing-xray" aria-hidden="true"></div><canvas class="sensing-model" aria-hidden="true"></canvas><canvas data-viz="stream" role="img" aria-label="X-ray-style view of the moving twin beside ten stylized health data traces"></canvas></div></div>
+      <div class="pviz sensing-scan"><div class="sensing-xray" aria-hidden="true"></div><canvas class="sensing-model" aria-hidden="true"></canvas><canvas data-viz="stream" role="img" aria-label="X-ray-style view of the moving twin beside ten stylized health data traces"></canvas></div></div>
     <div class="prow rev"><div class="pviz reasoning-viz" data-bounce>
       <canvas data-viz="base" aria-hidden="true"></canvas>
     </div>
@@ -1870,11 +1870,12 @@ if (LITE) document.documentElement.classList.add("lite");
       if (v.hidden) { if (c.style.display !== "none") c.style.display = "none"; return; }
       const r = v.getBoundingClientRect(), cs = getComputedStyle(v), op = +cs.opacity;
       if (op <= .001 || r.height < 2 || r.bottom < 0 || r.top > innerHeight) { if (c.style.display !== "none") c.style.display = "none"; return; }
-      const sh = wireSheet(i, (f / 30) | 0);
-      if (!sh.complete || !sh.naturalWidth) return;
-      c.style.display = "block"; c.style.left = r.left + "px"; c.style.top = r.top + "px"; c.style.width = r.width + "px"; c.style.height = r.height + "px";
+      c.style.left = r.left + "px"; c.style.top = r.top + "px"; c.style.width = r.width + "px"; c.style.height = r.height + "px";
       c.style.opacity = op; c.style.clipPath = v.style.clipPath || "";
       const m = cs.webkitMaskImage || cs.maskImage || "none"; c.style.webkitMaskImage = c.style.maskImage = m;
+      const sh = wireSheet(i, (f / 30) | 0);
+      if (!sh.complete || !sh.naturalWidth) return;
+      c.style.display = "block";
       const cw = 360, ch = 738;
       const fadeKey = wireFade ? wireFade.map(y => Math.round(y - r.top)).join(":") : "";
       const key = `${f}:${cw}:${ch}:${fadeKey}`;
@@ -2504,7 +2505,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
   function modelBox() {
     const wire = scanWire?.getBoundingClientRect();
     const hasWire = !!(wire && wire.width > 0 && wire.height > 0);
-    return {bounds:hasWire ? wire : scanVideo.getBoundingClientRect(), hasWire};
+    return {bounds:scanVideo.getBoundingClientRect(), hasWire};
   }
   function imagingBox(v) {
     const card = v.cv.getBoundingClientRect();
