@@ -909,7 +909,12 @@
   .bm-chip i { display: flex; align-items: center; gap: 6px; margin-top: 4px; font: normal 500 10.5px/1.2 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: #006e9c; }
   .bm-chip i::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
   .bm-chip i.flag { color: #b5562c; }
-  @media (max-width: 800px) { .bm-chip { min-width: 0; padding: 6px 9px; } .bm-chip b { font-size: 16px; } }
+  @media (max-width: 800px) {
+    .bm-chip { width:122px; min-width:0; padding:6px 8px; }
+    .bm-chip b { font-size:16px; }
+    .bm-chip small,.bm-chip i { font-size:9px; }
+    .bm-chip b span { font-size:9px; }
+  }
   @media (prefers-reduced-motion: reduce) { .bm-dot, .bm-chip, #bmLayer path { transition: none; } .bm.on .bm-dot::after { animation: none; } }
   .alldots { display: none !important; }
   .fs { padding-top: calc(var(--bar) + clamp(80px, 12vh, 140px)) !important; }
@@ -1952,19 +1957,23 @@ if (LITE) document.documentElement.classList.add("lite");
     if (!on || motion.matches && false) { if (bmL.style.display !== "none") { bmL.style.display = "none"; bmSet = -1; } return; }
     bmL.style.display = "block";
     const fr = bmClip || fsEl.getBoundingClientRect(); bmL.style.clipPath = `inset(${Math.max(0, fr.top)}px 0 ${Math.max(0, innerHeight - fr.bottom)}px 0)`;
+    if (bmSet < 0) bmT0 = now;
     const per = 4.6, cyc = Math.floor((now - bmT0) / 1000 / per), ph = ((now - bmT0) / 1000) % per;
-    if (bmSet < 0) { bmT0 = now; }
-    const si = Math.max(0, cyc) % BM.length, set = BM[si];
+    const si = motion.matches ? 0 : Math.max(0, cyc) % BM.length, set = BM[si];
     if (si !== bmSet) { bmSet = si; set.forEach((m, j) => { const el = bmEls[j]; el.classList.remove("on", "out"); bmPaths[j].classList.remove("on", "out");
         el.querySelector("small").textContent = m[2]; el.querySelector("b").innerHTML = m[3] + (m[4] ? `<span>${m[4]}</span>` : ""); const st = el.querySelector("i"); st.textContent = m[5]; st.classList.toggle("flag", !!m[6]); }); }
     // label column on the empty wall to the right of the twin; keep labels apart
-    const lx = Math.min(cx + Wh * .42 + 26, innerWidth - 220), ys = set.map(m => top + m[1] * Hh), ly = ys.slice(), order = ys.map((y, i) => i).sort((a, b) => ys[a] - ys[b]);
+    const compact = innerWidth <= 800;
+    const lx = Math.min(cx + Wh * .42 + 26, innerWidth - (compact ? 132 : 220));
+    const ys = set.map(m => top + m[1] * Hh);
+    const ly = ys.map(y => compact ? Math.max(215, y) : y);
+    const order = ys.map((y, i) => i).sort((a, b) => ys[a] - ys[b]);
     for (let k = 1; k < order.length; k++) { const a = order[k - 1], b = order[k]; if (ly[b] - ly[a] < 86) ly[b] = ly[a] + 86; }
     set.forEach((m, j) => {
       const tk = BMT[si * 3 + j], o = tk ? tk[twinFrame % tk.length] : [0, 0];
       const ax = cx - Wh / 2 + (m[0] + o[0] / 1000) * Wh, ay = top + (m[1] + o[1] / 1000) * Hh, el = bmEls[j], bar = 96, room = innerHeight - 110;
       const fits = ys[j] > bar + 20 && ys[j] < room && ly[j] > bar + 40 && ly[j] < room;
-      const show = fits && ph > .25 + j * .45 && ph < per - .7;
+      const show = fits && (motion.matches || (ph > .25 + j * .45 && ph < per - .7));
       el.classList.toggle("on", show); el.classList.toggle("out", !show && ph >= per - .7); bmPaths[j].classList.toggle("on", show); bmPaths[j].classList.toggle("out", !show && ph >= per - .7);
       el.querySelector(".bm-dot").style.cssText = `left:${ax}px;top:${ay}px`; el.querySelector(".bm-chip").style.cssText = `left:${lx}px;top:${ly[j]}px`;
       bmPaths[j].setAttribute("d", `M${ax} ${ay}L${lx - 22} ${ly[j]}L${lx} ${ly[j]}`);
@@ -2073,6 +2082,9 @@ if (LITE) document.documentElement.classList.add("lite");
       const clip = clipTop > 0 || clipBot < H ? `inset(${Math.max(0, clipTop - top) / Hh * 100}% 0 ${Math.max(0, top + Hh - clipBot) / Hh * 100}% 0)` : "";
       if (el.style.clipPath !== clip) el.style.clipPath = clip;
     }
+    const sr = steps.getBoundingClientRect();
+    bmClip = { top: Math.max(sr.top, bandTop, 0), bottom: Math.min(sr.bottom, H) };
+    bmUpdate(si0 === 2 && hiOK && sr.top < H * .3 && sr.bottom > H * .7, now, cx, top, Wh, Hh);
     const elTop = cur.top - cur.size / 2, elBot = cur.top + cur.size / 2;
     const cut = !hiOK ? `inset(${Math.max(-5, (bandTop - elTop) / cur.size * 100).toFixed(2)}% -30% -5% -30%)` : full ? "" : `inset(${Math.max(-5, (bandTop - elTop) / cur.size * 100).toFixed(2)}% -30% ${Math.max(-5, (elBot - bandBot) / cur.size * 100).toFixed(2)}% -30%)`;
     both.forEach(v => { if (v.style.clipPath !== cut) v.style.clipPath = cut; v.classList.toggle("is-swapped", full); });
