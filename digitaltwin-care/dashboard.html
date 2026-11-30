@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore the lab results, weight and wearable trends behind Jasper’s example Digital Twin.">
+<title>Health dashboard · digitaltwin.care</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400&display=swap">
+<link rel="stylesheet" href="site-menu.css?v=5">
+<link rel="stylesheet" href="site-footer.css?v=1">
+<link rel="stylesheet" href="health-dashboard.css">
+<style>
+:root { --bg: #f3f2e9; --ink: #1c1b17; --blue: #0096d6; --sans: "DM Sans", Arial, sans-serif; --serif: Newsreader, Georgia, serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.5 var(--sans); }
+.bar .logo { color: var(--ink); }
+main { width: min(1040px, calc(100% - 2 * var(--edge))); margin-inline: auto; padding-block: clamp(35px, 6vw, 85px); }
+main > header { margin-bottom: 24px; }
+h1 { margin: .3rem 0 .4rem; font: 400 clamp(2.75rem, 6vw, 5.5rem)/1.02 var(--serif); letter-spacing: -.035em; }
+main > header p { margin: 0; color: #505f58; }
+main a { color: #006d99; }
+.skip { position: fixed; z-index: 20; top: 12px; left: 12px; transform: translateY(-150%); padding: 8px; background: var(--bg); }
+.skip:focus { transform: none; }
+</style>
+<script src="health-dashboard.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Main navigation">
+  <a class="logo" href="./"><span>digitaltwin</span><span class="c">.care</span></a>
+  <button class="primary-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation">Menu</button>
+  <ul class="primary-links" id="primary-menu">
+    <li><a href="product.html">Product</a></li>
+    <li><a href="examples.html">Examples</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+  </ul>
+  <a class="sign" href="index.html#s6"><span class="l">Build my free twin</span><span class="s">Build my twin</span> <span aria-hidden="true">→</span></a>
+</nav>
+<main id="main">
+  <header>
+    <a href="product.html#visualisation">Product visualisation</a>
+    <h1>Health at a glance</h1>
+    <p>Explore Jasper’s example lab results, weight and wearable readings.</p>
+  </header>
+  <div class="health-dashboard" data-health-dashboard>
+    <div class="dashboard-metrics" aria-label="Choose a health metric">
+      <div class="metric-group dashboard-recorded"><h2>Lab results &amp; weight</h2></div>
+      <div class="metric-group dashboard-wearables"><h2>Wearable signals · Simulated</h2></div>
+    </div>
+    <div class="dashboard-trend">
+      <header>
+        <div><h2>Trend</h2><p class="dashboard-status"></p></div>
+        <output class="dashboard-reading" aria-live="polite"></output>
+      </header>
+      <div class="dashboard-chart"></div>
+      <div class="dashboard-controls">
+        <label>Reading date<select class="dashboard-dates"></select></label>
+        <a class="dashboard-source" href="examples.html#health-summary">View source in Examples</a>
+      </div>
+    </div>
+    <noscript><p><a href="examples.html#health-summary">See the readings on the Examples page</a>.</p></noscript>
+  </div>
+</main>
+<script src="site-footer.js?v=1"></script>
+<script src="site-menu.js" defer></script>
+</body>
+</html>

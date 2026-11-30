@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 <link rel="stylesheet" href="site-menu.css?v=5">
 <link rel="stylesheet" href="site-footer.css?v=1">
+<link rel="stylesheet" href="health-dashboard.css">
+<script src="health-dashboard.js" defer></script>
 <style>
 :root {
   --bg: #f3f2e9;
@@ -98,6 +100,8 @@ h1 em { color: var(--product-accent); font-style: normal; }
   .signup-intro { padding: 24px; }
   .signup-benefits { padding: 16px 24px 20px; }
 }
+.visualisation-dashboard-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .45rem 1rem; margin-bottom: .65rem; }
+.visualisation-dashboard-head a { color: var(--product-accent); text-underline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -177,10 +181,28 @@ h1 em { color: var(--product-accent); font-style: normal; }
             <p>Compare results over time and open the readings that make up a trend.</p>
           </div>
           <div class="feature-stage">
-            <figure class="product-window">
-              <figcaption class="window-bar">Data visualisation · Example</figcaption>
-              <img src="product-previews/charts.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The demo Biomarkers view with an expanded chart and source readings.">
-            </figure>
+            <div class="visualisation-dashboard-head">
+              <strong>Jasper’s example dashboard</strong>
+              <a href="dashboard.html">Open full dashboard</a>
+            </div>
+            <div class="health-dashboard" data-health-dashboard>
+              <div class="dashboard-metrics" aria-label="Choose a health metric">
+                <div class="metric-group dashboard-recorded"><h4>Lab results &amp; weight</h4></div>
+                <div class="metric-group dashboard-wearables"><h4>Wearable signals · Simulated</h4></div>
+              </div>
+              <div class="dashboard-trend">
+                <header>
+                  <div><h4>Trend</h4><p class="dashboard-status"></p></div>
+                  <output class="dashboard-reading" aria-live="polite"></output>
+                </header>
+                <div class="dashboard-chart"></div>
+                <div class="dashboard-controls">
+                  <label>Reading date<select class="dashboard-dates"></select></label>
+                  <a class="dashboard-source" href="examples.html#health-summary">View source in Examples</a>
+                </div>
+              </div>
+              <noscript><p><a href="examples.html#health-summary">See the readings on the Examples page</a>.</p></noscript>
+            </div>
           </div>
         </section>
         <section class="feature" id="wearables" aria-labelledby="wearables-title">
