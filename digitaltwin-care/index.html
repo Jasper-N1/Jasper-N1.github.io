@@ -363,11 +363,12 @@
     isolation:isolate; background:radial-gradient(ellipse at 52% 45%,#284653,#142934 77%);
     mask-image:linear-gradient(90deg,#000 0 80%,transparent); }
   .plat .sensing-scan canvas { top:0; height:100%; }
-  .sensing-model { pointer-events:none; clip-path:inset(0 47% 0 0);
+  .sensing-window { position:absolute; inset:0 47% 0 0; overflow:hidden; pointer-events:none; }
+  .plat .sensing-window .sensing-model { inset:0 auto auto 0; width:500px; height:1344px; transform-origin:0 0;
     filter:grayscale(1) sepia(1) hue-rotate(158deg) saturate(1.25) contrast(1.16) brightness(1.14); }
   @media(max-width:800px){
     .sensing-xray { left:auto; right:0; mask-image:linear-gradient(270deg,#000 0 80%,transparent); }
-    .sensing-model { clip-path:inset(0 0 0 47%); }
+    .sensing-window { inset:0 0 0 47%; }
   }
   .plat .intervention-viz { display:grid; grid-template-rows:41px 1fr auto; min-height:326px; background:transparent; border-color:#a1b9b7; }
   .intervention-viz .ph2 { background:transparent; }
@@ -1221,7 +1222,7 @@
   <div class="pin2">
 
     <div class="prow"><div class="ptx" data-bounce><h3>Continuous data</h3><p class="pbody">Your twin automatically brings in new readings from connected sensors and wearables alongside your lab results and other health records. It shows what’s missing, why it matters, and what information could fill the gap.</p></div>
-      <div class="pviz sensing-scan"><div class="sensing-xray" aria-hidden="true"></div><canvas class="sensing-model" aria-hidden="true"></canvas><canvas data-viz="stream" role="img" aria-label="X-ray-style view of the moving twin beside ten stylized health data traces"></canvas></div></div>
+      <div class="pviz sensing-scan"><div class="sensing-xray" aria-hidden="true"></div><div class="sensing-window" aria-hidden="true"><canvas class="sensing-model" width="500" height="1344"></canvas></div><canvas data-viz="stream" role="img" aria-label="X-ray-style view of the moving twin beside ten stylized health data traces"></canvas></div></div>
     <div class="prow rev"><div class="pviz reasoning-viz" data-bounce>
       <canvas data-viz="base" aria-hidden="true"></canvas>
     </div>
@@ -1756,12 +1757,13 @@ if (LITE) document.documentElement.classList.add("lite");
     });
   }
   function drawFrame(now) {
-    const index = frame >> 2, next = (index + 1) % sheetCount;
+    const index = frame >> 2, next = (index + 1) % sheetCount, following = (index + 2) % sheetCount;
     for (const [key, sheet] of sheets) {
-      if (key !== index && key !== next) { sheet.image?.close?.(); sheets.delete(key); }
+      if (key !== index && key !== next && key !== following) { sheet.image?.close?.(); sheets.delete(key); }
     }
     const image = walkSheet(index);
     walkSheet(next);
+    walkSheet(following);
     if (canStream) {
       let buffered = true;
       // Fetch bytes ahead over the network without decoding the images.
@@ -1881,6 +1883,7 @@ if (LITE) document.documentElement.classList.add("lite");
       const key = `${f}:${cw}:${ch}:${fadeKey}`;
       if (wirePainted[i] === key) return;
       wirePainted[i] = key;
+      c.dataset.paint = key;
       if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
       g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, cw, ch); g.drawImage(sh, sx, sy, 360, 738, 0, 0, cw, ch);
       g.globalCompositeOperation = "source-in"; g.fillStyle = i === 0 ? "#1c1b17" : "#ffffff"; g.fillRect(0, 0, cw, ch);
@@ -2107,9 +2110,11 @@ if (LITE) document.documentElement.classList.add("lite");
   const reveal = document.createElement("canvas"); reveal.width = 250; reveal.height = 672;
   const revealG = reveal.getContext("2d");
   function captureBody() {
-    const height = cur.size * .936 / .956, width = height * 500 / 1344;
-    return {height, width, left: cur.px / 100 * innerWidth - width / 2,
-      top: cur.top - .47 * cur.size - .019 * height};
+    const bounds = wireCv[0].getBoundingClientRect();
+    const box = bounds.width ? bounds : video.getBoundingClientRect();
+    const height = box.height * .936 / .956, width = height * 500 / 1344;
+    return {height, width, left: box.left + (box.width - width) / 2,
+      top: box.top + .03 * box.height - .019 * height};
   }
   function setIntakeBatch(batch, still = false) {
     intakeCards.innerHTML = captureBatches[batch].map(([kind,title,result,,field,value],i) => {
@@ -2204,7 +2209,15 @@ if (LITE) document.documentElement.classList.add("lite");
     }
     revealG.save(); revealG.globalCompositeOperation="source-in";
     revealG.drawImage(hiVidOK ? hiWrap : capturePoster,0,0,width,height); revealG.restore();
-    gg.drawImage(reveal,body.left,body.top,body.width,body.height);
+    const wire = wireCv[0], bounds = wire.getBoundingClientRect();
+    if (bounds.width > 0) {
+      gg.drawImage(reveal,body.left,body.top,body.width,body.height);
+      // Keep the colour reveal within the silhouette actually displayed this frame.
+      gg.save();
+      gg.globalCompositeOperation = "destination-in";
+      gg.drawImage(wire,bounds.left,bounds.top,bounds.width,bounds.height);
+      gg.restore();
+    }
     for(const [region,start] of captureFocus){
       const t=(now-start)/320;
       if(t>=1)continue;
@@ -2252,7 +2265,7 @@ if (LITE) document.documentElement.classList.add("lite");
   land3d = (k, rx, x, y) => { T3.land(k, rx); rings.push({ x, y, t: 0 }); };
   function heroLoop(now) {
     const blueTop = statement.getBoundingClientRect().top, H = innerHeight, W = innerWidth;
-    const capMode = (steps.classList.contains("capture-in-view") || (steps.dataset.i === "1" && lineBot !== null && lineBot > 0)) && steps.getBoundingClientRect().top < H * .55;
+    const capMode = steps.classList.contains("capture-in-view") && steps.getBoundingClientRect().top < H * .55;
     const G2 = !hero;
     const on = cur && capMode && !document.hidden && !video.hidden;
     if (!on) { heroLoop.was = false; heroRaf = 0; t3Active = false; heroCv.style.display = hsCv.style.display = glowCv.style.display = t3Cv.style.display = "none"; both.forEach(v => v.classList.remove("is-hero", "is-3d")); return; }
@@ -2503,22 +2516,6 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const scanWire = document.querySelector(".wire-cv");
   const scanVideo = document.getElementById("body-video");
   const scanColourFrame = document.getElementById("twin-colour-frame");
-  function modelBox() {
-    const wire = scanWire?.getBoundingClientRect();
-    const hasWire = !!(wire && wire.width > 0 && wire.height > 0);
-    return {bounds:scanVideo.getBoundingClientRect(), hasWire};
-  }
-  function imagingBox(v) {
-    const card = v.cv.getBoundingClientRect();
-    const {bounds:box,hasWire} = modelBox();
-    const sx = v.W / (card.width || v.W || 1), sy = v.H / (card.height || v.H || 1);
-    return {x:(box.left-card.left)*sx, y:(box.top-card.top)*sy, w:box.width*sx, h:box.height*sy, hasWire};
-  }
-  function drawImagingModel(g, box, source) {
-    const height=box.h*.936/.956, width=height*500/1344;
-    g.drawImage(source,box.x+(box.w-width)/2,box.y+box.h*.03-height*.019,width,height);
-  }
-
   // Stylized traces for ECG, breathing, pulse, glucose, sleep stages,
   // blood pressure, activity, temperature, HRV, and lung airflow.
   const sensingTraces = [
@@ -2544,17 +2541,25 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const elapsed = still ? 1.4 : st.elapsed;
     const index = Math.floor(elapsed / interval), phase = (elapsed % interval) / interval;
     const trace = sensingTraces[index];
-    if (sensingModel.width !== v.cv.width || sensingModel.height !== v.cv.height) {
-      sensingModel.width = v.cv.width;
-      sensingModel.height = v.cv.height;
-    }
-    const scan = sensingContext;
-    scan.setTransform(sensingModel.width/W,0,0,sensingModel.height/H,0,0);
-    scan.clearRect(0,0,W,H);
-    const box = imagingBox(v);
-    if (box.w > 0 && box.h > 0) {
-      const source = !still && scanColourFrame?.hasAttribute("data-frame") ? scanColourFrame : panelModel;
-      if (source === scanColourFrame || panelModel.naturalWidth) drawImagingModel(scan,box,source);
+    const windowBounds = sensingModel.parentElement.getBoundingClientRect();
+    const wire = scanWire?.getBoundingClientRect();
+    const box = wire?.width ? wire : scanVideo.getBoundingClientRect();
+    sensingModel.hidden = !box.width;
+    if (box.width) {
+      const height = box.height * .936 / .956, width = height * 500 / 1344;
+      const x = box.left + (box.width - width) / 2 - windowBounds.left;
+      const y = box.top + .03 * box.height - .019 * height - windowBounds.top;
+      sensingModel.style.transform = `translate3d(${x}px,${y}px,0) scale(${height / 1344})`;
+      const frame = still ? undefined : scanColourFrame?.dataset.frame;
+      const source = frame === undefined ? panelModel : scanColourFrame;
+      if (st.sensingFrame !== source || st.sensingFrameNumber !== frame) {
+        if (source === scanColourFrame || panelModel.naturalWidth) {
+          sensingContext.clearRect(0,0,500,1344);
+          sensingContext.drawImage(source,0,0,500,1344);
+          st.sensingFrame = source;
+          st.sensingFrameNumber = frame;
+        }
+      }
     }
     const narrow=innerWidth<=800;
     const left=narrow ? 13 : W*.56, right=narrow ? W*.44 : W-17, top=H*.24, bottom=H*.76;
@@ -2603,14 +2608,15 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const thermalRegions = [
     [[.49,.51],[.43,.69],[.59,.72]], [[.55,.27],[.48,.38]], [[.50,.105],[.55,.28]]
   ];
+  let heatPaint;
   const thermal = () => {
-    const {bounds,hasWire} = modelBox();
+    const bounds = scanWire.getBoundingClientRect();
     const card = intervention.getBoundingClientRect();
     const opacity = Math.max(0,Math.min(1,card.bottom/90,(innerHeight-card.top)/90));
     const overlaps = bounds.width > 0 && bounds.height > 0 &&
       bounds.right > card.left && bounds.left < card.right &&
       bounds.bottom > card.top && bounds.top < card.bottom;
-    if (!overlaps || !opacity || (!hasWire && !panelModel.naturalWidth)) {
+    if (!overlaps || !opacity || !scanWire.dataset.paint) {
       heatCanvas.hidden = true;
       return;
     }
@@ -2622,8 +2628,11 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
     heatCanvas.style.width = bounds.width+"px";
     heatCanvas.style.height = bounds.height+"px";
     heatCanvas.style.opacity = opacity;
-    g.clearRect(0,0,w,h);
     const selected = buttons.findIndex(button=>button.getAttribute("aria-pressed")==="true");
+    const paint = scanWire.dataset.paint + ":" + selected;
+    if (paint === heatPaint) return;
+    heatPaint = paint;
+    g.clearRect(0,0,w,h);
     const coverage = g.createLinearGradient(0,0,0,h);
     coverage.addColorStop(0,"rgba(45,147,191,.62)");
     coverage.addColorStop(.45,"rgba(47,161,164,.60)");
@@ -2660,8 +2669,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       g.fillStyle=color;g.fillRect(cx-radius,cy-radius,2*radius,2*radius);
     });
     g.save();g.globalCompositeOperation="destination-in";
-    if(hasWire){g.filter="blur(1px)";g.drawImage(scanWire,0,0,w,h);}
-    else drawImagingModel(g,{x:0,y:0,w,h},panelModel);
+    g.filter="blur(1px)";
+    g.drawImage(scanWire,0,0,w,h);
     g.restore();
   };
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
