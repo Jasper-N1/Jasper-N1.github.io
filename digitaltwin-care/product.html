@@ -3,38 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="See how digitaltwin.care reads medical records, syncs wearables and helps you explore your health data in chat.">
+<meta name="description" content="Explore seven digitaltwin.care features for understanding, organising and sharing your health data.">
 <title>Product · digitaltwin.care</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 <link rel="stylesheet" href="site-menu.css?v=5">
 <link rel="stylesheet" href="site-footer.css?v=1">
 <style>
-:root{--bg:#f3f2e9;--ink:#1c1b17;--blue:#0096d6;--action:#006b90;--muted:#4d5751;--paper:#fffcf2;--line:#ccd7ce;--sans:"DM Sans",Arial,sans-serif;--serif:Newsreader,Georgia,serif;--mono:"DM Mono",monospace}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:400 16px/1.5 var(--sans)}
-a{color:var(--action);text-underline-offset:3px}.bar .logo{color:var(--ink)}
-a:focus-visible{outline:2px solid var(--action);outline-offset:3px}
-.skip{position:fixed;left:12px;top:12px;z-index:20;padding:8px;background:var(--paper);transform:translateY(-150%)}.skip:focus{transform:none}
-.wrap{width:min(1180px,calc(100% - 2 * var(--edge)));margin:auto}
-.hero{padding:clamp(48px,9vw,120px) 0 40px}.hero p:last-child{max-width:58ch}
-h1,h2,h3{margin:0;font:400 34px/1.06 var(--serif);letter-spacing:-.025em}
-h1{font-size:clamp(48px,7vw,94px);max-width:12ch}h1 em{color:var(--action);font-style:normal}
-h2{font-size:clamp(32px,4vw,55px)}h3{font-size:clamp(22px,2.2vw,30px)}
-p{margin:11px 0 0;color:var(--muted)}.kicker,.label{font:500 11px/1.35 var(--mono);letter-spacing:.075em;text-transform:uppercase;color:var(--action)}
-.kicker{margin:0 0 10px}.jumps{display:flex;gap:8px;flex-wrap:wrap;margin-top:23px}
-.jumps a{padding:6px 12px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-weight:600;font-size:13px}
-.jumps a:hover{background:#dfeee9}.product-section{scroll-margin-top:calc(var(--bar) + 16px);padding:clamp(34px,6vw,76px) 0;border-top:1px solid var(--line)}
-.section-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,6vw,85px);align-items:center}
-.copy p{max-width:44ch}.copy a{display:inline-block;margin-top:13px;font-size:14px}
-.panel{padding:clamp(15px,2.5vw,29px);border:1px solid var(--line);border-radius:10px;background:var(--paper)}
-.pipeline{display:grid;gap:9px;list-style:none;margin:0;padding:0}.pipeline li{display:grid;grid-template-columns:94px minmax(0,1fr);gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
-.pipeline li:last-child{border-bottom:0}.pipeline strong,.signal strong{color:#244e4c}.pipeline small,.signal small{display:block;color:var(--muted)}
-.pipeline .label{background:#e7f0eb;border-radius:4px;padding:6px 7px;width:fit-content}
-.signal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:13px}
-.signal{padding-top:8px;border-top:1px solid var(--line);font-size:13px}.signal small{font-size:11px}.wave{width:100%;height:auto;display:block;margin-top:17px}
-.chat p{margin:0}.chat .question{width:fit-content;margin-left:auto;padding:10px 13px;background:#dbece8;border-radius:9px;color:#234649}
-.chat .answer{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}.chat .answer p+p{margin-top:10px}.chat .source{font-size:12px}
-
-@media(max-width:760px){.section-grid{grid-template-columns:1fr}.hero{padding-top:38px}.pipeline li{grid-template-columns:75px minmax(0,1fr);gap:8px}}
+:root {
+  --bg: #f3f2e9;
+  --ink: #1c1b17;
+  --blue: #0096d6;
+  --product-accent: #006d99;
+  --product-muted: #565c54;
+  --product-line: #d5d9cb;
+  --sans: "DM Sans", Arial, sans-serif;
+  --serif: Newsreader, Georgia, serif;
+  --mono: "DM Mono", monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.5 var(--sans); }
+.bar .logo { color: var(--ink); }
+a:focus-visible { outline: 2px solid var(--product-accent); outline-offset: 4px; }
+.skip { position: fixed; top: 12px; left: 12px; z-index: 20; padding: 8px; background: var(--bg); transform: translateY(-150%); }
+.skip:focus { transform: none; }
+.wrap { width: min(1480px, 82%); margin-inline: auto; }
+.hero { padding-top: clamp(50px, 7vw, 100px); text-align: center; }
+.kicker { margin: 0 0 1rem; color: var(--product-accent); font: 500 .875rem var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+h1, h2 { margin: 0; font: 400 clamp(2.5rem, 5vw, 4.65rem)/1.02 var(--serif); letter-spacing: -.035em; }
+h1 { margin-inline: auto; max-width: 100%; font-size: clamp(3.15rem, 5.2vw, 5.75rem); text-wrap: balance; }
+h1 em { color: var(--product-accent); font-style: normal; }
+.hero-copy > p:not(.kicker) { margin: 1.15rem auto 0; max-width: 47ch; color: var(--product-muted); font-size: clamp(1rem, 1.45vw, 1.25rem); }
+.hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .65rem; margin-top: 1.5rem; }
+.hero-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: .65rem 1rem; border: 1px solid var(--product-accent); border-radius: 6px; color: var(--product-accent); font-weight: 600; text-decoration: none; }
+.hero-actions .primary { background: var(--product-accent); color: #fff; }
+.hero-actions a:hover { box-shadow: 0 0 0 2px #006d9925; }
+.hero-stage { margin-block: clamp(36px, 5vw, 87px) 0; }
+.hero-stage .window-bar { justify-content: space-between; }
+.hero-stage .window-bar::before { content: none; }
+.hero-motion { padding: .15rem .4rem; border: 1px solid #a8c3c9; border-radius: 5px; background: #fff; color: var(--product-accent); font: 500 .8rem var(--sans); cursor: pointer; }
+.hero-motion:hover { background: #eaf1f0; }
+.hero-motion:focus-visible { outline: 2px solid var(--product-accent); outline-offset: 3px; }
+.hero-demo { display: block; width: 100%; height: auto; aspect-ratio: 2; background: #fff; }
+.product-window { overflow: hidden; margin: 0; border: 1px solid #b9cdd0; border-radius: 9px; background: #fff; box-shadow: 0 12px 28px #304b551a; }
+.window-bar { display: flex; align-items: center; gap: .48rem; padding: .6rem .85rem; border-bottom: 1px solid #dce4df; background: #f4f8f6; color: #425b61; font: 500 .8rem var(--mono); }
+.window-bar::before { content: ""; width: .6rem; height: .6rem; border: 2px solid var(--blue); border-radius: 50%; }
+.product-window img { display: block; width: 100%; height: auto; }
+.hero-stage .product-window { border-radius: 12px; }
+.explorer { padding-block: clamp(55px, 8vw, 110px); scroll-margin-top: calc(var(--bar) + 14px); }
+.explorer-title { margin-bottom: clamp(24px, 4vw, 48px); }
+.explorer-grid { display: grid; grid-template-columns: minmax(185px, .85fr) minmax(0, 2.65fr); border: 1px solid var(--product-line); border-radius: 10px; background: #f8f8f0; }
+.feature-menu { position: sticky; top: calc(var(--bar) + 12px); align-self: start; padding: clamp(18px, 3.5vw, 45px) 0; }
+.feature-menu ul { margin: 0; padding: 0; list-style: none; }
+.feature-menu a { display: block; padding: .55rem 1rem .55rem clamp(18px, 3vw, 36px); border-left: 3px solid transparent; color: var(--product-muted); font-weight: 500; text-decoration: none; }
+.feature-menu a:hover, .feature-menu a[aria-current] { color: var(--product-accent); background: #e8f0e9; }
+.feature-menu a[aria-current] { border-color: var(--blue); font-weight: 700; }
+.feature-menu a:focus-visible { outline-offset: -4px; }
+.feature-content { min-width: 0; border-left: 1px solid var(--product-line); }
+.feature { scroll-margin-top: calc(var(--bar) + 14px); }
+.feature + .feature { border-top: 1px solid var(--product-line); }
+.feature-copy { padding: clamp(24px, 4vw, 56px) clamp(18px, 4.3vw, 62px); }
+.feature-copy h3, .feature-copy p { display: inline; margin: 0; font: 400 clamp(1.2rem, 1.8vw, 1.6rem)/1.45 var(--sans); letter-spacing: -.02em; }
+.feature-copy h3 { font-weight: 700; }
+.feature-copy p { color: var(--product-muted); }
+.feature-stage { padding: clamp(12px, 4vw, 55px) clamp(12px, 4.5vw, 65px); border-top: 1px solid var(--product-line); background: var(--stage, #e5eeeb); }
+.feature-stage .product-window { max-height: clamp(210px, 37vw, 445px); }
+#parsing, #reports { --stage: #ece9df; }
+#visualisation, #wearables { --stage: #e1edf1; }
+#sharing, #notes { --stage: #e7ece0; }
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 2 * var(--edge)); }
+  h1 { max-width: 14ch; }
+  .explorer-grid { grid-template-columns: minmax(0, 1fr); }
+  .feature-menu { top: var(--bar); z-index: 2; padding: 0 .35rem; border-bottom: 1px solid var(--product-line); background: #f8f8f0; overflow-x: auto; scrollbar-width: thin; }
+  .feature-menu ul { display: flex; width: max-content; }
+  .feature-menu a { padding: .65rem .7rem; border-left: 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .feature-content { border-left: 0; }
+  .feature { scroll-margin-top: calc(var(--bar) + 55px); }
+  .feature-stage .product-window { max-height: none; }
+}
 </style>
 </head>
 <body>
@@ -53,51 +99,199 @@ p{margin:11px 0 0;color:var(--muted)}.kicker,.label{font:500 11px/1.35 var(--mon
 </nav>
 <main id="main">
   <header class="hero wrap">
-    <p class="kicker">Product</p>
-    <h1>From health data to <em>clear answers.</em></h1>
-    <p>See how your twin reads medical records, brings in new measurements, and gives you a place to ask what changed.</p>
-    <nav class="jumps" aria-label="On this page"><a href="#parsing">Parsing</a><a href="#wearables">Wearables</a><a href="#chat">Chat</a></nav>
+    <div class="hero-copy">
+      <p class="kicker">Digital Twin product</p>
+      <h1>Your health data, <em>in context.</em></h1>
+      <p>Bring your records, wearables and everyday observations into one place. See what changed and share what matters.</p>
+      <div class="hero-actions">
+        <a class="primary" href="index.html#s6">Build my free twin</a>
+        <a href="#features">Explore the features</a>
+      </div>
+    </div>
+    <div class="hero-stage">
+      <figure class="product-window">
+        <figcaption class="window-bar">
+          <span>Digital Twin · Sample workspace</span>
+          <button class="hero-motion" type="button" hidden>Pause animation</button>
+        </figcaption>
+        <video class="hero-demo" width="2160" height="1080" muted loop playsinline preload="none" poster="product-previews/chat-start.webp" data-src="product-previews/chat-workflow.mp4" aria-label="Demo of asking a health question, receiving an answer and opening the evidence panel."></video>
+      </figure>
+    </div>
   </header>
-  <section class="product-section" id="parsing" aria-labelledby="parsing-title">
-    <div class="wrap section-grid">
-      <div class="copy"><h2 id="parsing-title">Parsing</h2><p>Upload a lab PDF, a scan report or a clinician’s letter. Your twin reads the document, extracts the useful details, and adds them to your record with their source when available.</p><a href="examples.html#labs">Explore Jasper’s lab records →</a></div>
-      <article class="panel">
-        <p class="kicker">Example · lipid panel PDF</p>
-        <ol class="pipeline">
-          <li><span class="label">Parse</span><div><strong>Read the document</strong><small>Recognise the lab panel and locate the results.</small></div></li>
-          <li><span class="label">Extract</span><div><strong>LDL cholesterol · 2.98 mmol/L</strong><small>Capture the value, unit and measurement date.</small></div></li>
-          <li><span class="label">Add</span><div><strong>18 November 2026 · N1 laboratory record</strong><small>Place the result on the timeline so it can be compared with earlier draws.</small></div></li>
-        </ol>
-      </article>
-    </div>
-  </section>
-  <section class="product-section" id="wearables" aria-labelledby="wearables-title">
-    <div class="wrap section-grid">
-      <div class="copy"><h2 id="wearables-title">Wearables</h2><p>Connect a supported device to bring sleep, heart rate and activity into the timeline. Read them alongside other data, such as a meal photo or an exercise log, to see what happened around a change.</p><a href="examples.html#wear">Explore the wearable preview →</a></div>
-      <article class="panel">
-        <p class="kicker">Illustrative device sync</p>
-        <h3>A day in context</h3>
-        <svg class="wave" viewBox="0 0 500 107" role="img" aria-label="Illustrative daily pulse trace">
-          <path d="M0 24H500M0 53H500M0 82H500" fill="none" stroke="#d5dfd9"/>
-          <path d="M0 74L25 77L51 74L78 79L108 75L137 70L159 53L184 62L210 55L237 57L255 66L285 61L310 55L335 40L350 19L366 37L389 29L404 47L433 53L468 62L500 66" fill="none" stroke="#137c94" stroke-width="2.5"/>
-          <circle cx="350" cy="19" r="4.5" fill="#137c94"/>
-        </svg>
-        <div class="signal-grid"><div class="signal"><strong>Sleep</strong><small>Overnight</small></div><div class="signal"><strong>Heart rate</strong><small>Across the day</small></div><div class="signal"><strong>Activity</strong><small>During a session</small></div></div>
-      </article>
-    </div>
-  </section>
-  <section class="product-section" id="chat" aria-labelledby="chat-title">
-    <div class="wrap section-grid">
-      <div class="copy"><h2 id="chat-title">Chat</h2><p>Ask a question about your record. Start with a change you noticed, compare readings over time, or identify what’s missing before your next appointment.</p><a href="examples.html#medical-analysis">Read Jasper’s clinical summary →</a></div>
-      <article class="panel chat">
-        <p class="kicker">Example conversation</p>
-        <p class="question">How has my LDL changed?</p>
-        <div class="answer"><p>It was <strong>3.61 mmol/L</strong> in May 2026 and <strong>2.98 mmol/L</strong> in November. The latest value is lower and remains above the lab’s upper limit of 2.58 mmol/L.</p><p class="source"><a href="examples.html#labs">Source · Jasper’s lab results</a></p></div>
-      </article>
+  <section id="features" class="explorer wrap" aria-labelledby="features-title">
+    <h2 id="features-title" class="explorer-title">Explore your digital twin</h2>
+    <div class="explorer-grid">
+      <nav class="feature-menu" aria-label="Product features">
+        <ul>
+          <li><a href="#chat">Chat</a></li>
+          <li><a href="#parsing">Data extraction from records</a></li>
+          <li><a href="#visualisation">Data visualisation</a></li>
+          <li><a href="#wearables">Wearables integration</a></li>
+          <li><a href="#reports">Report generation</a></li>
+          <li><a href="#sharing">Sharing</a></li>
+          <li><a href="#notes">Notes &amp; Memory</a></li>
+        </ul>
+      </nav>
+      <div class="feature-content">
+        <section class="feature" id="chat" aria-labelledby="chat-title">
+          <div class="feature-copy">
+            <h3 id="chat-title">Ask about your health.</h3>
+            <p>Start with a question about what changed and follow the records behind the answer.</p>
+          </div>
+          <div class="feature-stage">
+            <figure class="product-window">
+              <figcaption class="window-bar">Chat · Example</figcaption>
+              <img src="product-previews/welcome.webp" width="1440" height="900" loading="lazy" decoding="async" alt="A Digital Twin demo conversation with an answer and a supporting evidence panel.">
+            </figure>
+          </div>
+        </section>
+        <section class="feature" id="parsing" aria-labelledby="parsing-title">
+          <div class="feature-copy">
+            <h3 id="parsing-title">Turn documents into data.</h3>
+            <p>Bring lab results, scans and visit summaries into your twin so the details can be traced back to their source.</p>
+          </div>
+          <div class="feature-stage">
+            <figure class="product-window">
+              <figcaption class="window-bar">Data extraction from records · Example</figcaption>
+              <img src="product-previews/records.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The demo Records view with uploaded documents, dates and processing statuses.">
+            </figure>
+          </div>
+        </section>
+        <section class="feature" id="visualisation" aria-labelledby="visualisation-title">
+          <div class="feature-copy">
+            <h3 id="visualisation-title">See what changed.</h3>
+            <p>Compare results over time and open the readings that make up a trend.</p>
+          </div>
+          <div class="feature-stage">
+            <figure class="product-window">
+              <figcaption class="window-bar">Data visualisation · Example</figcaption>
+              <img src="product-previews/charts.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The demo Biomarkers view with an expanded chart and source readings.">
+            </figure>
+          </div>
+        </section>
+        <section class="feature" id="wearables" aria-labelledby="wearables-title">
+          <div class="feature-copy">
+            <h3 id="wearables-title">Put daily readings in context.</h3>
+            <p>See sleep, recovery and activity alongside the rest of your health history.</p>
+          </div>
+          <div class="feature-stage">
+            <figure class="product-window">
+              <figcaption class="window-bar">Wearables integration · Example</figcaption>
+              <img src="product-previews/wearables.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Digital Twin Examples page showing a recovery calendar, resting heart rate and cardio fitness.">
+            </figure>
+          </div>
+        </section>
+        <section class="feature" id="reports" aria-labelledby="reports-title">
+          <div class="feature-copy">
+            <h3 id="reports-title">Pull the story together.</h3>
+            <p>Use a report to review the measurements and changes that matter for a follow-up.</p>
+          </div>
+          <div class="feature-stage">
+            <figure class="product-window">
+              <figcaption class="window-bar">Report generation · Example</figcaption>
+              <img src="product-previews/reports.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The demo Reports library showing health overview, cardiometabolic review and clinician handoff.">
+            </figure>
+          </div>
+        </section>
+        <section class="feature" id="sharing" aria-labelledby="sharing-title">
+          <div class="feature-copy">
+            <h3 id="sharing-title">Share with who needs to know.</h3>
+            <p>Prepare a concise handoff with the relevant findings and questions for your next conversation.</p>
+          </div>
+          <div class="feature-stage">
+            <figure class="product-window">
+              <figcaption class="window-bar">Sharing · Example</figcaption>
+              <img src="product-previews/sharing.webp" width="1440" height="900" loading="lazy" decoding="async" alt="A demo chat preparing a clinician handoff with findings and follow-up points.">
+            </figure>
+          </div>
+        </section>
+        <section class="feature" id="notes" aria-labelledby="notes-title">
+          <div class="feature-copy">
+            <h3 id="notes-title">Keep the details you notice.</h3>
+            <p>Save observations and questions so you can find the context again when you need it.</p>
+          </div>
+          <div class="feature-stage">
+            <figure class="product-window">
+              <figcaption class="window-bar">Notes &amp; Memory · Example</figcaption>
+              <img src="product-previews/notes.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The demo Notes view, showing saved patient observations.">
+            </figure>
+          </div>
+        </section>
+      </div>
     </div>
   </section>
 </main>
 <script src="site-footer.js?v=1"></script>
 <script src="site-menu.js" defer></script>
+<script>
+(() => {
+  const video = document.querySelector(".hero-demo");
+  const control = document.querySelector(".hero-motion");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  async function play() {
+    if (!video.hasAttribute("src")) video.src = video.dataset.src;
+    try {
+      await video.play();
+      control.hidden = reducedMotion.matches;
+    } catch {
+      control.hidden = true;
+    }
+  }
+
+  function updateMotion() {
+    if (reducedMotion.matches) {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      control.hidden = true;
+    } else {
+      play();
+    }
+  }
+
+  control.addEventListener("click", () => {
+    if (video.paused) play();
+    else video.pause();
+  });
+  video.addEventListener("play", () => { control.textContent = "Pause animation"; });
+  video.addEventListener("pause", () => { control.textContent = "Play animation"; });
+  reducedMotion.addEventListener("change", updateMotion);
+  updateMotion();
+})();
+
+(() => {
+  const menu = document.querySelector(".feature-menu");
+  const links = [...menu.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  let activeLink;
+  let frame;
+
+  function updateActiveFeature() {
+    frame = null;
+    const cutoff = Math.max(menu.getBoundingClientRect().bottom, innerHeight * .45);
+    const index = sections.findLastIndex(section => section.getBoundingClientRect().top <= cutoff);
+    const next = links[Math.max(0, index)];
+    if (next === activeLink) return;
+
+    activeLink?.removeAttribute("aria-current");
+    activeLink = next;
+    activeLink.setAttribute("aria-current", "location");
+    if (menu.scrollWidth > menu.clientWidth) {
+      const offset = activeLink.getBoundingClientRect().left - menu.getBoundingClientRect().left;
+      menu.scrollLeft += offset - (menu.clientWidth - activeLink.offsetWidth) / 2;
+    }
+  }
+
+  function scheduleUpdate() {
+    if (frame == null) frame = requestAnimationFrame(updateActiveFeature);
+  }
+
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate);
+  window.addEventListener("hashchange", scheduleUpdate);
+  updateActiveFeature();
+})();
+</script>
 </body>
 </html>
