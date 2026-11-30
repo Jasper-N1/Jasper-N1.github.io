@@ -1933,7 +1933,7 @@ if (LITE) document.documentElement.classList.add("lite");
       const r = v.getBoundingClientRect(), cs = getComputedStyle(v), op = +cs.opacity;
       if (op <= .001 || r.height < 2 || r.bottom < 0 || r.top > innerHeight) { if (c.style.display !== "none") c.style.display = "none"; return; }
       c.style.left = r.left + "px"; c.style.top = r.top + "px"; c.style.width = r.width + "px"; c.style.height = r.height + "px";
-      c.style.opacity = op; c.style.clipPath = v.style.clipPath || "";
+      c.style.clipPath = v.style.clipPath || "";
       const m = cs.webkitMaskImage || cs.maskImage || "none"; c.style.webkitMaskImage = c.style.maskImage = m;
       const sh = wireSheet(i, (f / 30) | 0);
       if (!sh.complete || !sh.naturalWidth) return;
@@ -1942,7 +1942,10 @@ if (LITE) document.documentElement.classList.add("lite");
       const fadeKey = wireFade ? wireFade.map(y => Math.round(y - r.top)).join(":") : "";
       const clip = i === 0 ? heatClip(r) : null;
       const selection = clip ? Math.max(0, heatButtons.findIndex(button => button.getAttribute("aria-pressed") === "true")) : -1;
-      const key = `${f}:${cw}:${ch}:${fadeKey}:${selection}:${clip || ""}`;
+      const displayOpacity = clip ? Math.max(op, .58) : op;
+      const outsideOpacity = op / displayOpacity;
+      c.style.opacity = displayOpacity;
+      const key = `${f}:${cw}:${ch}:${fadeKey}:${selection}:${clip || ""}:${outsideOpacity.toFixed(3)}`;
       if (wirePainted[i] === key) return;
       wirePainted[i] = key;
       if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
@@ -1960,6 +1963,18 @@ if (LITE) document.documentElement.classList.add("lite");
         g.globalCompositeOperation = "source-atop";
         g.drawImage(heatPalette, 0, 0);
         g.restore();
+        if (outsideOpacity < 1) {
+          // Boost the tint inside the card while preserving the faint wire outside it.
+          g.save();
+          g.beginPath();
+          g.rect(0, 0, cw, ch);
+          g.rect(...clip);
+          g.clip("evenodd");
+          g.globalCompositeOperation = "destination-in";
+          g.fillStyle = `rgba(0,0,0,${outsideOpacity})`;
+          g.fillRect(0, 0, cw, ch);
+          g.restore();
+        }
       }
     });
     requestAnimationFrame(wireLoop); })(0);
