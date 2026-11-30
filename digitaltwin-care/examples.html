@@ -691,7 +691,6 @@ button.report-source{background:none;border:0;padding:0;text-decoration:underlin
     </button>
     <div class="example-options" id="exampleOptions" role="group" aria-label="Example twins" hidden>
       <button class="example-option" type="button" data-twin="jasper" aria-pressed="true">Jasper <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button>
-      <button class="example-option" type="button" data-twin="kevin" aria-pressed="false">Kevin</button>
       <button class="example-option" type="button" data-twin="jy" aria-pressed="false">JY <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button>
     </div>
   </div>
@@ -1895,7 +1894,6 @@ examplePicker.addEventListener("keydown", event => {
 });
 exampleChoices.forEach(choice => {
   choice.addEventListener("click", () => {
-    if (choice.dataset.twin === "kevin") { location.href = "examples-kevin.html"; return; }
     const changed = choice.getAttribute("aria-pressed") !== "true";
     document.body.dataset.example = choice.dataset.twin;
     const label = choice.textContent.trim();
@@ -1922,7 +1920,6 @@ exampleOptions.addEventListener("keydown", event => {
     : (index + (event.key === "ArrowDown" ? 1 : -1) + exampleChoices.length) % exampleChoices.length;
   exampleChoices[next].focus();
 });
-if (location.hash === "#jy") exampleOptions.querySelector('[data-twin="jy"]').click();
 const exampleChoice = examplePicker.parentElement;
 // Safari can blur a focused button before its click without focusing the clicked option.
 document.addEventListener("focusin", event => {
