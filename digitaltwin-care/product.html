@@ -81,6 +81,24 @@ h1 em { color: var(--product-accent); font-style: normal; }
   .feature { scroll-margin-top: calc(var(--bar) + 55px); }
   .feature-stage .product-window { max-height: none; }
 }
+
+.twin-signup { margin-bottom: clamp(55px, 8vw, 110px); }
+.signup-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 8px; overflow: hidden; background: #fffcf2; }
+.signup-intro { align-self: center; padding: clamp(30px, 4.8vw, 76px); }
+.signup-intro h2 { max-width: 13ch; }
+.signup-intro h2 em { display: block; margin-top: .15em; color: #005d7d; }
+.signup-action { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; margin-top: 27px; padding: 0 20px; border-radius: 999px; background: #005d7d; color: #fffaf0; text-decoration: none; font: 600 .9375rem var(--sans); }
+.signup-action:hover { background: #00485f; }
+.signup-note { margin: 13px 0 0; color: #545b52; font-size: .875rem; }
+.signup-benefits { display: grid; align-content: center; margin: 0; padding: clamp(22px, 4.2vw, 68px); background: #c8e5eb; list-style: none; }
+.signup-benefits li { display: flex; align-items: center; gap: 13px; min-height: 50px; padding: 12px 0; border-bottom: 1px solid #224d5530; color: #173641; font-size: clamp(.9375rem, 1.2vw, 1.1875rem); line-height: 1.35; }
+.signup-benefits li:last-child { border-bottom: 0; }
+.signup-benefits li::before { content: "✓" / ""; flex: 0 0 16px; color: #005d7d; font-weight: 700; }
+@media (max-width: 760px) {
+  .signup-panel { grid-template-columns: minmax(0, 1fr); }
+  .signup-intro { padding: 24px; }
+  .signup-benefits { padding: 16px 24px 20px; }
+}
 </style>
 </head>
 <body>
@@ -220,6 +238,24 @@ h1 em { color: var(--product-accent); font-style: normal; }
       </div>
     </div>
   </section>
+<section class="twin-signup wrap" aria-labelledby="product-signup-title">
+  <div class="signup-panel">
+    <div class="signup-intro">
+      <p class="kicker">Get started</p>
+      <h2 id="product-signup-title">Your health, in one place. <em>Start for free.</em></h2>
+      <a class="signup-action" href="https://app.n1.care/signup?role=patient">Build my free twin <span aria-hidden="true">→</span></a>
+      <p class="signup-note">About 5 minutes to connect · No payment required</p>
+    </div>
+    <ul class="signup-benefits" aria-label="What your digital twin includes">
+      <li>See every result, scan and reading in one place</li>
+      <li>Your twin built automatically from your records</li>
+      <li>Spot what changed, and why it matters</li>
+      <li>In-depth reports to share with your doctor</li>
+      <li>A clear plan with what to do next</li>
+      <li>Reminders when a test or check-up is due</li>
+    </ul>
+  </div>
+</section>
 </main>
 <script src="site-footer.js?v=1"></script>
 <script src="site-menu.js" defer></script>
