@@ -1180,6 +1180,24 @@
     #s6 .signup-benefits { padding: 16px 24px 20px; }
   }
 
+
+  .marker-depth { scroll-margin-top:80px; max-width:1280px; margin:0 auto; padding:clamp(48px,7vw,100px) 24px; }
+  .marker-depth h2 { max-width:18ch; margin:0 0 28px; font:400 clamp(36px,5vw,64px)/1.03 var(--serif); letter-spacing:-.035em; }
+  .marker-depth h2 em { color:var(--blue-text); }
+  .marker-card { position:relative; z-index:3; padding:clamp(18px,4vw,36px); background:#f8f7f1; border:1px solid #dbd8ce; border-radius:12px; }
+  .marker-card header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:25px; }
+  .marker-source { font:500 12px var(--mono); text-transform:uppercase; color:#626057; }
+  .marker-views { display:flex; flex-wrap:wrap; gap:3px; padding:3px; border-radius:24px; background:#ebe9df; }
+  .marker-views button { border:0; border-radius:20px; background:transparent; color:var(--ink); font:500 13px var(--sans); min-height:40px; padding:0 14px; cursor:pointer; }
+  .marker-views button[aria-pressed="true"] { background:var(--ink); color:white; }
+  .marker-panel { min-height:200px; }
+  .marker-panel h3 { margin:0 0 10px; font:400 clamp(26px,4vw,40px)/1.1 var(--serif); letter-spacing:-.025em; }
+  .marker-panel p { margin:0; color:#565449; }
+  .marker-chart { display:block; width:100%; max-width:490px; height:auto; margin:12px 0; color:var(--blue-text); }
+  .marker-chart text { fill:var(--ink); font:12px var(--sans); }
+  .marker-panel table { width:min(100%,490px); border-collapse:collapse; margin-bottom:12px; text-align:left; font-size:14px; }
+  .marker-panel th,.marker-panel td { border-bottom:1px solid #dbd8ce; padding:7px 8px 7px 0; }
+  .marker-panel a { color:var(--blue-text); }
 </style>
 </head>
 <body>
@@ -1291,6 +1309,59 @@
   <pattern id="hzI" width="8" height="3.4" patternUnits="userSpaceOnUse"><rect width="8" height=".8" fill="#1C1B17" opacity=".55"/></pattern>
   <pattern id="hzB" width="8" height="3.4" patternUnits="userSpaceOnUse"><rect width="8" height=".9" fill="#0096D6"/></pattern></defs></svg>
 
+
+
+<section class="marker-depth" id="marker-depth" aria-labelledby="marker-depth-title">
+  <h2 id="marker-depth-title">Easy to understand, <em>with all the numbers beneath.</em></h2>
+  <div class="marker-card">
+    <header>
+      <span class="marker-source">LDL cholesterol · Jasper’s lab results</span>
+      <div class="marker-views" role="group" aria-label="Level of detail">
+        <button type="button" aria-pressed="true" aria-controls="marker-summary">Summary</button>
+        <button type="button" aria-pressed="false" aria-controls="marker-trend">Trend</button>
+        <button type="button" aria-pressed="false" aria-controls="marker-readings">Readings</button>
+      </div>
+    </header>
+    <div class="marker-panel" id="marker-summary">
+      <h3>Jasper’s LDL went down on the latest test.</h3>
+      <p>It dropped from 3.61 to 2.98 mmol/L and is still above the lab’s 2.58 mmol/L limit.</p>
+    </div>
+    <div class="marker-panel" id="marker-trend" hidden>
+      <h3>Three tests over 18 months</h3>
+      <svg class="marker-chart" viewBox="0 0 360 125" role="img" aria-label="LDL rose from 3.34 in May 2025 to 3.61 in May 2026, then fell to 2.98 in November 2026. All readings are in mmol/L.">
+        <path d="M32 96H325" stroke="#9f9786" stroke-dasharray="4 4"/>
+        <path d="M32 47L221 30L325 70" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <g fill="currentColor"><circle cx="32" cy="47" r="4"/><circle cx="221" cy="30" r="4"/><circle cx="325" cy="70" r="4"/></g>
+        <text x="32" y="34" text-anchor="middle">3.34</text><text x="221" y="17" text-anchor="middle">3.61</text><text x="325" y="57" text-anchor="middle">2.98</text>
+        <text x="32" y="116" text-anchor="middle">May ’25</text><text x="221" y="116" text-anchor="middle">May ’26</text><text x="325" y="116" text-anchor="middle">Nov ’26</text>
+        <text x="38" y="88">Lab limit · 2.58</text>
+      </svg>
+    </div>
+    <div class="marker-panel" id="marker-readings" hidden>
+      <table aria-label="Recorded LDL cholesterol readings">
+        <thead><tr><th scope="col">Test date</th><th scope="col">LDL (mmol/L)</th></tr></thead>
+        <tbody>
+          <tr><td>22 May 2025</td><td>3.34</td></tr>
+          <tr><td>11 May 2026</td><td>3.61</td></tr>
+          <tr><td>18 November 2026</td><td>2.98</td></tr>
+        </tbody>
+      </table>
+      <a href="examples.html#labs">See Jasper’s lab results →</a>
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  const views = [...document.querySelectorAll(".marker-views button")];
+  views.forEach(view => view.addEventListener("click", () => {
+    views.forEach(button => {
+      const active = button === view;
+      button.setAttribute("aria-pressed", String(active));
+      document.getElementById(button.getAttribute("aria-controls")).hidden = !active;
+    });
+  }));
+})();
+</script>
 
 <section class="twin-bento" id="twin-bento" aria-labelledby="twin-bento-title">
   <h2 class="twin-bento-title" id="twin-bento-title">Why get a digital twin?</h2>
