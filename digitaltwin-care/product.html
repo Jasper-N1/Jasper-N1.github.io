@@ -34,10 +34,7 @@ a:focus-visible { outline: 2px solid var(--product-accent); outline-offset: 4px;
 h1, h2 { margin: 0; font: 400 clamp(2.5rem, 5vw, 4.65rem)/1.02 var(--serif); letter-spacing: -.035em; }
 h1 { margin-inline: auto; max-width: 100%; font-size: clamp(3.15rem, 5.2vw, 5.75rem); text-wrap: balance; }
 h1 em { color: var(--product-accent); font-style: normal; }
-.hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .65rem; margin-top: 1.5rem; }
-.hero-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: .65rem 1rem; border: 1px solid var(--product-accent); border-radius: 6px; color: var(--product-accent); font-weight: 600; text-decoration: none; }
-.hero-actions .primary { background: var(--product-accent); color: #fff; }
-.hero-actions a:hover { box-shadow: 0 0 0 2px #006d9925; }
+.hero-actions { margin-top: 1.5rem; }
 .hero-stage { margin-block: clamp(36px, 5vw, 87px) 0; scroll-margin-top: calc(var(--bar) + 12px); }
 .hero-stage .window-bar { justify-content: space-between; flex-wrap: wrap; }
 .hero-stage .window-bar::before { content: none; }
@@ -96,7 +93,8 @@ h1 em { color: var(--product-accent); font-style: normal; }
 .signup-intro { align-self: center; padding: clamp(30px, 4.8vw, 76px); }
 .signup-intro h2 { max-width: 13ch; }
 .signup-intro h2 em { display: block; margin-top: .15em; color: #005d7d; }
-.signup-action { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; margin-top: 27px; padding: 0 20px; border-radius: 999px; background: #005d7d; color: #fffaf0; text-decoration: none; font: 600 .9375rem var(--sans); }
+.signup-action { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 20px; border-radius: 999px; background: #005d7d; color: #fffaf0; text-decoration: none; font: 600 .9375rem var(--sans); }
+.signup-intro .signup-action { margin-top: 27px; }
 .signup-action:hover { background: #00485f; }
 .signup-note { margin: 13px 0 0; color: #545b52; font-size: .875rem; }
 .signup-benefits { display: grid; align-content: center; margin: 0; padding: clamp(22px, 4.2vw, 68px); background: #c8e5eb; list-style: none; }
@@ -130,7 +128,7 @@ h1 em { color: var(--product-accent); font-style: normal; }
     <div class="hero-copy">
       <h1>Explore your health history <em>with your digital twin.</em></h1>
       <div class="hero-actions">
-        <a class="primary" href="index.html#s6">Build my free twin</a>
+        <a class="signup-action" href="index.html#s6">Build my free twin</a>
       </div>
     </div>
     <div class="hero-stage" id="sample-workspace">
