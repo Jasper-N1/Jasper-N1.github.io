@@ -946,15 +946,21 @@
   #body-video:not(.ghost):not(.is-swapped) { opacity: .5; transition: opacity .6s; }
   .s2-line .yh-t, .s2-line .ab { opacity: 1 !important; transform: none !important; }
 
-  /* steps content always ends a clear gap before the twin */
-  @media (min-width: 901px) { .s3 .steps { max-width: calc(var(--twin-l, 60vw) - var(--edge, 60px) - 56px) !important; } .s3 .steps .st > * { max-width: 100%; } .s3 .steps svg, .s3 .steps canvas { max-width: 100%; } }
+  @media (min-width: 901px) {
+    .s3 .steps {
+      left:auto !important;
+      right:calc(100% - var(--twin-l, 60vw) - 24px) !important;
+      width:max-content;
+      max-width:min(440px, calc(var(--twin-l, 60vw) - var(--edge, 60px) + 24px)) !important;
+    }
+    .s3 .steps .st > * { max-width:100%; }
+  }
+  @media (max-width: 900px) {
+    .s3 .steps { top:calc(var(--bar) + 56px) !important; }
+  }
   /* no eyebrows: headings only */
   .pk, .st-kick, .kick { display: none !important; }
   #body-video.is-3d, #body-video-light.is-3d { opacity: 0 !important; transition: none !important; }
-  /* step numbers above each step heading */
-  .s3 .steps .st:nth-of-type(1) h3::before { content: "Step 1"; } .s3 .steps .st:nth-of-type(2) h3::before { content: "Step 2"; }
-  .s3 .steps .st:nth-of-type(3) h3::before { content: "Step 3"; } .s3 .steps .st:nth-of-type(4) h3::before { content: "Step 4"; }
-  .s3 .steps .st h3::before { display: block; margin: 0 0 14px; font: 500 var(--fs-label)/1.3 var(--mono); letter-spacing: var(--ls-l); text-transform: uppercase; color: var(--blue-text); }
   /* step 3: three plain-language priorities instead of charts */
   .prio { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 30em; }
   .prio li { position: relative; padding: clamp(14px, 2.4vh, 22px) 0 clamp(14px, 2.4vh, 22px) 26px; border-top: 1px solid rgba(28,27,23,.12); }
