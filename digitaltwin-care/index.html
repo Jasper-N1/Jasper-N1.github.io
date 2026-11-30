@@ -1087,7 +1087,7 @@
     width: 100%; height: 100%; }
   :is(#twinHiImg, #twin-colour-frame) { transition:filter .55s ease; }
   :is(#twinHiImg, #twin-colour-frame).is-healthy {
-    filter:grayscale(1) sepia(.86) hue-rotate(86deg) saturate(1.8) brightness(.94);
+    filter:drop-shadow(0 0 3px rgba(36,130,87,.50)) drop-shadow(0 0 13px rgba(62,153,103,.40));
   }
   @media(prefers-reduced-motion:reduce) {
     :is(#twinHiImg, #twin-colour-frame) { transition:none; }
