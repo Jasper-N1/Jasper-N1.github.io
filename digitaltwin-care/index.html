@@ -371,7 +371,7 @@
   }
   .plat .intervention-viz { display:grid; grid-template-rows:41px 1fr auto; min-height:326px; background:transparent; border-color:#a1b9b7; }
   .intervention-viz .ph2 { background:transparent; }
-  .intervention-heat { position:fixed; z-index:2; top:0; left:0; pointer-events:none; }
+  .plat .intervention-viz .intervention-heat { inset:0 auto auto 0; z-index:0; pointer-events:none; }
   .intervention-legend { position:absolute; top:54px; left:15px; color:#69665e; font:500 10px/1.3 var(--mono); }
   .intervention-legend span { display:block; color:var(--blue-text); }
   .intervention-score { grid-row:2; position:relative; z-index:1; margin:10px 10px 10px 36%;
@@ -1227,7 +1227,7 @@
     </div>
       <div class="ptx" data-bounce><h3>Deep medically validated intelligence</h3><p class="pbody">Continuous data lets the AI learn an individual baseline and normal range, then flag a deviation well before a population-based reference range would register an issue.</p></div></div>
     <div class="prow"><div class="ptx" data-bounce><h3>Actionable insights tailored to you</h3><p class="pbody">The system acts on the live data stream. Because it keeps monitoring, it tracks the response to every intervention and adjusts continuously.</p></div>
-      <div class="pviz intervention-viz" data-bounce><div class="ph2"><span>Intervention layer</span><span>Jasper’s example</span></div>
+      <div class="pviz intervention-viz"><div class="ph2"><span>Intervention layer</span><span>Jasper’s example</span></div>
         <div class="intervention-legend"><span>HEAT MAP</span>AREAS OF FOCUS</div>
         <div class="intervention-score" style="--score-accent:#3d9270;--score-fill:77%">
           <div>
@@ -2483,7 +2483,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
   heatCanvas.setAttribute("role","img");
   heatCanvas.setAttribute("aria-label","Illustrative heat map following the moving digital twin");
   heatCanvas.hidden = true;
-  document.body.appendChild(heatCanvas);
+  intervention.prepend(heatCanvas);
   const heatContext = heatCanvas.getContext("2d");
   let heatVisible = false;
   const io = new IntersectionObserver(entries => {
@@ -2607,21 +2607,21 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const {bounds,hasWire} = modelBox();
     const card = intervention.getBoundingClientRect();
     const opacity = Math.max(0,Math.min(1,card.bottom/90,(innerHeight-card.top)/90));
-    const clipTop = Math.max(0,card.top+1-bounds.top);
-    const clipRight = Math.max(0,bounds.right-card.right+1);
-    const clipBottom = Math.max(0,bounds.bottom-card.bottom+1);
-    const clipLeft = Math.max(0,card.left+1-bounds.left);
-    if (clipLeft+clipRight >= bounds.width || clipTop+clipBottom >= bounds.height || !opacity || (!hasWire && !panelModel.naturalWidth)) {
+    const overlaps = bounds.width > 0 && bounds.height > 0 &&
+      bounds.right > card.left && bounds.left < card.right &&
+      bounds.bottom > card.top && bounds.top < card.bottom;
+    if (!overlaps || !opacity || (!hasWire && !panelModel.naturalWidth)) {
       heatCanvas.hidden = true;
       return;
     }
     const w=heatCanvas.width, h=heatCanvas.height, g=heatContext;
     heatCanvas.hidden = false;
-    heatCanvas.style.transform = `translate(${bounds.left}px,${bounds.top}px)`;
+    const x = bounds.left - card.left - intervention.clientLeft;
+    const y = bounds.top - card.top - intervention.clientTop;
+    heatCanvas.style.transform = `translate(${x}px,${y}px)`;
     heatCanvas.style.width = bounds.width+"px";
     heatCanvas.style.height = bounds.height+"px";
     heatCanvas.style.opacity = opacity;
-    heatCanvas.style.clipPath = `inset(${clipTop}px ${clipRight}px ${clipBottom}px ${clipLeft}px)`;
     g.clearRect(0,0,w,h);
     const selected = buttons.findIndex(button=>button.getAttribute("aria-pressed")==="true");
     const coverage = g.createLinearGradient(0,0,0,h);
