@@ -824,7 +824,7 @@
     background:#10242c url("intake-imaging.webp") left top/200% 200%; }
   .intake-card[data-visual="ct"] .intake-art { background-position:right top; }
   .intake-card[data-visual="mri"] .intake-art { background-position:left bottom; }
-  .s3:not([data-i="0"]) .steps, .s3[data-i] .build-scene, .s3[data-i] .analyse-scene,
+  .s3[data-i] .build-scene, .s3[data-i] .analyse-scene,
   .s3[data-i] .stage .improve-viz { display:none !important; }
   @media(max-width:800px) {
     .intake-card { width:145px; grid-template-columns:32px minmax(0,1fr); gap:5px; padding:5px; }
@@ -2191,8 +2191,8 @@ if (LITE) document.documentElement.classList.add("lite");
     return {height, width, left: box.left + (box.width - width) / 2,
       top: box.top + .03 * box.height - .019 * height};
   }
-  const intakeSpacing = 860, intakeDuration = intakeRecords.length * intakeSpacing;
-  const intakeLanes = [[-1,.35],[1,.25],[-1,.63],[1,.53],[-1,.84],[1,.80]];
+  const intakeSpacing = 320, intakeDuration = intakeRecords.length * intakeSpacing;
+  const intakeLanes = [[-1,.35],[1,.23],[-1,.52],[1,.45],[-1,.69],[1,.64],[-1,.86],[1,.83]];
   const intakeEase = t => t*t*(3-2*t);
   function capLoop(now) {
     if (!capOn) {
@@ -2201,7 +2201,8 @@ if (LITE) document.documentElement.classList.add("lite");
       intakeRecords.forEach(record => { record.card.style.opacity = 0; record.landed = false; });
       return;
     }
-    if (capLast) intakeTime += Math.min(50,now-capLast);
+    // Start partway into the loop so the first frame already has cards on both sides.
+    intakeTime = capLast ? intakeTime + Math.min(50,now-capLast) : 2100;
     capLast = now;
     const cr = capCv.getBoundingClientRect(), dpr = Math.min(2,devicePixelRatio || 1);
     const w = Math.round(cr.width*dpr), h = Math.round(cr.height*dpr);
@@ -2213,7 +2214,7 @@ if (LITE) document.documentElement.classList.add("lite");
     intakeRecords.forEach((record,i) => {
       const {card,region} = record, offset = i*intakeSpacing;
       const age = intakeTime<offset ? -1 : (intakeTime-offset)%intakeDuration;
-      if (age<0 || age>3260) {
+      if (age<0 || age>2530) {
         if (card.style.opacity!=="0") card.style.opacity = 0;
         record.landed = false;
         return;
@@ -2224,8 +2225,8 @@ if (LITE) document.documentElement.classList.add("lite");
       const y0 = cr.height*(narrow ? .39+(lane-.25)*.78 : lane);
       const [u,v] = captureRegions[region][0], [dx,dy] = captureOffset(region);
       const x1 = body.left+(u+dx)*body.width-cr.left, y1 = body.top+(v+dy)*body.height-cr.top;
-      const p = intakeEase(Math.max(0,Math.min(1,(age-1310)/1450)));
-      const appear = intakeEase(Math.min(1,age/380));
+      const p = intakeEase(Math.max(0,Math.min(1,(age-1410)/1020)));
+      const appear = intakeEase(Math.min(1,age/220));
       const point = t => [x0+(x1-x0)*t,y0+(y1-y0)*t+side*Math.sin(Math.PI*t)*Math.min(cr.height*.12,84)];
       const [x,y] = point(p);
       card.style.transform = `translate3d(${x}px,${y+(1-appear)*13}px,0) translate(-50%,-50%) scale(${(.83+.17*appear)*(1-.78*p)})`;
