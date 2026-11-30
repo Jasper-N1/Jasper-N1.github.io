@@ -1085,6 +1085,13 @@
     aspect-ratio: 500 / 1344; }
   .bento-twin :is(canvas, img) { display: block; position: absolute; inset: 0;
     width: 100%; height: 100%; }
+  :is(#twinHiImg, #twin-colour-frame) { transition:filter .55s ease; }
+  :is(#twinHiImg, #twin-colour-frame).is-healthy {
+    filter:grayscale(1) sepia(.86) hue-rotate(86deg) saturate(1.8) brightness(.94);
+  }
+  @media(prefers-reduced-motion:reduce) {
+    :is(#twinHiImg, #twin-colour-frame) { transition:none; }
+  }
   .bento-data-types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 4px; margin: 18px 0; padding: 0; list-style: none; }
   .bento-data-types li { display: grid; justify-items: center; gap: 5px; text-align: center; color: #3f5960; font: 500 clamp(9px, 1vw, 11px)/1.2 var(--sans); }
   .bento-data-types a { color:inherit; text-decoration:none; }
@@ -1653,6 +1660,10 @@ if (LITE) document.documentElement.classList.add("lite");
   hiWrap.setAttribute("aria-hidden", "true");
   hiWrap.style.cssText = floatingTwinStyle;
   hiImg.after(hiWrap);
+  function setHealthyTwin(healthy) {
+    hiImg.classList.toggle("is-healthy", healthy);
+    hiWrap.classList.toggle("is-healthy", healthy);
+  }
   const bentoTwin = document.querySelector(".bento-twin");
   const bentoTile = bentoTwin.parentElement;
   let bentoVisible = false, inBento = false;
@@ -1914,12 +1925,13 @@ if (LITE) document.documentElement.classList.add("lite");
       const displayOpacity = clip ? Math.max(op, .58) : op;
       const outsideOpacity = op / displayOpacity;
       c.style.opacity = displayOpacity;
-      const key = `${f}:${cw}:${ch}:${fadeKey}:${selection}:${clip || ""}:${outsideOpacity.toFixed(3)}`;
+      const wireColor = i === 1 ? "#ffffff" : steps.dataset.i === "3" ? "#187453" : "#1c1b17";
+      const key = `${f}:${cw}:${ch}:${fadeKey}:${selection}:${clip || ""}:${outsideOpacity.toFixed(3)}:${wireColor}`;
       if (wirePainted[i] === key) return;
       wirePainted[i] = key;
       if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
       g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, cw, ch); g.drawImage(sh, sx, sy, 360, 738, 0, 0, cw, ch);
-      g.globalCompositeOperation = "source-in"; g.fillStyle = i === 0 ? "#1c1b17" : "#ffffff"; g.fillRect(0, 0, cw, ch);
+      g.globalCompositeOperation = "source-in"; g.fillStyle = wireColor; g.fillRect(0, 0, cw, ch);
       if (wireFade) { const s = ch / r.height, y0 = (wireFade[0] - r.top) * s, y1 = (wireFade[1] - r.top) * s;
         if (y1 > 0 && y0 < ch) { const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(1, "rgba(0,0,0,1)");
           g.globalCompositeOperation = "destination-in"; g.fillStyle = gr; g.fillRect(0, 0, cw, ch); } }
@@ -1986,6 +1998,7 @@ if (LITE) document.documentElement.classList.add("lite");
       const progress = Math.max(0, Math.min(1, (.98 * viewport - tile.top) / (.46 * viewport)));
       if (progress > 0 || !hiShow) {
         const docked = progress === 1 || motion.matches || !cur;
+        setHealthyTwin(true);
         moveTwin(docked);
         if (!motion.matches) drawFrame(now);
         else if (sheets.size) clearWalk();
@@ -2039,7 +2052,9 @@ if (LITE) document.documentElement.classList.add("lite");
     const dtH = hiLoop.last ? Math.min(.05, (now - hiLoop.last) / 1000) : 0; hiLoop.last = now;
     { const u0 = motion.matches && si0 >= 1 ? 1 : hiT0 ? Math.min(1, (now - hiT0) / 3800) : 0; hiBuild = stT > H * .55 ? 0 : u0 * u0 * (3 - 2 * u0); }
     // the glowing twin rises from the feet up as the data comes in; until then the line twin
-    const bandBot = stT > H * .55 || hiBuild <= 0 ? Math.max(stT, top + Hh + 20) : top + (1 - hiBuild) * Hh * .99;
+    const healthy = si0 === 3;
+    setHealthyTwin(healthy);
+    const bandBot = healthy ? top : stT > H * .55 || hiBuild <= 0 ? Math.max(stT, top + Hh + 20) : top + (1 - hiBuild) * Hh * .99;
     const onScreen = Math.max(top, clipTop, 0) < Math.min(top + Hh, clipBot, H);
     const covered = bandTop <= top + .015 * Hh && bandBot >= top + .985 * Hh;
     // The wire render loop owns sprite playback during Capture.
