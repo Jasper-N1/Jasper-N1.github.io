@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore seven digitaltwin.care features for understanding, organising and sharing your health data.">
+<meta name="description" content="Explore the Digital Twin product, from medical records and meal tracking to health trends, reports and sharing.">
 <title>Product · digitaltwin.care</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 <link rel="stylesheet" href="site-menu.css?v=5">
@@ -58,7 +58,9 @@ h1 em { color: var(--product-accent); font-style: normal; }
 .explorer { padding-block: clamp(55px, 8vw, 110px); scroll-margin-top: calc(var(--bar) + 14px); }
 .explorer-title { margin-bottom: clamp(24px, 4vw, 48px); }
 .explorer-grid { display: grid; grid-template-columns: minmax(185px, .85fr) minmax(0, 2.65fr); border: 1px solid var(--product-line); border-radius: 10px; background: #f8f8f0; }
-.feature-menu { position: sticky; top: calc(var(--bar) + 12px); align-self: start; padding: clamp(18px, 3.5vw, 45px) 0; }
+.feature-menu { position: sticky; top: calc(var(--bar) + 12px); align-self: start; max-height: calc(100svh - var(--bar) - 24px); overflow: auto; padding: clamp(18px, 3.5vw, 45px) 0; }
+.feature-menu-label { padding: .55rem 1rem .2rem clamp(18px, 3vw, 36px); color: var(--product-muted); font: 500 .8125rem/1.35 var(--mono); }
+.feature-menu-label:not(:first-child) { margin-top: .65rem; }
 .feature-menu ul { margin: 0; padding: 0; list-style: none; }
 .feature-menu a { display: block; padding: .55rem 1rem .55rem clamp(18px, 3vw, 36px); border-left: 3px solid transparent; color: var(--product-muted); font-weight: 500; text-decoration: none; }
 .feature-menu a:hover, .feature-menu a[aria-current] { color: var(--product-accent); background: #e8f0e9; }
@@ -75,13 +77,16 @@ h1 em { color: var(--product-accent); font-style: normal; }
 .feature-stage .product-window { max-height: clamp(210px, 37vw, 445px); }
 #parsing, #reports { --stage: #ece9df; }
 #visualisation, #wearables { --stage: #e1edf1; }
-#sharing, #notes { --stage: #e7ece0; }
+#sharing, #notes, #model { --stage: #e7ece0; }
+#meals { --stage: #eee7da; }
+:is(#meals, #model) .product-window { max-height: none; }
 @media (max-width: 720px) {
   .wrap { width: calc(100% - 2 * var(--edge)); }
   h1 { max-width: 14ch; }
   .explorer-grid { grid-template-columns: minmax(0, 1fr); }
   .feature-menu { top: var(--bar); z-index: 2; padding: 0 .35rem; border-bottom: 1px solid var(--product-line); background: #f8f8f0; overflow-x: auto; scrollbar-width: thin; }
   .feature-menu ul { display: flex; width: max-content; }
+  .feature-menu-label { display: none; }
   .feature-menu a { padding: .65rem .7rem; border-left: 0; border-bottom: 2px solid transparent; white-space: nowrap; }
   .feature-content { border-left: 0; }
   .feature { scroll-margin-top: calc(var(--bar) + 55px); }
@@ -107,6 +112,11 @@ h1 em { color: var(--product-accent); font-style: normal; }
   .signup-benefits { padding: 16px 24px 20px; }
 }
 .visualisation-dashboard-link { display: inline-block; margin-top: .8rem; color: var(--product-accent); text-underline-offset: 3px; }
+.feature-detail-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 10px; margin: 14px 0 0; padding: 0; }
+.feature-detail-list li { min-width: 0; padding: .8rem; background: #ffffffb5; border: 1px solid var(--product-line); border-radius: 6px; }
+.feature-detail-list :is(a, strong) { font-weight: 700; }
+.feature-detail-list a { color: var(--product-accent); text-underline-offset: 3px; }
+.feature-detail-list p { margin: .35rem 0 0; color: var(--product-muted); font-size: .9rem; }
 </style>
 </head>
 <body>
@@ -174,44 +184,74 @@ h1 em { color: var(--product-accent); font-style: normal; }
     <div class="explorer-grid">
       <nav class="feature-menu" aria-label="Product features">
         <ul>
+          <li class="feature-menu-label" aria-hidden="true">Build your record</li>
+          <li><a href="#parsing">Records &amp; extraction</a></li>
+          <li><a href="#model">Digital Twin model</a></li>
+          <li class="feature-menu-label" aria-hidden="true">Explore your health</li>
           <li><a href="#chat">Chat</a></li>
-          <li><a href="#parsing">Data extraction from records</a></li>
           <li><a href="#visualisation">Data visualisation</a></li>
-          <li><a href="#wearables">Wearables integration</a></li>
+          <li><a href="#meals">Meal tracking</a></li>
+          <li><a href="#wearables">Wearables &amp; activity</a></li>
+          <li><a href="#notes">Notes &amp; memory</a></li>
+          <li class="feature-menu-label" aria-hidden="true">Prepare &amp; share</li>
           <li><a href="#reports">Report generation</a></li>
-          <li><a href="#sharing">Sharing</a></li>
-          <li><a href="#notes">Notes &amp; Memory</a></li>
+          <li><a href="#sharing">Sharing &amp; export</a></li>
         </ul>
       </nav>
       <div class="feature-content">
-        <section class="feature" id="chat" aria-labelledby="chat-title">
-          <div class="feature-copy">
-            <h3 id="chat-title">Ask about your health.</h3>
-            <p>Start with a question about what changed and follow the records behind the answer.</p>
-          </div>
-          <div class="feature-stage">
-            <figure class="product-window">
-              <figcaption class="window-bar">Chat · Example</figcaption>
-              <img src="product-previews/welcome.webp" width="1440" height="900" loading="lazy" decoding="async" alt="A Digital Twin demo conversation with an answer and a supporting evidence panel.">
-            </figure>
-          </div>
-        </section>
         <section class="feature" id="parsing" aria-labelledby="parsing-title">
           <div class="feature-copy">
-            <h3 id="parsing-title">Turn documents into data.</h3>
-            <p>Bring lab results, scans and visit summaries into your twin so the details can be traced back to their source.</p>
+            <h3 id="parsing-title">Turn documents into a health record.</h3>
+            <p>Upload lab PDFs, scans and clinician letters. Review extracted results with their source documents.</p>
           </div>
           <div class="feature-stage">
             <figure class="product-window">
               <figcaption class="window-bar">Data extraction from records · Example</figcaption>
               <img src="product-previews/records.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The demo Records view with uploaded documents, dates and processing statuses.">
             </figure>
+            <ul class="feature-detail-list">
+              <li><a href="examples.html#health-review">Labs and imaging</a><p>Bring in blood panels, scans, imaging reports and clinician letters.</p></li>
+              <li><a href="examples.html#health-review">Structured clinical history</a><p>Review biomarkers, diagnoses, procedures, medications, supplements and genetic results.</p></li>
+              <li><a href="examples.html#sources">Source records</a><p>See where a reading came from and when it was collected.</p></li>
+            </ul>
+          </div>
+        </section>
+        <section class="feature" id="model" aria-labelledby="model-title">
+          <div class="feature-copy">
+            <h3 id="model-title">Explore your health by body system.</h3>
+            <p>See the lab results, measurements and wearable readings associated with different parts of the model.</p>
+          </div>
+          <div class="feature-stage">
+            <figure class="product-window">
+              <figcaption class="window-bar">Body system view · Example</figcaption>
+              <img src="product-previews/model.webp" width="942" height="660" loading="lazy" decoding="async" alt="The brain and sleep view of the example anatomical twin, with linked lab and wearable readings.">
+            </figure>
+            <ul class="feature-detail-list">
+              <li><a href="examples.html#model">Body systems</a><p>Explore the heart, lungs, liver, kidneys, gut, blood, muscles and brain.</p></li>
+              <li><a href="examples.html#medical-analysis">Clinical context</a><p>Review what changed across multiple lab draws and what the assessment flags for follow-up.</p></li>
+            </ul>
+          </div>
+        </section>
+        <section class="feature" id="chat" aria-labelledby="chat-title">
+          <div class="feature-copy">
+            <h3 id="chat-title">Ask about your health.</h3>
+            <p>Ask what changed, compare readings or prepare questions for your next appointment. Open the sources behind an answer.</p>
+          </div>
+          <div class="feature-stage">
+            <figure class="product-window">
+              <figcaption class="window-bar">Chat · Example</figcaption>
+              <img src="product-previews/welcome.webp" width="1440" height="900" loading="lazy" decoding="async" alt="A Digital Twin demo conversation with an answer and a supporting evidence panel.">
+            </figure>
+            <ul class="feature-detail-list">
+              <li><strong>Source-linked answers</strong><p>Follow an answer back to the records and measurements it references.</p></li>
+              <li><strong>Appointment prep</strong><p>Summarise a change and collect the questions you want to bring to your next visit.</p></li>
+            </ul>
           </div>
         </section>
         <section class="feature" id="visualisation" aria-labelledby="visualisation-title">
           <div class="feature-copy">
-            <h3 id="visualisation-title">See what changed.</h3>
-            <p>Compare results over time and open the readings that make up a trend.</p>
+            <h3 id="visualisation-title">See what changed over time.</h3>
+            <p>Open the readings behind a trend and compare lab results, vitals and daily measurements.</p>
           </div>
           <div class="feature-stage">
             <figure class="product-window">
@@ -219,54 +259,94 @@ h1 em { color: var(--product-accent); font-style: normal; }
               <img src="product-previews/charts.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The demo Biomarkers view with an expanded chart and source readings.">
             </figure>
             <a class="visualisation-dashboard-link" href="dashboard.html" data-open-workspace-dashboard>Explore the dashboard in the sample workspace</a>
+            <ul class="feature-detail-list">
+              <li><a href="dashboard.html">Health dashboard</a><p>Select a lab, weight or wearable metric to see the readings behind its trend.</p></li>
+              <li><a href="examples.html#body">Labs and vitals</a><p>Compare lab draws, blood pressure, weight and body composition.</p></li>
+              <li><a href="examples.html#corrsec">Relationships in the data</a><p>Explore which signals move together in the example record.</p></li>
+            </ul>
+          </div>
+        </section>
+        <section class="feature" id="meals" aria-labelledby="meals-title">
+          <div class="feature-copy">
+            <h3 id="meals-title">Track meals and nutrition.</h3>
+            <p>Keep meal entries and photos with the rest of your health history. Explore meal timing, ingredients and nutrition across days.</p>
+          </div>
+          <div class="feature-stage">
+            <figure class="product-window">
+              <figcaption class="window-bar">Meal tracking · Example with estimated and simulated entries</figcaption>
+              <img src="product-previews/meals.webp" width="942" height="506" loading="lazy" decoding="async" alt="The example meal log with meal names, times and estimated protein, carbs and fat.">
+            </figure>
+            <ul class="feature-detail-list">
+              <li><a href="examples.html#food">Meal log</a><p>Find entries by day and review the foods and portions recorded for each meal.</p></li>
+              <li><a href="examples.html#food">Nutrition patterns</a><p>See estimated protein, carbs and fat across meals.</p></li>
+              <li><a href="examples.html#cgm">Glucose after meals</a><p>Try the simulated glucose preview to see how readings can be viewed alongside meals.</p></li>
+            </ul>
           </div>
         </section>
         <section class="feature" id="wearables" aria-labelledby="wearables-title">
           <div class="feature-copy">
             <h3 id="wearables-title">Put daily readings in context.</h3>
-            <p>See sleep, recovery and activity alongside the rest of your health history.</p>
+            <p>Bring sleep, activity and recovery into the same view as meals, lab results and notes.</p>
           </div>
           <div class="feature-stage">
             <figure class="product-window">
               <figcaption class="window-bar">Wearables integration · Example</figcaption>
               <img src="product-previews/wearables.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Digital Twin Examples page showing a recovery calendar, resting heart rate and cardio fitness.">
             </figure>
-          </div>
-        </section>
-        <section class="feature" id="reports" aria-labelledby="reports-title">
-          <div class="feature-copy">
-            <h3 id="reports-title">Pull the story together.</h3>
-            <p>Use a report to review the measurements and changes that matter for a follow-up.</p>
-          </div>
-          <div class="feature-stage">
-            <figure class="product-window">
-              <figcaption class="window-bar">Report generation · Example</figcaption>
-              <img src="product-previews/reports.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The demo Reports library showing health overview, cardiometabolic review and clinician handoff.">
-            </figure>
-          </div>
-        </section>
-        <section class="feature" id="sharing" aria-labelledby="sharing-title">
-          <div class="feature-copy">
-            <h3 id="sharing-title">Share with who needs to know.</h3>
-            <p>Prepare a concise handoff with the relevant findings and questions for your next conversation.</p>
-          </div>
-          <div class="feature-stage">
-            <figure class="product-window">
-              <figcaption class="window-bar">Sharing · Example</figcaption>
-              <img src="product-previews/sharing.webp" width="1440" height="900" loading="lazy" decoding="async" alt="A demo chat preparing a clinician handoff with findings and follow-up points.">
-            </figure>
+            <ul class="feature-detail-list">
+              <li><a href="examples.html#wear">Sleep and recovery</a><p>Explore sleep stages, resting heart rate, heart rate variability and recovery.</p></li>
+              <li><a href="examples.html#train">Exercise and cardio fitness</a><p>Review workouts, heart-rate zones, training load and estimated VO₂ max.</p></li>
+              <li><strong>Example device data</strong><p>The Whoop and Apple Watch readings in Examples are simulated.</p></li>
+            </ul>
           </div>
         </section>
         <section class="feature" id="notes" aria-labelledby="notes-title">
           <div class="feature-copy">
             <h3 id="notes-title">Keep the details you notice.</h3>
-            <p>Save observations and questions so you can find the context again when you need it.</p>
+            <p>Save symptoms, routines and questions so they’re available alongside your measurements the next time you review your health.</p>
           </div>
           <div class="feature-stage">
             <figure class="product-window">
               <figcaption class="window-bar">Notes &amp; Memory · Example</figcaption>
               <img src="product-previews/notes.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The demo Notes view, showing saved patient observations.">
             </figure>
+            <ul class="feature-detail-list">
+              <li><a href="examples.html#patient-profile">Daily observations</a><p>Record symptoms, routines and questions in your own words.</p></li>
+              <li><a href="examples.html#today">Context over time</a><p>Keep notes alongside the relevant meals, workouts, readings and appointments.</p></li>
+            </ul>
+          </div>
+        </section>
+        <section class="feature" id="reports" aria-labelledby="reports-title">
+          <div class="feature-copy">
+            <h3 id="reports-title">Create a report for the next conversation.</h3>
+            <p>Bring together the history, findings and supporting records for a health review or clinician handoff.</p>
+          </div>
+          <div class="feature-stage">
+            <figure class="product-window">
+              <figcaption class="window-bar">Report generation · Example</figcaption>
+              <img src="product-previews/reports.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The demo Reports library showing health overview, cardiometabolic review and clinician handoff.">
+            </figure>
+            <ul class="feature-detail-list">
+              <li><a href="examples.html#medical-analysis">Choose a focus</a><p>Generate a health overview, a longitudinal review or a report on a specific topic, such as genetics or supplements.</p></li>
+              <li><a href="examples.html#medical-analysis">Findings and follow-up</a><p>Review the evidence behind a finding and the next steps listed in the assessment.</p></li>
+            </ul>
+          </div>
+        </section>
+        <section class="feature" id="sharing" aria-labelledby="sharing-title">
+          <div class="feature-copy">
+            <h3 id="sharing-title">Share with who needs to know.</h3>
+            <p>Bring a PDF to an appointment or share a report link with the people you choose.</p>
+          </div>
+          <div class="feature-stage">
+            <figure class="product-window">
+              <figcaption class="window-bar">Sharing · Example</figcaption>
+              <img src="product-previews/sharing.webp" width="1440" height="900" loading="lazy" decoding="async" alt="A demo chat preparing a clinician handoff with findings and follow-up points.">
+            </figure>
+            <ul class="feature-detail-list">
+              <li><strong>Report links</strong><p>Set an expiry date, add a password if needed, or revoke access later.</p></li>
+              <li><a href="examples.html#raw">PDF and data export</a><p>Download a report or export selected records and structured health data.</p></li>
+              <li><a href="privacy.html">Privacy</a><p>See how Digital Twin handles your health information.</p></li>
+            </ul>
           </div>
         </section>
       </div>
@@ -368,7 +448,7 @@ h1 em { color: var(--product-accent); font-style: normal; }
 
   function updateActiveFeature() {
     frame = null;
-    const cutoff = Math.max(menu.getBoundingClientRect().bottom, innerHeight * .45);
+    const cutoff = document.querySelector(".bar").getBoundingClientRect().bottom + (menu.scrollWidth > menu.clientWidth ? 72 : 100);
     const index = sections.findLastIndex(section => section.getBoundingClientRect().top <= cutoff);
     const next = links[Math.max(0, index)];
     if (next === activeLink) return;
