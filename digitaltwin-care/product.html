@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore the Digital Twin product, from medical records and meal tracking to health trends, reports and sharing.">
+<meta name="description" content="Explore the Digital Twin product, from medical records and Apple Health to meal and workout tracking, trends, reports and sharing.">
 <title>Product · digitaltwin.care</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 <link rel="stylesheet" href="site-menu.css?v=5">
@@ -84,8 +84,8 @@ h1 em { color: var(--product-accent); font-style: normal; }
 .follow-up-findings p { margin: .25rem 0 0; color: var(--product-muted); }
 #visualisation, #wearables, #wearable-analysis { --stage: #e1edf1; }
 #sharing, #notes, #model { --stage: #e7ece0; }
-#meals { --stage: #eee7da; }
-:is(#meals, #model) .product-window { max-height: none; }
+#meals, #workouts { --stage: #eee7da; }
+:is(#meals, #workouts, #model) .product-window { max-height: none; }
 @media (max-width: 720px) {
   .wrap { width: calc(100% - 2 * var(--edge)); }
   h1 { max-width: 14ch; }
@@ -207,13 +207,14 @@ h1 em { color: var(--product-accent); font-style: normal; }
         <ul>
           <li class="feature-menu-label" aria-hidden="true">Connect</li>
           <li><a href="#parsing">Records &amp; extraction</a></li>
-          <li><a href="#wearables">Connect wearables</a></li>
+          <li><a href="#wearables">Connect Apple Health</a></li>
           <li class="feature-menu-label" aria-hidden="true">Analyze</li>
           <li><a href="#model">Digital Twin model</a></li>
           <li><a href="#chat">Chat</a></li>
           <li><a href="#visualisation">Data visualisation</a></li>
           <li><a href="#wearable-analysis">Wearable analysis</a></li>
           <li><a href="#meals">Meal tracking</a></li>
+          <li><a href="#workouts">Workout tracking</a></li>
           <li><a href="#notes">Notes &amp; memory</a></li>
           <li class="feature-menu-label" aria-hidden="true">Improve</li>
           <li><a href="#follow-up">Findings &amp; follow-up</a></li>
@@ -268,13 +269,15 @@ h1 em { color: var(--product-accent); font-style: normal; }
         </section>
         <section class="feature" id="wearables" aria-labelledby="wearables-title">
           <div class="feature-copy">
-            <h3 id="wearables-title">Bring in your wearable readings.</h3>
-            <p>Connect wearable data so daily readings can be viewed alongside your health records, meals, and notes.</p>
+            <h3 id="wearables-title">Connect Apple Health on iPhone.</h3>
+            <p>Open Apple Health in the iPhone app’s Settings and choose which readings to share. Digital Twin brings supported readings into the same history as your lab results, meals and workouts.</p>
           </div>
           <div class="feature-stage">
             <ul class="feature-detail-list">
-              <li><strong>Daily signals</strong><p>Bring sleep, resting heart rate, and activity into your health history.</p></li>
-              <li><a href="#wearable-analysis">See how wearable data is analysed</a><p>Explore patterns in sleep, recovery, and training alongside the rest of your record.</p></li>
+              <li><strong>Heart and fitness</strong><p>Sync resting and walking heart rate, one-minute heart-rate recovery, and estimated VO₂ max when Apple Health has those readings.</p></li>
+              <li><strong>Body measurements and overnight signals</strong><p>Supported readings include blood pressure, weight, body fat, and compatible overnight wrist temperature and breathing-disturbance measurements.</p></li>
+              <li><strong>Manage the connection</strong><p>See when the app last synced in Settings. You can stop future syncing by disconnecting. Readings already imported stay in your record.</p></li>
+              <li><a href="#wearable-analysis">Explore wearable analysis</a><p>See how device readings can be viewed alongside meals, workouts, and the rest of your record.</p></li>
             </ul>
           </div>
         </section>
@@ -331,7 +334,7 @@ h1 em { color: var(--product-accent); font-style: normal; }
         <section class="feature" id="wearable-analysis" aria-labelledby="wearable-analysis-title">
           <div class="feature-copy">
             <h3 id="wearable-analysis-title">See how sleep, recovery and activity change together.</h3>
-            <p>Compare daily patterns and longer trends alongside related meals, workouts, and health records.</p>
+            <p>Follow supported Apple Health readings over time and look at them alongside meals and workouts logged in chat. The example also illustrates sleep stages and recovery with simulated data.</p>
           </div>
           <div class="feature-stage">
             <figure class="product-window">
@@ -348,7 +351,7 @@ h1 em { color: var(--product-accent); font-style: normal; }
         <section class="feature" id="meals" aria-labelledby="meals-title">
           <div class="feature-copy">
             <h3 id="meals-title">Track meals and nutrition.</h3>
-            <p>Keep meal entries and photos with the rest of your health history. Explore meal timing, ingredients and nutrition across days.</p>
+            <p>Describe what you ate or attach a meal photo in mobile chat. Open the saved meal card to revisit the entry and its details.</p>
           </div>
           <div class="feature-stage">
             <figure class="product-window">
@@ -356,9 +359,27 @@ h1 em { color: var(--product-accent); font-style: normal; }
               <img src="product-previews/meals.webp" width="942" height="506" loading="lazy" decoding="async" alt="The example meal log with meal names, times and estimated protein, carbs and fat.">
             </figure>
             <ul class="feature-detail-list">
-              <li><a href="examples.html#food">Meal log</a><p>Find entries by day and review the foods and portions recorded for each meal.</p></li>
+              <li><a href="examples.html#food">Meal log</a><p>Revisit saved meals by day and review the foods and portions recorded for each entry.</p></li>
               <li><a href="examples.html#food">Nutrition patterns</a><p>See estimated protein, carbs and fat across meals.</p></li>
               <li><a href="examples.html#cgm">Glucose after meals</a><p>Try the simulated glucose preview to see how readings can be viewed alongside meals.</p></li>
+              <li><strong>Apple Health nutrition · In development</strong><p>Import is being developed for food entries and nutrition values recorded by apps that write to Apple Health.</p></li>
+            </ul>
+          </div>
+        </section>
+        <section class="feature" id="workouts" aria-labelledby="workouts-title">
+          <div class="feature-copy">
+            <h3 id="workouts-title">Log workouts in mobile chat.</h3>
+            <p>Describe the session you completed. Once it’s saved, open the workout card to review the date and the training details you provided.</p>
+          </div>
+          <div class="feature-stage">
+            <figure class="product-window">
+              <figcaption class="window-bar">Workout tracking · Simulated example sessions</figcaption>
+              <img src="product-previews/workouts.webp" width="788" height="429" loading="lazy" decoding="async" alt="Three example strength sessions showing exercises and weights by date.">
+            </figure>
+            <ul class="feature-detail-list">
+              <li><strong>Capture the session</strong><p>Include the activity, time, duration, or details such as exercises, sets and weights when you have them.</p></li>
+              <li><strong>Find it again in chat</strong><p>Ask about workouts you’ve logged and open a saved entry from the answer.</p></li>
+              <li><a href="examples.html#train">Explore an example training history</a><p>See how different sessions, exercises and training load can appear alongside recovery and fitness trends.</p></li>
             </ul>
           </div>
         </section>
