@@ -806,7 +806,7 @@
   #twinHero { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; display: none; }
   #heroStream { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; display: none; }
 
-  .s3 .st .intake-example-note { color:#575c57 !important; margin:8px 0 0; font:500 10px/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; }
+  .s3 .st .step-description { color:#575c57 !important; margin:8px 0 0; max-width:36ch; font:400 15px/1.4 var(--sans); }
   .capture-intake { position:absolute; inset:0; z-index:1; pointer-events:none; }
   .intake-card { position:absolute; top:0; left:0; width:186px; opacity:0; display:grid;
     grid-template-columns:40px minmax(0,1fr); gap:8px; align-items:center; padding:7px;
@@ -955,7 +955,7 @@
     .s3 .steps .st > * { max-width:100%; }
   }
   @media (max-width: 900px) {
-    .s3 .steps { top:calc(var(--bar) + 56px) !important; }
+    .s3 .steps { top:calc(var(--bar) + 38px) !important; max-width:calc(100% - 2 * var(--edge)) !important; }
   }
   /* no eyebrows: headings only */
   .pk, .st-kick, .kick { display: none !important; }
@@ -1255,10 +1255,10 @@
       </div>
     </div>
     <div class="steps"><p class="st-kick">How it works</p>
-      <div class="st on"><h3>Connect all your data</h3><p class="intake-example-note">Sample data intake</p></div>
-      <div class="st"><h3>We build your twin</h3></div>
-      <div class="st"><h3>We show you what’s most important</h3></div>
-      <div class="st"><h3>And how to improve</h3></div>
+      <div class="st on"><h3>Connect all your data</h3><p class="step-description">Upload lab results and letters as PDFs, and link your wearable. About 5 minutes.</p></div>
+      <div class="st"><h3>We build your twin</h3><p class="step-description">We organise your results and readings into a single health history.</p></div>
+      <div class="st"><h3>We show you what’s most important</h3><p class="step-description">See what changed and which readings need attention.</p></div>
+      <div class="st"><h3>And how to improve</h3><p class="step-description">See what to do next and track progress toward your goals.</p></div>
     </div>
   </div>
 </section>
@@ -1529,7 +1529,7 @@ if (LITE) document.documentElement.classList.add("lite");
     const x = narrow ? 50 : twinX;
     // centred in the space under the menu bar, with a little air above the head and below the feet
     const barH = Math.max(64, Math.min(96, innerWidth * .06)), avail = height - barH;
-    const center = narrow ? height * (.30 + .16 * p) : barH + avail / 2;
+    const center = narrow ? height * (.30 + .20 * p) : barH + avail / 2;
     const size = narrow ? Math.min(height * .50, innerWidth * 1.2) : Math.min(avail * .9 / .936, innerWidth * .81);
 
     let px = x, pCenter = center, pSize = size, photoScroll = null;
