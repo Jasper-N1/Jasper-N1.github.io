@@ -82,7 +82,7 @@ h1 em { color: var(--product-accent); font-style: normal; }
 .follow-up-findings li { padding: .85rem 0; }
 .follow-up-findings li + li { border-top: 1px solid var(--product-line); }
 .follow-up-findings p { margin: .25rem 0 0; color: var(--product-muted); }
-#visualisation, #wearables { --stage: #e1edf1; }
+#visualisation, #wearables, #wearable-analysis { --stage: #e1edf1; }
 #sharing, #notes, #model { --stage: #e7ece0; }
 #meals { --stage: #eee7da; }
 :is(#meals, #model) .product-window { max-height: none; }
@@ -124,6 +124,20 @@ h1 em { color: var(--product-accent); font-style: normal; }
 .feature-detail-list :is(a, strong) { font-weight: 700; }
 .feature-detail-list a { color: var(--product-accent); text-underline-offset: 3px; }
 .feature-detail-list p { margin: .35rem 0 0; color: var(--product-muted); font-size: .9rem; }
+.record-workflow, .record-example { margin-top: 14px; padding: clamp(14px, 3vw, 27px); border: 1px solid var(--product-line); border-radius: 8px; background: #f9faf4; }
+.record-workflow h4, .record-example h4 { margin: 0 0 .6rem; font: 600 1.15rem/1.3 var(--sans); }
+.record-workflow details { border-top: 1px solid var(--product-line); padding: .7rem 0; }
+.record-workflow summary { font-weight: 600; cursor: pointer; }
+.record-workflow summary::marker { color: var(--product-accent); }
+.record-workflow summary:focus-visible { outline: 2px solid var(--product-accent); outline-offset: 3px; }
+.record-workflow details p, .record-example p:not(.kicker) { margin: .45rem 0 0; max-width: 70ch; color: var(--product-muted); }
+.record-example { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr)); gap: 14px 24px; }
+.record-example .kicker { margin-bottom: .4rem; }
+.record-example h4 { margin-bottom: 0; }
+.record-example a { display: inline-block; margin-top: .55rem; color: var(--product-accent); text-underline-offset: 3px; }
+.record-example dl { margin: 0; }
+.record-example dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: .45rem 0; border-bottom: 1px solid var(--product-line); }
+.record-example dd { margin: 0; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -193,11 +207,12 @@ h1 em { color: var(--product-accent); font-style: normal; }
         <ul>
           <li class="feature-menu-label" aria-hidden="true">Connect</li>
           <li><a href="#parsing">Records &amp; extraction</a></li>
-          <li><a href="#wearables">Wearables &amp; activity</a></li>
+          <li><a href="#wearables">Connect wearables</a></li>
           <li class="feature-menu-label" aria-hidden="true">Analyze</li>
           <li><a href="#model">Digital Twin model</a></li>
           <li><a href="#chat">Chat</a></li>
           <li><a href="#visualisation">Data visualisation</a></li>
+          <li><a href="#wearable-analysis">Wearable analysis</a></li>
           <li><a href="#meals">Meal tracking</a></li>
           <li><a href="#notes">Notes &amp; memory</a></li>
           <li class="feature-menu-label" aria-hidden="true">Improve</li>
@@ -210,34 +225,56 @@ h1 em { color: var(--product-accent); font-style: normal; }
         <section class="feature" id="parsing" aria-labelledby="parsing-title">
           <div class="feature-copy">
             <h3 id="parsing-title">Turn documents into a health record.</h3>
-            <p>Upload lab PDFs, scans and clinician letters. Review extracted results with their source documents.</p>
+            <p>Bring in files from different providers. Digital Twin reads the record page by page, turns findings into structured data, and lets you check a result against its source.</p>
           </div>
           <div class="feature-stage">
             <figure class="product-window">
               <figcaption class="window-bar">Data extraction from records · Example</figcaption>
               <img src="product-previews/records.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The demo Records view with uploaded documents, dates and processing statuses.">
             </figure>
-            <ul class="feature-detail-list">
-              <li><a href="examples.html#health-review">Labs and imaging</a><p>Bring in blood panels, scans, imaging reports and clinician letters.</p></li>
-              <li><a href="examples.html#health-review">Structured clinical history</a><p>Review biomarkers, diagnoses, procedures, medications, supplements and genetic results.</p></li>
-              <li><a href="examples.html#sources">Source records</a><p>See where a reading came from and when it was collected.</p></li>
-            </ul>
+            <div class="record-workflow">
+              <h4>From upload to a usable history</h4>
+              <details name="record-workflow" open>
+                <summary>Upload documents and imports</summary>
+                <p>Add lab PDFs, photos of paper records, scans, clinician letters, and tabular exports. The upload review flags duplicate files, unsupported formats, and locked PDFs that need a password. The EHR import accepts supported C-CDA and FHIR exports.</p>
+              </details>
+              <details name="record-workflow">
+                <summary>Extract the clinical details</summary>
+                <p>The parser reads each page for lab results, diagnoses, procedures, and medications or supplements. For a lab result, Digital Twin can keep the collection date, value, units, and reference range when the record includes them.</p>
+              </details>
+              <details name="record-workflow">
+                <summary>Group readings across records</summary>
+                <p>Readings for the same biomarker can appear on one trend line even when the lab uses a different name. Where units can be converted, compare readings in a common unit and inspect what the lab originally reported.</p>
+              </details>
+              <details name="record-workflow">
+                <summary>Review findings and open the source</summary>
+                <p>See processing status, inspect the extracted findings by category, and open the original PDF at the relevant page when available. Flagged readings can be reviewed and corrected against the document.</p>
+              </details>
+            </div>
+            <div class="record-example">
+              <div>
+                <p class="kicker">Example source reading</p>
+                <h4>LDL cholesterol</h4>
+                <p>N1 laboratory record · 18 November 2026</p>
+                <a href="examples.html#labs">Explore the example lab records</a>
+              </div>
+              <dl aria-label="Extracted reading">
+                <div><dt>Reported result</dt><dd>2.98 mmol/L</dd></div>
+                <div><dt>Lab upper limit</dt><dd>2.58 mmol/L</dd></div>
+                <div><dt>Trend history</dt><dd>3 lab draws</dd></div>
+              </dl>
+            </div>
           </div>
         </section>
         <section class="feature" id="wearables" aria-labelledby="wearables-title">
           <div class="feature-copy">
-            <h3 id="wearables-title">Put daily readings in context.</h3>
-            <p>Bring sleep, activity and recovery into the same view as meals, lab results and notes.</p>
+            <h3 id="wearables-title">Bring in your wearable readings.</h3>
+            <p>Connect wearable data so daily readings can be viewed alongside your health records, meals, and notes.</p>
           </div>
           <div class="feature-stage">
-            <figure class="product-window">
-              <figcaption class="window-bar">Wearables integration · Example</figcaption>
-              <img src="product-previews/wearables.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Digital Twin Examples page showing a recovery calendar, resting heart rate and cardio fitness.">
-            </figure>
             <ul class="feature-detail-list">
-              <li><a href="examples.html#wear">Sleep and recovery</a><p>Explore sleep stages, resting heart rate, heart rate variability and recovery.</p></li>
-              <li><a href="examples.html#train">Exercise and cardio fitness</a><p>Review workouts, heart-rate zones, training load and estimated VO₂ max.</p></li>
-              <li><strong>Example device data</strong><p>The Whoop and Apple Watch readings in Examples are simulated.</p></li>
+              <li><strong>Daily signals</strong><p>Bring sleep, resting heart rate, and activity into your health history.</p></li>
+              <li><a href="#wearable-analysis">See how wearable data is analysed</a><p>Explore patterns in sleep, recovery, and training alongside the rest of your record.</p></li>
             </ul>
           </div>
         </section>
@@ -288,6 +325,23 @@ h1 em { color: var(--product-accent); font-style: normal; }
               <li><a href="dashboard.html">Health dashboard</a><p>Select a lab, weight or wearable metric to see the readings behind its trend.</p></li>
               <li><a href="examples.html#body">Labs and vitals</a><p>Compare lab draws, blood pressure, weight and body composition.</p></li>
               <li><a href="examples.html#corrsec">Relationships in the data</a><p>Explore which signals move together in the example record.</p></li>
+            </ul>
+          </div>
+        </section>
+        <section class="feature" id="wearable-analysis" aria-labelledby="wearable-analysis-title">
+          <div class="feature-copy">
+            <h3 id="wearable-analysis-title">See how sleep, recovery and activity change together.</h3>
+            <p>Compare daily patterns and longer trends alongside related meals, workouts, and health records.</p>
+          </div>
+          <div class="feature-stage">
+            <figure class="product-window">
+              <figcaption class="window-bar">Wearable analysis · Simulated example</figcaption>
+              <img src="product-previews/wearables.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Digital Twin Examples page showing a recovery calendar, resting heart rate and cardio fitness.">
+            </figure>
+            <ul class="feature-detail-list">
+              <li><a href="examples.html#wear">Sleep and recovery</a><p>Review sleep duration and stages, resting heart rate, heart rate variability, and recovery over time.</p></li>
+              <li><a href="examples.html#train">Exercise and cardio fitness</a><p>Explore workouts, heart-rate zones, training load, and estimated VO₂ max.</p></li>
+              <li><a href="examples.html#today">Daily context</a><p>Open an example day to see sleep, meals and exercise in the same timeline. The wearable readings shown here are simulated.</p></li>
             </ul>
           </div>
         </section>
