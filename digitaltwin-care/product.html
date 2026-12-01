@@ -138,6 +138,41 @@ h1 em { color: var(--product-accent); font-style: normal; }
 .record-example dl { margin: 0; }
 .record-example dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: .45rem 0; border-bottom: 1px solid var(--product-line); }
 .record-example dd { margin: 0; font-weight: 600; }
+
+.apple-health-preview { margin: 0; overflow: hidden; border: 1px solid #b9cdd0; border-radius: 10px; background: #d9e9ed; }
+.apple-health-scene { display: grid; grid-template-columns: minmax(0, .95fr) auto minmax(0, 1.5fr); align-items: center; gap: clamp(7px, 2vw, 24px); padding: clamp(14px, 3.5vw, 48px); background: radial-gradient(ellipse at 15% 10%, #edf6f3, #d9e9ed 74%); }
+.health-phone { width: min(100%, 265px); justify-self: center; padding: 6px; border: 1px solid #254452; border-radius: 27px; background: #2e4956; box-shadow: 0 12px 22px #16374325; }
+.health-phone-screen { min-height: 270px; padding: 31px 12px 15px; border-radius: 21px; background: #f4f7f6; }
+.health-phone-label { margin: 0; color: var(--product-muted); font-size: .82rem; }
+.health-phone h4, .health-readings h4 { margin: .22rem 0 .8rem; font-size: clamp(1.1rem, 2vw, 1.5rem); line-height: 1.13; letter-spacing: -.035em; }
+.health-connection { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; padding: .65rem; border: 1px solid #d8e3e0; border-radius: 9px; background: #fff; font-size: .9rem; }
+.health-heart { display: grid; flex: 0 0 1.65rem; height: 1.65rem; place-items: center; border-radius: 6px; background: #f6e5eb; color: #a13557; }
+.health-connection small { display: block; color: var(--product-muted); font-size: .76rem; }
+.health-connected { margin-left: auto; color: #176348; font-size: .76rem; font-weight: 700; }
+.health-phone-note { margin: .65rem .2rem; color: var(--product-muted); font-size: .82rem; }
+.health-sync { display: grid; place-items: center; color: var(--product-accent); font: 500 .75rem var(--mono); }
+.health-sync::after { content: ""; display: block; height: 1px; width: 100%; background: #79a6b6; margin-top: .25rem; }
+.health-readings { min-width: 0; padding: clamp(12px, 2vw, 22px); border: 1px solid #b9cdd0; border-radius: 12px; background: #f9faf4; box-shadow: 0 12px 24px #16374317; }
+.health-readings h4 { margin: 0; }
+.health-readings header > span, .health-chart-dates { color: var(--product-muted); font-size: .78rem; }
+.health-pulse { padding: .7rem; margin-top: .8rem; border: 1px solid #d6e2dd; border-radius: 8px; background: #fff; }
+.health-pulse strong { display: block; font-size: 1.45rem; }
+.health-pulse small, .health-summary-values small { font-size: .75rem; font-weight: 500; color: var(--product-muted); }
+.health-pulse-chart { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; gap: clamp(3px, 1vw, 10px); height: 70px; border-bottom: 1px solid #cbdcde; }
+.health-pulse-chart i { height: var(--reading); background: #72afbe; border-radius: 3px 3px 0 0; }
+.health-pulse-chart i:last-child { background: var(--product-accent); }
+.health-chart-dates { display: flex; justify-content: space-between; }
+.health-summary-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: .65rem 0 0; }
+.health-summary-values > div { min-width: 0; padding: .55rem; border: 1px solid #d6e2dd; border-radius: 7px; }
+.health-summary-values dt { color: var(--product-muted); font-size: .8rem; }
+.health-summary-values dd { margin: .16rem 0 0; font-weight: 700; }
+#wearables .feature-detail-list { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
+@media (max-width: 600px) {
+  .apple-health-scene { grid-template-columns: minmax(0, 1fr); }
+  .health-phone-screen { min-height: 0; padding-block: 19px 8px; }
+  .health-sync { padding: .2rem; }
+  #wearables .feature-detail-list { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
@@ -273,6 +308,38 @@ h1 em { color: var(--product-accent); font-style: normal; }
             <p>Open Apple Health in the iPhone app’s Settings and choose which readings to share. Digital Twin brings supported readings into the same history as your lab results, meals and workouts.</p>
           </div>
           <div class="feature-stage">
+            <figure class="apple-health-preview">
+              <figcaption class="window-bar">Apple Health on iPhone · Connection preview</figcaption>
+              <div class="apple-health-scene">
+                <div class="health-phone">
+                  <div class="health-phone-screen">
+                    <p class="health-phone-label">iPhone app</p>
+                    <h4>Settings</h4>
+                    <div class="health-connection">
+                      <span class="health-heart" aria-hidden="true">♥</span>
+                      <div><strong>Apple Health</strong><small>Last synced just now</small></div>
+                      <span class="health-connected">Connected</span>
+                    </div>
+                    <p class="health-phone-note">Choose which readings to share in Apple Health.</p>
+                  </div>
+                </div>
+                <div class="health-sync" aria-hidden="true"><span>Sync</span></div>
+                <div class="health-readings">
+                  <header><h4>In your Digital Twin</h4><span>Simulated example readings</span></header>
+                  <div class="health-pulse">
+                    <div><span>Resting heart rate · 7-day average</span><strong>56 <small>bpm</small></strong></div>
+                    <div class="health-pulse-chart" role="img" aria-label="Simulated 7-day rolling averages from 20 to 26 November. 55, 54, 55, 55, 55, 56 and 56 beats per minute.">
+                      <i style="--reading:55%"></i><i style="--reading:54%"></i><i style="--reading:55%"></i><i style="--reading:55%"></i><i style="--reading:55%"></i><i style="--reading:56%"></i><i style="--reading:56%"></i>
+                    </div>
+                    <div class="health-chart-dates" aria-hidden="true"><span>20 Nov</span><span>26 Nov</span></div>
+                  </div>
+                  <dl class="health-summary-values">
+                    <div><dt>Estimated VO₂ max</dt><dd>45.3 <small>mL/kg/min</small></dd></div>
+                    <div><dt>Weight</dt><dd>81.9 <small>kg</small></dd></div>
+                  </dl>
+                </div>
+              </div>
+            </figure>
             <ul class="feature-detail-list">
               <li><strong>Heart and fitness</strong><p>Sync resting and walking heart rate, one-minute heart-rate recovery, and estimated VO₂ max when Apple Health has those readings.</p></li>
               <li><strong>Body measurements and overnight signals</strong><p>Supported readings include blood pressure, weight, body fat, and compatible overnight wrist temperature and breathing-disturbance measurements.</p></li>
