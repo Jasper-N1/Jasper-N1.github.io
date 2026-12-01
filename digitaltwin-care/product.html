@@ -76,6 +76,12 @@ h1 em { color: var(--product-accent); font-style: normal; }
 .feature-stage { padding: clamp(12px, 4vw, 55px) clamp(12px, 4.5vw, 65px); border-top: 1px solid var(--product-line); background: var(--stage, #e5eeeb); }
 .feature-stage .product-window { max-height: clamp(210px, 37vw, 445px); }
 #parsing, #reports { --stage: #ece9df; }
+#follow-up { --stage: #e4ede3; }
+#follow-up .product-window { max-height: none; }
+.follow-up-findings { margin: 0; padding: 0 clamp(14px, 2.5vw, 30px); list-style: none; }
+.follow-up-findings li { padding: .85rem 0; }
+.follow-up-findings li + li { border-top: 1px solid var(--product-line); }
+.follow-up-findings p { margin: .25rem 0 0; color: var(--product-muted); }
 #visualisation, #wearables { --stage: #e1edf1; }
 #sharing, #notes, #model { --stage: #e7ece0; }
 #meals { --stage: #eee7da; }
@@ -184,16 +190,17 @@ h1 em { color: var(--product-accent); font-style: normal; }
     <div class="explorer-grid">
       <nav class="feature-menu" aria-label="Product features">
         <ul>
-          <li class="feature-menu-label" aria-hidden="true">Build your record</li>
+          <li class="feature-menu-label" aria-hidden="true">Analyze</li>
           <li><a href="#parsing">Records &amp; extraction</a></li>
           <li><a href="#model">Digital Twin model</a></li>
-          <li class="feature-menu-label" aria-hidden="true">Explore your health</li>
+          <li class="feature-menu-label" aria-hidden="true">Understand</li>
           <li><a href="#chat">Chat</a></li>
           <li><a href="#visualisation">Data visualisation</a></li>
           <li><a href="#meals">Meal tracking</a></li>
           <li><a href="#wearables">Wearables &amp; activity</a></li>
           <li><a href="#notes">Notes &amp; memory</a></li>
-          <li class="feature-menu-label" aria-hidden="true">Prepare &amp; share</li>
+          <li class="feature-menu-label" aria-hidden="true">Improve</li>
+          <li><a href="#follow-up">Findings &amp; follow-up</a></li>
           <li><a href="#reports">Report generation</a></li>
           <li><a href="#sharing">Sharing &amp; export</a></li>
         </ul>
@@ -314,6 +321,23 @@ h1 em { color: var(--product-accent); font-style: normal; }
               <li><a href="examples.html#patient-profile">Daily observations</a><p>Record symptoms, routines and questions in your own words.</p></li>
               <li><a href="examples.html#today">Context over time</a><p>Keep notes alongside the relevant meals, workouts, readings and appointments.</p></li>
             </ul>
+          </div>
+        </section>
+        <section class="feature" id="follow-up" aria-labelledby="follow-up-title">
+          <div class="feature-copy">
+            <h3 id="follow-up-title">See what needs a closer look.</h3>
+            <p>Review the findings an assessment flags and use the questions it raises to prepare for a follow-up.</p>
+          </div>
+          <div class="feature-stage">
+            <div class="product-window">
+              <div class="window-bar">Findings &amp; follow-up · Jasper’s example assessment</div>
+              <ul class="follow-up-findings">
+                <li><strong>LDL cholesterol</strong><p>The assessment flags LDL above the lab limit on all three draws and lists questions for a follow-up lipid review.</p></li>
+                <li><strong>Creatinine and uric acid</strong><p>Both were elevated on two draws. The assessment records possible contributors and what a repeat measurement could help clarify.</p></li>
+                <li><strong>Blood pressure</strong><p>The home readings are too limited to establish a pattern. The assessment suggests collecting a longer series.</p></li>
+              </ul>
+            </div>
+            <a class="visualisation-dashboard-link" href="examples.html#medical-analysis">Read the example clinical summary</a>
           </div>
         </section>
         <section class="feature" id="reports" aria-labelledby="reports-title">
