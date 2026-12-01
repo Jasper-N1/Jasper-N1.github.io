@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jasper’s kidney story · digitaltwin.care</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,600&amp;display=swap">
+<script>if (new URLSearchParams(location.search).has('embedded')) document.documentElement.classList.add('embedded');</script>
+<script type="module" src="motion-study.js"></script>
+<style>
+:root{color-scheme:light;--page:#f3f2e9;--ink:#1c1b17;--blue:#006e9c}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 "DM Sans",sans-serif}
+main{width:100%;margin-inline:auto}
+.kidney-view{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.kidney-view>.draw-timeline,.kidney-view>.case-notes{width:min(1248px,calc(100% - 32px));box-sizing:border-box;margin-inline:auto}
+motion-study{display:block;min-width:0;--stage-height:max(430px,100svh,56.25vw)}
+motion-study::part(stage){height:var(--stage-height);aspect-ratio:auto;background:var(--page);border-radius:0}
+motion-study::part(canvas),motion-study::part(hotspots){position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:100%;height:auto;aspect-ratio:16/9;margin:0}
+motion-study::part(canvas){object-fit:contain}
+motion-study::part(title),motion-study::part(intro),motion-study::part(chapters),motion-study::part(stage-label),motion-study::part(controls),motion-study::part(explanation),motion-study::part(sources){display:none}
+.trend-graph svg{display:block;width:100%;height:auto;color:var(--blue)}
+.trend-dates{display:flex;justify-content:space-between;font-size:.78em;white-space:nowrap}
+.case-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.draw-card{min-width:0;border:1px solid #d8d5c6;border-radius:8px;background:#fbf9ef;overflow:hidden}
+.draw-card>h3{margin:0;padding:11px 13px;border-bottom:1px solid #e3ded1;font:600 clamp(20px,2vw,27px)/1.1 Newsreader,serif}
+.draw-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.draw-results section{min-width:0;padding:10px 12px}
+.draw-results section+section{border-left:1px solid #e3ded1}
+.draw-results h3{margin:0 0 5px;font-size:13px;color:var(--blue)}
+.draw-results section+section h3{color:#205d52}
+.draw-results .marker-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px;min-height:35px;padding:3px 0;border-top:1px solid #e3ded1}
+.draw-results strong{font-size:11px;font-weight:500;line-height:1.2;color:#5b594f}
+.draw-results .marker-values{font:700 clamp(12px,1.2vw,17px)/1.15 "DM Sans",sans-serif;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.draw-results .flag{color:#912d1d}
+@media(max-width:1050px) and (min-width:781px){.draw-results .marker-row{grid-template-columns:1fr;gap:2px;align-content:center}.draw-results .marker-values{text-align:left}}
+@media(max-width:780px){.case-notes{grid-template-columns:1fr}.draw-results .marker-values{font-size:16px}}
+.story-controls{position:absolute;z-index:3;left:50%;bottom:2%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.story-controls button,.story-progress{font:600 12px "DM Sans",sans-serif;border:1px solid #d8d5c6;border-radius:5px;padding:5px 8px;background:#fbf9ef;color:var(--blue)}
+.story-controls button{cursor:pointer}
+.story-controls button:first-child{background:var(--blue);color:white;border-color:var(--blue)}
+@media(max-width:650px){
+}
+.kidney-analysis{box-sizing:border-box;max-width:1040px;margin:0 auto;padding:clamp(20px,4vw,48px);font-size:16px}
+.kidney-analysis h1,.kidney-analysis h2,.kidney-analysis h3{font-family:Newsreader,serif;line-height:1.1}
+.kidney-analysis h1{font-size:clamp(32px,5vw,57px);margin:8px 0 14px}
+.kidney-analysis h2{font-size:clamp(25px,3vw,34px);margin:32px 0 12px}
+.kidney-analysis h3{font-size:23px;margin:0 0 7px}
+.analysis-kicker{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--blue)}
+.analysis-lead{font-size:clamp(17px,2vw,21px)}
+.kidney-analysis a{color:var(--blue)}
+.trend-grid,.analysis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.analysis-grid section,.analysis-formula,.trend-graph{padding:12px 14px;border:1px solid #d8d5c6;border-radius:7px;background:#fbf9ef}
+.trend-graph p,.analysis-grid p,.analysis-formula p{margin:5px 0 0}
+.analysis-formula strong{font-size:21px;color:var(--blue)}
+.analysis-table{overflow:auto;margin-top:16px}.analysis-table table{border-collapse:collapse;width:100%;min-width:570px}
+.analysis-table caption{text-align:left;color:#5b594f;margin:4px 0 8px}
+.analysis-table th,.analysis-table td{text-align:left;padding:7px 9px;border-bottom:1px solid #d8d5c6}
+.research-list{padding-left:24px}.research-list li{padding:5px 0}
+.marker-panel h3{margin:0 0 4px;color:var(--blue);font-size:13px}
+.marker-panel[data-position="lower-right"]{border-left-color:#31776b}.marker-panel[data-position="lower-right"] h3{color:#205d52}
+.marker-panel .marker-row{border-top:1px solid #e3ded1;padding:4px 0}
+.marker-panel .marker-row strong{display:block;font-size:12px}
+.marker-panel .marker-values,.marker-panel .marker-dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;font-variant-numeric:tabular-nums}
+.marker-panel .marker-values{color:var(--blue);font-weight:700}
+.marker-panel .marker-values .flag{color:#912d1d}
+.marker-panel .marker-dates,.marker-panel .marker-missing,.marker-panel .marker-concept{font-size:11px;color:#5b594f;margin:3px 0}
+.marker-panel .marker-concept{border-top:1px solid #d8d5c6;padding-top:5px}
+.analysis-marker-list{margin-top:12px}.analysis-marker-list summary{cursor:pointer;color:var(--blue)}
+#all-kidney-markers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;padding-top:8px}
+
+.marker-panel .active-draw{margin:0 0 6px;color:#5b594f;font-size:12px}
+.draw-timeline{padding:13px 16px 12px;margin-top:10px;border:1px solid #d8d5c6;border-radius:8px;background:#fbf9ef}
+.draw-timeline h2{font:600 23px Newsreader,serif;margin:0 0 5px}
+.timeline-scrubber{position:absolute;z-index:2;top:0;left:-8px;width:calc(100% + 16px);height:28px;margin:0;appearance:none;background:transparent;cursor:ew-resize;touch-action:pan-y}
+.timeline-scrubber::-webkit-slider-runnable-track{height:2px;background:transparent}
+.timeline-scrubber::-webkit-slider-thumb{appearance:none;width:16px;height:16px;margin-top:-7px;border:2px solid #fbf9ef;border-radius:50%;background:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.timeline-scrubber::-moz-range-track{height:2px;background:transparent}
+.timeline-scrubber::-moz-range-thumb{width:13px;height:13px;border:2px solid #fbf9ef;border-radius:50%;background:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.timeline-scrubber:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+.timeline-track{position:relative;height:55px;margin:0 8px}
+.timeline-line{position:absolute;top:13px;left:0;right:0;height:2px;background:#d8d5c6}
+.timeline-progress{position:absolute;top:13px;left:0;height:2px;width:var(--draw-progress,0%);background:var(--blue)}
+.timeline-draw{position:absolute;top:5px;transform:translateX(-50%);background:none;border:0;cursor:pointer;color:#5b594f;padding:0;font:600 12px "DM Sans",sans-serif;white-space:nowrap}
+.timeline-draw:first-of-type{transform:none;text-align:left}
+.timeline-draw:last-of-type{transform:translateX(-100%);text-align:right}
+.timeline-draw::before{content:"";display:block;margin:2px auto 5px;width:11px;height:11px;border-radius:50%;border:2px solid #006e9c;background:#fbf9ef}
+.timeline-draw:first-of-type::before{margin-left:0}.timeline-draw:last-of-type::before{margin-right:0}
+.timeline-draw[aria-current="step"]{color:var(--blue)}.timeline-draw[aria-current="step"]::before{background:var(--blue)}
+.creatine-band{position:absolute;top:42px;height:6px;border-radius:4px;background:#a46228}
+.timeline-exposure{margin:0;font-size:12px;color:#5b594f}
+.timeline-exposure strong{color:#814913}
+.timeline-exposure strong::before{content:"";display:inline-block;width:16px;height:6px;margin-right:6px;border-radius:4px;background:#a46228;vertical-align:2px}
+.supplement-context{margin-top:9px;font-size:12px;color:#5b594f}
+.supplement-context summary{cursor:pointer;color:var(--blue);font-weight:600}
+.supplement-context ul{margin:6px 0;padding-left:20px}
+.supplement-context li+li{margin-top:4px}
+motion-study::part(hotspots){pointer-events:none}
+motion-study::part(anatomy-marker){display:none}
+motion-study::part(anatomy-marker-active){background:#006e9c;box-shadow:0 0 0 5px #fcfaf1aa;pointer-events:none}
+.anatomy-controls{position:absolute;z-index:3;inset:auto 12px 39px;text-align:center}
+.anatomy-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}
+.anatomy-tags button{font:600 12px "DM Sans",sans-serif;padding:5px 10px;border:1px solid #d8d5c6;border-radius:20px;background:#fbf9ef;color:var(--ink);cursor:pointer}
+.anatomy-tags button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:white}
+.anatomy-copy{position:absolute;z-index:4;box-sizing:border-box;width:min(260px,calc(100% - 24px));padding:10px 12px;border:1px solid #d8d5c6;border-left:3px solid var(--blue);border-radius:7px;background:#fbf9ef;color:var(--ink);box-shadow:0 3px 14px #1c1b1726;font:14px/1.35 "DM Sans",sans-serif}
+.anatomy-copy strong{display:block;color:var(--blue);margin-bottom:3px}
+.anatomy-copy p{margin:0}
+
+/* Keep the anatomy and playback controls together on the image. */
+.anatomy-controls{inset:auto 0 clamp(12px,2.5vh,26px);width:min(860px,calc(100% - 24px));margin-inline:auto}
+.anatomy-tags{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:7px}
+.anatomy-tags button{background:#fbf9eff5;padding:6px 4px;line-height:1.15;text-wrap:balance}
+.story-controls{position:static;transform:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(8px,2vw,22px);padding:8px clamp(8px,2vw,20px);border-radius:12px;background:#fbf9eff5;box-shadow:0 3px 18px #1d30302b}
+.story-controls #story-watch{width:36px;height:36px;padding:0;border-radius:50%;font-size:15px}
+.story-controls .timeline-track{margin:0 4px}
+.story-controls .timeline-draw{padding:0;border:0;background:transparent;color:#5b594f}
+.story-controls .timeline-draw[aria-current="step"]{color:var(--blue)}
+.story-date{min-width:10ch;color:var(--blue);font:600 clamp(15px,2.4vw,26px)/1 Newsreader,serif;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:650px){
+  .anatomy-tags button{font-size:10px}
+  .story-controls{gap:8px}
+  .story-date{min-width:0;max-width:9ch;font-size:14px;white-space:normal}
+  motion-study::part(canvas),motion-study::part(hotspots){top:43%}
+  .story-controls .timeline-draw{font-size:9px}
+}
+.activity-feed{box-sizing:border-box;position:absolute;top:clamp(8px,2vw,22px);right:clamp(8px,2vw,22px);z-index:3;width:min(440px,calc(100% - 16px));padding:13px;border:1px solid #d8d5c6;border-radius:9px;background:#fbf9eff7;box-shadow:0 4px 20px #1c1b1733;color:var(--ink)}
+.activity-feed h2{font:600 23px/1 Newsreader,serif;margin:0 0 8px;padding:0 5px;color:var(--ink)}
+.activity-list{list-style:none;padding:0;margin:0;max-height:calc(100svh - 190px);overflow-y:auto;overscroll-behavior:contain}
+.activity-list li+li{border-top:1px solid #e3ded1}
+.activity-list button{width:100%;display:block;padding:7px 8px;text-align:left;background:transparent;border:0;color:var(--ink);font:12px/1.3 "DM Sans",sans-serif;cursor:pointer}
+.activity-list button:hover,.activity-list button:focus-visible{background:#eeeee3}
+.activity-list li:first-child button{background:#e5efe9;border-radius:4px;border-left:3px solid var(--blue)}
+.activity-event-header{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.activity-event-header strong{color:var(--blue);font-size:14px}
+.activity-list time{color:#5b594f;font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.activity-metrics{display:flex;flex-wrap:wrap;gap:3px 5px;margin-top:4px}
+.activity-metrics span{padding:2px 5px;border-radius:3px;background:#f0eee3;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.activity-context{display:block;margin-top:3px;color:#4a4c43}
+.activity-list li+li button{padding-block:5px}
+.activity-list li+li .activity-context{font-size:11px;line-height:1.2}
+.activity-list li+li .activity-metrics{margin-top:2px}
+.activity-list li+li .activity-metrics span{padding-block:0}
+@media(max-width:650px){.activity-feed{width:min(345px,calc(100% - 16px));padding:8px}.activity-feed h2{font-size:19px}.activity-list{max-height:27svh}.activity-list button{padding:5px 6px}}
+.embedded .kidney-view{padding-top:8px}
+.embedded motion-study{--stage-height:clamp(260px,49vw,400px);margin-inline:8px}
+.embedded motion-study::part(canvas),.embedded motion-study::part(hotspots){top:46%;width:min(100%,calc((var(--stage-height) - 38px) * 16 / 9))}
+.embedded .anatomy-controls{bottom:8px}
+.embedded .anatomy-tags button{font-size:10px}
+.embedded .activity-feed{top:6px;right:6px;width:min(235px,53%);padding:6px}
+.embedded .activity-feed h2{font-size:16px}
+.embedded .activity-list{max-height:min(150px,29vw)}
+.embedded .activity-list button{font-size:10px;padding:4px}
+.embedded .activity-event-header strong{font-size:11px}
+.embedded .activity-list time,.embedded .activity-metrics span{font-size:9px}
+.embedded .activity-context{font-size:10px}
+.embedded .story-controls{padding-block:4px}
+.embedded .story-date{font-size:17px}
+.embedded .kidney-analysis{padding-inline:16px}
+</style>
+</head>
+<body>
+<main aria-label="Jasper’s kidney story">
+  <div class="kidney-view">
+  <motion-study src="examples-kidneys/filtration.json">
+    <aside slot="video-story" class="anatomy-copy" id="anatomy-copy" aria-live="polite" hidden><strong></strong><p></p></aside>
+    <div slot="video-story" class="anatomy-controls">
+      <div class="anatomy-tags" role="group" aria-label="Explore kidney anatomy">
+        <button type="button" data-anchor="inlet" data-chapter="0" aria-pressed="false" aria-controls="anatomy-copy">Afferent arteriole</button>
+        <button type="button" data-anchor="outlet" data-chapter="0" aria-pressed="false" aria-controls="anatomy-copy">Efferent arteriole</button>
+        <button type="button" data-anchor="filter" data-chapter="1" aria-pressed="false" aria-controls="anatomy-copy">Glomerular capillaries</button>
+        <button type="button" data-anchor="space" data-chapter="1" aria-pressed="false" aria-controls="anatomy-copy">Bowman’s space</button>
+        <button type="button" data-anchor="tubule" data-chapter="2" aria-pressed="false" aria-controls="anatomy-copy">Proximal tubule</button>
+      </div>
+      <div class="story-controls" aria-label="Lab timeline controls">
+        <button id="story-watch" type="button" aria-label="Play process">▶</button>
+        <div class="timeline-track">
+      <div class="timeline-line"></div><div class="timeline-progress"></div>
+      <input class="timeline-scrubber" type="range" min="0" max="1000" step="1" value="0" aria-label="Scrub lab timeline" aria-valuetext="22 May 2025" disabled>
+      <button class="timeline-draw" type="button" data-draw="0" aria-current="step">22 May 2025</button>
+      <button class="timeline-draw" type="button" data-draw="1">11 May 2026</button>
+      <button class="timeline-draw" type="button" data-draw="2">18 Nov 2026</button>
+      <span class="creatine-band" data-start="2026-08-31" data-end="2026-10-10" aria-hidden="true"></span>
+      <span class="creatine-band" data-start="2026-10-17" data-end="2026-11-18" aria-hidden="true"></span>
+    </div>
+        <output class="story-date" aria-label="Current timeline date">22 May 2025</output>
+      </div>
+    </div>
+    <section slot="video-story" class="activity-feed" aria-labelledby="activity-title">
+      <h2 id="activity-title">Jasper’s timeline updates</h2>
+      <ol class="activity-list" aria-live="polite" aria-relevant="additions text"></ol>
+    </section>
+  </motion-study>
+  <section class="draw-timeline" aria-labelledby="draw-timeline-title">
+    <h2 id="draw-timeline-title">Creatine log</h2>
+    <p class="timeline-exposure"><strong>Creatine taken · about 3 g/day</strong> · Logged 31 Aug–10 Oct 2026. Resumed 17 Oct and was still logged at the 18 Nov draw, 32 days later.</p>
+    <details class="supplement-context">
+      <summary>Other supplements in the record</summary>
+      <ul>
+        <li><strong>Magnesium bisglycinate</strong> · 250 mg/day logged from 31 Aug. Blood magnesium was 0.76 mmol/L in May and 0.80 mmol/L in November.</li>
+        <li><strong>Vitamin D3</strong> · 1,000 IU/day from 31 Aug, increased to 2,000 IU/day on 1 Nov. This is context for the calcium readings.</li>
+        <li><strong>Vitamin C</strong> · 1,000 mg/day listed without a start date. Urinary oxalate was unmeasured, so its relevance to this draw is uncertain. <a href="https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/">NIH vitamin C fact sheet</a></li>
+      </ul>
+      <a href="examples.html#supp" target="_top">See the full supplement log</a>
+    </details>
+  </section>
+  <div class="case-notes" aria-label="Blood and urine results by visit"></div>
+  </div>
+  <article class="kidney-analysis" id="analysis" aria-labelledby="analysis-title">
+    <p class="analysis-kicker">Jasper Middendorp · Three lab draws</p>
+    <h1 id="analysis-title">Did creatine raise my creatinine?</h1>
+    <p class="analysis-lead">Between May and November 2026, blood creatinine rose <strong>99.2 → 119.4 µmol/L</strong> and calculated eGFR fell <strong>82 → 66</strong>. Jasper restarted creatine at about <strong>3 g/day</strong> a month before the November draw. Research shows that this dose can expand muscle creatine stores enough to make a rise of this size plausible. The labs leave open whether his kidneys also cleared less.</p>
+    <p>The animation above illustrates a healthy filtering process. The measurements below come from Jasper’s records.</p>
+
+    <h2>What happened across the three draws</h2>
+    <div class="trend-grid" id="kidney-trends"></div>
+    <div class="analysis-table"><table>
+      <caption>Blood and spot urine results from the original VST reports</caption>
+      <thead><tr><th scope="col">Measurement</th><th scope="col">22 May 2025</th><th scope="col">11 May 2026</th><th scope="col">18 Nov 2026</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Blood creatinine · µmol/L</th><td>113.6 · high</td><td>99.2</td><td>119.4 · high</td></tr>
+        <tr><th scope="row">Calculated eGFR · as reported</th><td>70</td><td>82</td><td>66</td></tr>
+        <tr><th scope="row">Blood uric acid · µmol/L</th><td>520 · high</td><td>328</td><td>541 · high</td></tr>
+        <tr><th scope="row">Blood urea · mmol/L</th><td>5.45</td><td>5.77</td><td>6.25</td></tr>
+        <tr><th scope="row">Blood albumin · g/L</th><td>45</td><td>46</td><td>46.3</td></tr>
+        <tr><th scope="row">Urine protein · dipstick</th><td>Trace</td><td>Not detected</td><td>Trace</td></tr>
+        <tr><th scope="row">Urine ketones · dipstick</th><td>Not detected</td><td>Not detected</td><td>+++</td></tr>
+        <tr><th scope="row">Urine specific gravity</th><td>1.028</td><td>1.014</td><td>1.021</td></tr>
+        <tr><th scope="row">Urine pH</th><td>6.0</td><td>6.5</td><td>6.0</td></tr>
+      </tbody>
+    </table></div>
+    <details class="marker-panel analysis-marker-list"><summary>All kidney-related measurements · May 2025, May 2026, November 2026</summary><div id="all-kidney-markers"></div></details>
+    <p>Creatinine was already above the lab limit of 105 in May 2025, before the first entry in the available creatine log. Jasper logged about 3 g/day from 31 August to 10 October 2026 and again from 17 October. The November draw was 32 days after the restart. There was no blood draw immediately before the restart, so the May-to-November rise spans more time than the supplement exposure.</p>
+
+    <h2>How 3 g/day could raise blood creatinine</h2>
+    <p><strong>Creatine</strong> helps muscles replenish energy. <strong>Creatinine</strong> is the waste product that forms as creatine and phosphocreatine break down. About <strong>1.7% of the muscle creatine pool</strong> converts each day. That turnover percentage applies to the stored pool. In a human muscle-biopsy study, <strong>3 g/day for 28 days</strong> raised muscle total creatine concentration by about <strong>20%</strong>. A larger store can generate more creatinine per day at the same turnover rate. <a href="https://pubmed.ncbi.nlm.nih.gov/8828669/">Hultman et al., muscle creatine loading</a> · <a href="https://agingresearchbiobank.nia.nih.gov/studies/mros/documents/download/Protocols/Visit_4/MrOSV4_Creatine_version1.8.pdf/#page=12">NIH creatine turnover protocol</a></p>
+    <div class="analysis-formula"><strong>99.2 × 1.20 = 119.0 µmol/L</strong><p>If Jasper’s total creatinine production rose 20% and clearance stayed steady, a simple steady-state model puts his blood creatinine near his measured <strong>119.4 µmol/L</strong>. The study measured muscle concentration in its participants. Jasper’s own stores and production were unmeasured, so this is an illustrative scenario.</p></div>
+    <p>The same blood change also fits about <strong>17% less creatinine clearance</strong> with unchanged production, or a mix of the two. Creatinine clearance includes tubular secretion as well as filtration. It cannot be equated with a measured change in GFR.</p>
+
+    <h2>Why eGFR fell from 82 to 66</h2>
+    <p>The lab measured creatinine in blood and used it to estimate the rate at which the kidneys filter fluid. Holding age and sex constant in the 2021 CKD-EPI equation and anchoring to the May value gives <strong>82 × (119.4 ÷ 99.2)<sup>−1.2</sup> = 65.65</strong>, which rounds to 66. This reproduces the relative change. The report’s exact equation remains unverified. The falling estimate comes from the higher creatinine reading, so it adds no independent evidence of lower filtration. <a href="https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults">NIDDK adult eGFR equations</a></p>
+
+    <h2>What the human trials found</h2>
+    <ol class="research-list">
+      <li><strong>Vilar Neto et al. (2020) · Closest dose and duration.</strong> After 35 days, serum creatinine rose about <strong>35 µmol/L</strong> in the 3 g/day arm and <strong>9 µmol/L</strong> with placebo. The difference in changes was about 27 µmol/L using rounded group means. Jasper’s rise was 20.2 µmol/L. The trial had 10 men per arm, the creatine arm started lower, and the groups did not differ significantly at day 35. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7329184/">Full trial, Table 4</a></li>
+      <li><strong>Lugaresi et al. (2013) · Directly measured filtration.</strong> A 12-week trial used a loading phase followed by 5 g/day. Filtration measured by a tracer did not differ significantly between creatine and placebo. It used a different dosing schedule from Jasper’s. <a href="https://doi.org/10.1186/1550-2783-10-26">Full trial</a></li>
+      <li><strong>Gualano et al. (2008) · Cystatin C comparison.</strong> In 18 men doing aerobic training, creatinine stayed steady with about 10 g/day and fell with placebo. Cystatin C fell in both groups. The study illustrates how the two markers can move differently. <a href="https://pubmed.ncbi.nlm.nih.gov/18188581/">Randomized trial</a></li>
+    </ol>
+
+    <h2>What the urine adds</h2>
+    <div class="analysis-grid">
+      <section><h3>Trace protein appeared twice</h3><p>Most albumin is normally kept in the blood. Tubules reclaim much of the small amount that crosses. Jasper’s dipsticks were trace, negative, then trace. Both trace samples were more concentrated than the negative one. On some strips, trace is roughly 15 mg/dL. The original reports do not identify the strip or quantify the protein. Food protein is broken down and much of its excess nitrogen leaves as urea. The dipstick measures intact protein. <a href="https://cdn0.scrvt.com/39b415fb07de4d9656c7b516d8e2d907/1800000005983606/b8619ca97204/10337415_Multistix_5_Instructions_for_Use_Rev_A_2017-07_1800000005983606.pdf">Example strip instructions</a></p></section>
+      <section><h3>Ketones were +++ in November</h3><p>The liver makes ketones that tissues can use as fuel. Kidneys reclaim some and some leave in urine. Fasting or low carbohydrate availability could fit, but the urine strip leaves the cause, blood ketone level, and daily excretion unknown. Blood glucose was 3.77 mmol/L and urine glucose was negative on that draw. <a href="https://pubmed.ncbi.nlm.nih.gov/234169/">Human study of kidney ketone handling</a></p></section>
+      <section><h3>Uric acid rose again</h3><p>Blood uric acid was 520 → 328 → 541 µmol/L. The tubules reclaim and secrete urate after filtration. Diet, production, and clearance could all affect the blood level. No urine urate measurement or timed urine volume was reported, so the cause of the rise remains open.</p></section>
+      <section><h3>Water and electrolytes</h3><p>Spot urine concentration varied. Blood sodium was 139 → 141 → 138 and potassium was 4.9 → 5.2 → 5.3 mmol/L, within the lab ranges. Hydration and exercise near each draw are unknown, as are daily urine volume and electrolyte excretion.</p></section>
+    </div>
+    <p>All three urine reports showed no detectable blood, glucose, nitrite, or leukocyte esterase and zero red and white cells on microscopy. May 2025 alone flagged bilirubin and urobilinogen at +. The reports give no urine creatinine concentration, quantified uACR, or timed urine volume.</p>
+
+    <h2>Two questions the current tests leave open</h2>
+    <p><strong>Did filtration fall?</strong> A repeat blood draw with creatinine and cystatin C would let a clinician compare filtration estimates and calculate a combined eGFR. <strong>Is albumin repeatedly reaching the urine?</strong> A first-morning uACR quantifies albumin while accounting for urine concentration. A result of 30 mg/g or more is elevated and generally needs confirmation. Persistence over at least three months can be evidence of chronic kidney disease. The existing trace results leave that question open. <a href="https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf">KDIGO kidney guideline</a></p>
+    <p><a href="examples.html#labs" target="_top">Jasper’s lab record</a> · <a href="#kidney-trends">Kidney trends</a></p>
+  </article>
+</main>
+<script type="module" src="kidney-review.js"></script>
+</body>
+</html>

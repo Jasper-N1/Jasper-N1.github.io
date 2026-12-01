@@ -693,6 +693,14 @@ button.report-source{background:none;border:0;padding:0;text-decoration:underlin
 .report-method li p{margin-top:4px}
 @media(max-width:940px){.report-method ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.report-method ol{grid-template-columns:minmax(0,1fr)}}
+ .model-card .kidney-zoom-link{display:block;width:fit-content;margin:0 0 12px;padding:8px 12px;border:1px solid var(--action);border-radius:6px;color:var(--action);font-weight:600;text-decoration:none}
+.kidney-zoom-dialog{box-sizing:border-box;width:min(850px,calc(100% - 22px));max-width:none;height:min(760px,calc(100% - 22px));max-height:none;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);overflow:hidden}
+.kidney-zoom-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.kidney-zoom-dialog::backdrop{background:#1c1b1770}
+.kidney-zoom-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 15px;border-bottom:1px solid var(--line)}
+.kidney-zoom-header h2{margin:0;font:600 23px var(--serif)}
+.kidney-zoom-header button{font:inherit;padding:5px 9px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);cursor:pointer}
+.kidney-zoom-dialog iframe{width:100%;height:100%;border:0}
 </style>
 </head>
 <body data-cover-visible>
@@ -2086,6 +2094,26 @@ ring(0, 0, 1, "", "Activity · so far", "", "", `Move 312 / 700 kcal · Exercise
   const images = [...camera.querySelectorAll(".model-frame")];
   const cards = systems.map(([key,name,rows,link,note]) => {
     const card = H("div", {class:"model-card"}, `<h3>${name}</h3>${note ? `<p>${note}</p>` : ""}<div class="model-trend" aria-live="polite"></div><dl></dl><a href="#${link}">Explore the source records ↓</a>`);
+    if (key === "kidneys") {
+      const zoom = H("a", {class:"kidney-zoom-link", href:"examples-filtration.html"}, "Zoom into kidney filtration");
+      card.querySelector("h3").after(zoom);
+      const dialog = H("dialog", {class:"kidney-zoom-dialog", "aria-labelledby":"kidney-zoom-title"}, `
+        <div class="kidney-zoom-header">
+          <h2 id="kidney-zoom-title">Kidney filtration</h2>
+          <button type="button">Close</button>
+        </div>
+        <iframe title="Jasper’s kidney filtration, lab timeline and analysis"></iframe>`);
+      const frame = dialog.querySelector("iframe");
+      dialog.querySelector("button").onclick = () => dialog.close();
+      dialog.addEventListener("close", () => { frame.removeAttribute("src"); });
+      zoom.addEventListener("click", event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || typeof dialog.showModal !== "function") return;
+        event.preventDefault();
+        frame.src = "examples-filtration.html?embedded=1";
+        dialog.showModal();
+      });
+      document.body.append(dialog);
+    }
     const list = card.querySelector("dl"), trend = card.querySelector(".model-trend");
     const choices = new Map();
     function showTrend(row) {

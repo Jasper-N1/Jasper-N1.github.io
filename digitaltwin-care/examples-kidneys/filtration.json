@@ -1,0 +1,129 @@
+{
+  "title": "Jasper’s kidney filtration",
+  "intro": "Follow three dated lab draws on the image. Use Next to move through the story, or select a structure to explore the filter.",
+  "stageLabel": "Renal corpuscle · Illustrative sequence",
+  "video": "filtration-cream.mp4",
+  "poster": "filtration-cream-poster.jpg",
+  "scrub": "time",
+  "playbackRate": 0.5,
+  "source": {
+    "name": "Kidney filtration physiology · NIDDK",
+    "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work",
+    "description": "The video is a generated teaching illustration. Flow paths, timing and tracer colors are illustrative."
+  },
+  "structures": {
+    "inlet": "Blood arriving here carries water, cells, albumin, creatinine, urea, urate, glucose and electrolytes. Jasper’s blood draw measures concentrations in sampled blood. The amount entering this vessel per minute is unknown.",
+    "outlet": "Blood cells and most albumin continue through this vessel, alongside the plasma and solutes that remain after filtration. Jasper has no paired inlet and outlet samples.",
+    "filter": "Pressure filters some plasma water and small dissolved substances. Creatinine was 119.4 µmol/L in Jasper’s November blood sample. The clip does not measure his pressure, capillary flow or actual filtration rate.",
+    "space": "This space collects early filtrate. Water, creatinine, glucose and small ions typically enter it. Blood cells and most albumin stay in the circulation. Jasper’s early filtrate was not sampled.",
+    "tubule": "Early filtrate flows right. Farther downstream, the tubule reclaims water, salts and glucose and can add substances such as creatinine and potassium. Jasper’s spot urine gives clues about final urine composition. Total daily excretion is unknown."
+  },
+  "chapters": [
+    {
+      "name": "Blood enters",
+      "description": "Pressure from the circulation drives blood through the incoming arteriole and into the capillary tuft. Red blood cells are visible throughout the capillary tuft.",
+      "camera": [
+        1,
+        640,
+        360
+      ],
+      "time": 0.65,
+      "hotspots": [
+        {
+          "anchor": "inlet",
+          "label": "Afferent arteriole"
+        },
+        {
+          "anchor": "outlet",
+          "label": "Efferent arteriole"
+        }
+      ]
+    },
+    {
+      "name": "Fluid crosses the filter",
+      "description": "Pressure across the capillary wall helps move water and small dissolved substances into Bowman’s space. Blood cells remain inside the vessels.",
+      "camera": [
+        1,
+        640,
+        360
+      ],
+      "time": 2.35,
+      "hotspots": [
+        {
+          "anchor": "filter",
+          "label": "Glomerular capillaries"
+        },
+        {
+          "anchor": "space",
+          "label": "Bowman’s space"
+        }
+      ]
+    },
+    {
+      "name": "Filtrate leaves",
+      "description": "Blue tracers represent dissolved substances, including waste, moving with early filtrate into the proximal tubule on the right.",
+      "camera": [
+        1,
+        640,
+        360
+      ],
+      "time": 3.85,
+      "hotspots": [
+        {
+          "anchor": "space",
+          "label": "Bowman’s space"
+        },
+        {
+          "anchor": "tubule",
+          "label": "Proximal tubule",
+          "labelSide": "left"
+        }
+      ]
+    }
+  ],
+  "readouts": [],
+  "tracking": {
+    "sw": 1280,
+    "sh": 720,
+    "fps": 24,
+    "n": 120,
+    "anchors": {
+      "inlet": [
+        [
+          143.9,
+          428.5
+        ]
+      ],
+      "outlet": [
+        [
+          173.0,
+          189.8
+        ]
+      ],
+      "filter": [
+        [
+          631.6,
+          237.2
+        ]
+      ],
+      "space": [
+        [
+          788.5,
+          478.2
+        ]
+      ],
+      "tubule": [
+        [
+          1148.3,
+          359.6
+        ]
+      ]
+    }
+  },
+  "canvas": [
+    1280,
+    720
+  ],
+  "followTimeline": true,
+  "structureTooltips": true
+}
