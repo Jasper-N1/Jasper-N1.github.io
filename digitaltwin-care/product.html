@@ -92,7 +92,8 @@ h1 em { color: var(--product-accent); font-style: normal; }
   .explorer-grid { grid-template-columns: minmax(0, 1fr); }
   .feature-menu { top: var(--bar); z-index: 2; padding: 0 .35rem; border-bottom: 1px solid var(--product-line); background: #f8f8f0; overflow-x: auto; scrollbar-width: thin; }
   .feature-menu ul { display: flex; width: max-content; }
-  .feature-menu-label { display: none; }
+  .feature-menu-label { display: flex; align-items: center; padding: .65rem .55rem; color: var(--product-accent); }
+  .feature-menu-label:not(:first-child) { margin-top: 0; border-left: 1px solid var(--product-line); }
   .feature-menu a { padding: .65rem .7rem; border-left: 0; border-bottom: 2px solid transparent; white-space: nowrap; }
   .feature-content { border-left: 0; }
   .feature { scroll-margin-top: calc(var(--bar) + 55px); }
