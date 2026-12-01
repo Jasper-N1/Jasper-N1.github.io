@@ -444,9 +444,8 @@
   /* steps: just the active title, top left, under the logo */
   .s3 .steps { left: var(--edge) !important; right: auto !important; top: calc(var(--bar) + 8px) !important; gap: 0 !important; }
   .s3 .st { padding: 0 !important; border: 0 !important; background: none !important; backdrop-filter: none !important; display: none !important; }
-  .s3 .st.on { display: block !important; animation: stIn .5s cubic-bezier(.2,.8,.2,1); }
+  .s3 .st.on { display: block !important; }
   .s3 .st.on h3 { color: var(--ink) !important; font: 400 clamp(32px, 3vw, 48px)/1 var(--serif) !important; letter-spacing: -0.025em; }
-  @keyframes stIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
   /* FAQ: title and list share the full content width, rows a calm, even height */
   .s7 > .kick, .s7 > h2, .s7 .grid { max-width: none !important; }
@@ -2100,7 +2099,7 @@ if (LITE) document.documentElement.classList.add("lite");
     }
     const sr = steps.getBoundingClientRect();
     bmClip = { top: Math.max(sr.top, bandTop, 0), bottom: Math.min(sr.bottom, H) };
-    bmUpdate((si0 === 2 || improving) && hiOK && sr.top < H * .3 && sr.bottom > H * .7, now, cx, top, Wh, Hh, improving);
+    bmUpdate((si0 === 2 || improving) && !steps.hasAttribute("data-title-changing") && hiOK && sr.top < H * .3 && sr.bottom > H * .7, now, cx, top, Wh, Hh, improving);
     const elTop = cur.top - cur.size / 2, elBot = cur.top + cur.size / 2;
     const cut = !hiOK ? `inset(${Math.max(-5, (bandTop - elTop) / cur.size * 100).toFixed(2)}% -30% -5% -30%)` : full ? "" : `inset(${Math.max(-5, (bandTop - elTop) / cur.size * 100).toFixed(2)}% -30% ${Math.max(-5, (elBot - bandBot) / cur.size * 100).toFixed(2)}% -30%)`;
     both.forEach(v => { if (v.style.clipPath !== cut) v.style.clipPath = cut; v.classList.toggle("is-swapped", full); });
@@ -2481,10 +2480,38 @@ if (LITE) document.documentElement.classList.add("lite");
 <script>
 (() => { // section 3: one screen of scroll per step, a progress bar in the active step, click a step to jump to it
   const sec = document.getElementById("s3"), steps = [...sec.querySelectorAll(".st")], bars = steps.map(s => s.querySelector(".bar3 i"));
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let shown = Number(sec.dataset.i), titleAnimation;
+  function showTitle(index) {
+    titleAnimation?.cancel();
+    const reveal = () => {
+      steps[shown].classList.remove("on");
+      shown = index;
+      steps[shown].classList.add("on");
+    };
+    if (shown === index || motion.matches) {
+      reveal();
+      sec.removeAttribute("data-title-changing");
+      return;
+    }
+    sec.setAttribute("data-title-changing", "");
+    titleAnimation = steps[shown].animate([{opacity:1}, {opacity:0}], {duration:100, easing:"ease-in"});
+    titleAnimation.onfinish = () => {
+      reveal();
+      titleAnimation = steps[shown].animate(
+        [{opacity:0, transform:"translateY(10px)"}, {opacity:1, transform:"none"}],
+        {duration:250, easing:"cubic-bezier(.2,.75,.3,1)"}
+      );
+      titleAnimation.onfinish = () => sec.removeAttribute("data-title-changing");
+    };
+  }
+  motion.addEventListener("change", () => {
+    if (motion.matches) showTitle(Number(sec.dataset.i));
+  });
   const span = () => sec.offsetHeight - innerHeight;
   const pick = () => { const r = sec.getBoundingClientRect(), p = Math.min(.9999, Math.max(0, -r.top / span())), x = p * 4, i = Math.min(3, Math.floor(x));
     bars.forEach((b, j) => { if (b) b.style.width = (j === i ? Math.min(1, (x - i)) * 100 : 0) + "%"; });
-    if (sec.dataset.i !== String(i)) { sec.dataset.i = i; steps.forEach((s, j) => s.classList.toggle("on", j === i)); } };
+    if (sec.dataset.i !== String(i)) { sec.dataset.i = i; showTitle(i); } };
   steps.forEach((step, index) => step.addEventListener("click", () => {
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
     scrollTo({
