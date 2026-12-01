@@ -771,38 +771,24 @@
   .s3 .stage .improve-viz { display: none; }
   .s3[data-i="3"] .stage .improve-viz { display: block; }
   /* ---- How it works, five steps in one pinned section: content left, the twin right ---- */
-  .s3 { height: 370vh !important; height: 370svh !important; }
-  @media (max-width: 800px) { .s3 { height: 400vh !important; height: 400svh !important; } }
+  .s3 { height: 305vh !important; height: 305svh !important; }
+  @media (max-width: 800px) { .s3 { height: 325vh !important; height: 325svh !important; } }
   .s3 .stepnav, .s3 .steps::after { display: none !important; }
   .s3 .st-kick { order: -1; margin: 0 0 12px; font: 500 var(--fs-label)/1.3 var(--mono); letter-spacing: var(--ls-l); text-transform: uppercase; color: var(--blue-text); }
   .s3 .st h3 { max-width: 13em; font: 400 var(--fs-h2)/1.08 var(--serif) !important; letter-spacing: var(--ls-h); text-wrap: balance; }
 
   .s3[data-i="2"] .analyse-scene { inset: 37% 52% 8% var(--edge) !important; align-content: start !important; }
-  /* build */
-  .build-scene, .share-scene { display: none; }
-  .s3[data-i="1"] .build-scene { display: block; position: absolute; left: var(--edge); top: 36%; width: min(40%, 480px); }
-  .build-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(14px, 2.6vh, 24px); counter-reset: b; }
-  .build-steps li { position: relative; padding-left: 36px; font: 500 clamp(12px, 1vw, 15px)/1.3 var(--mono); text-transform: uppercase; letter-spacing: .02em; color: rgba(28,27,23,.38); transition: color .4s; }
-  .build-steps li::before { content: ""; position: absolute; left: 0; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; border: 1.5px solid rgba(28,27,23,.25); transition: background .3s, border-color .3s, transform .4s cubic-bezier(.3,1.6,.5,1); }
-  .build-steps li::after { content: ""; position: absolute; left: 6px; top: 50%; width: 8px; height: 4px; margin-top: -3px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg) scale(0); transition: transform .3s .1s; }
-  .build-steps li.now { color: var(--ink); } .build-steps li.now::before { border-color: var(--blue); animation: bpulse 1s ease-in-out infinite; }
-  .build-steps li.done { color: var(--ink); } .build-steps li.done::before { background: var(--blue); border-color: var(--blue); transform: scale(1.08); } .build-steps li.done::after { transform: rotate(-45deg) scale(1); }
-  @keyframes bpulse { 50% { box-shadow: 0 0 0 6px rgba(0,150,214,.15); } }
-  .build-bar { margin-top: clamp(26px, 4vh, 40px); height: 3px; background: rgba(28,27,23,.12); } .build-bar i { display: block; height: 100%; width: 0; background: var(--blue); }
-  .build-pc { margin: 12px 0 0; font: 500 var(--fs-label)/1.3 var(--mono); letter-spacing: var(--ls-l); text-transform: uppercase; color: var(--blue-text); }
-  .build-scan { position: fixed; z-index: 3; height: 2px; pointer-events: none; opacity: 0; transform: translateX(-50%);
-    background: linear-gradient(90deg, transparent, var(--blue) 18%, var(--blue) 82%, transparent); box-shadow: 0 0 14px 2px rgba(0,150,214,.45); }
+  .share-scene { display:none; }
   /* share */
   .s3[data-i="4"] .share-scene { display: block; position: absolute; left: var(--edge); top: 38%; width: min(44%, 560px); height: 300px; }
   .share-scene canvas { position: absolute !important; inset: auto !important; left: 0; top: 0; width: 76% !important; height: 76% !important; transform: scale(1.32); transform-origin: 0 0; }
   @media (max-width: 800px) {
-    .s3[data-i="1"] .build-scene, .s3[data-i="4"] .share-scene { left: var(--g); right: var(--g); width: auto; top: auto; bottom: 5%; }
+    .s3[data-i="4"] .share-scene { left: var(--g); right: var(--g); width: auto; top: auto; bottom: 5%; }
     .s3[data-i="2"] .analyse-scene { inset: auto var(--g) 4% var(--g) !important; }
   }
   .s3 .steps .st { text-align: left !important; align-items: flex-start !important; justify-content: flex-start !important; }
   #twinHi { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; display: none; }
   #body-video.is-swapped, #body-video-light.is-swapped { opacity: 0 !important; }
-  .build-scan { display: none !important; }
   #twinHero { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; display: none; }
   #heroStream { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; display: none; }
 
@@ -823,7 +809,7 @@
     background:#10242c url("intake-imaging.webp") left top/200% 200%; }
   .intake-card[data-visual="ct"] .intake-art { background-position:right top; }
   .intake-card[data-visual="mri"] .intake-art { background-position:left bottom; }
-  .s3[data-i] .build-scene, .s3[data-i] .analyse-scene,
+  .s3[data-i] .analyse-scene,
   .s3[data-i] .stage .improve-viz { display:none !important; }
   @media(max-width:800px) {
     .intake-card { width:145px; grid-template-columns:32px minmax(0,1fr); gap:5px; padding:5px; }
@@ -1176,7 +1162,6 @@
 <div id="shared-field" aria-hidden="true"></div>
 <main id="main"><section class="alldots"><div class="copy"><h1><span class="l1">The digital model of your health.</span><span class="l2">Analysed by Superintelligence.</span></h1><p class="sub">Upload your labs and connect your watch. Get one picture of your health, and what to do next.</p><div class="hero-cta"><a class="go" href="#s6">Build my free twin <span aria-hidden="true">→</span></a><a class="preview-link" href="#fs">Explore a sample twin</a></div></div></section></main>
 <div class="imp-glow" aria-hidden="true"></div>
-<div class="build-scan" aria-hidden="true"></div>
 <video id="body-video" width="400" height="820" muted loop playsinline preload="none" poster="model-poster.webp" data-src="model.mp4" aria-hidden="true" hidden></video>
 
 <section class="fs" id="fs" aria-labelledby="fsh">
@@ -1235,16 +1220,6 @@
           <div class="intake-cards"></div>
         </div>
       </div>
-      <div class="build-scene">
-        <ol class="build-steps">
-          <li>Reading 1,284 records</li>
-          <li>Mapping them to 11 body systems</li>
-          <li>Setting your personal ranges</li>
-          <li>Your twin is ready</li>
-        </ol>
-        <div class="build-bar" aria-hidden="true"><i></i></div>
-        <p class="build-pc" aria-hidden="true">Building · 0%</p>
-      </div>
       <canvas class="improve-viz" role="img" aria-label="Health goals one at a time: the twin zooms in on the body part involved, with progress toward the target and the actions that get there"></canvas>
       <div class="analyse-scene" aria-label="What matters most right now">
         <ol class="prio">
@@ -1256,7 +1231,6 @@
     </div>
     <div class="steps"><p class="st-kick">How it works</p>
       <div class="st on"><h3>Connect all your data</h3><p class="step-description">Upload lab results and letters as PDFs, and link your wearable. About 5 minutes.</p></div>
-      <div class="st"><h3>We build your twin</h3><p class="step-description">We organise your results and readings into a single health history.</p></div>
       <div class="st"><h3>We show you what’s most important</h3><p class="step-description">See what changed and which readings need attention.</p></div>
       <div class="st"><h3>And how to improve</h3><p class="step-description">See what to do next and track progress toward your goals.</p></div>
     </div>
@@ -1516,7 +1490,7 @@ if (LITE) document.documentElement.classList.add("lite");
     const inSteps = stage.top < height * .5;
     const index = Number(steps.dataset.i);
     const capture = inSteps && index === 0;
-    const analyse = inSteps && index === 2;
+    const analyse = inSteps && index === 1;
     steps.classList.toggle("capture-in-view", capture);
     steps.classList.toggle("analyse-in-view", analyse);
 
@@ -1555,7 +1529,7 @@ if (LITE) document.documentElement.classList.add("lite");
     video.classList.toggle("ghost", blue.bottom < height * .98 && stage.top > height * .55);
     base = { px, top, size: pSize, H: height, photoScroll, stageBottom: stage.bottom };
     if (impOn) both.forEach(v => v.classList.add("is-scrub"));
-    if (!heroRaf && (capture || (inSteps && index === 1))) { heroLast = 0; heroRaf = requestAnimationFrame(heroLoop); }
+    if (!heroRaf && capture) { heroLast = 0; heroRaf = requestAnimationFrame(heroLoop); }
     if (!impOn) { imp.t = 0; imp.i = 0; }
     place();
     if ((impOn || imp.z > .01) && !impRaf) { impLast = 0; impRaf = requestAnimationFrame(impLoop); }
@@ -1566,7 +1540,8 @@ if (LITE) document.documentElement.classList.add("lite");
     if (wantHi && !hiShow && glp) hv.play().catch(() => {});
     if (!wantHi && hiShow) hv.pause();
     hiShow = !!wantHi;
-    if (inSteps && index >= 1) { if (!hiT0) hiT0 = performance.now(); } else if (index === 0 || !inSteps) hiT0 = 0;
+    if (!inSteps) hiT0 = 0;
+    else if (capture && !hiT0) hiT0 = performance.now();
     if (hiShow && !hiRaf) hiRaf = requestAnimationFrame(hiLoop);
     if (capOn && !capRaf) { capLast = 0; capRaf = requestAnimationFrame(capLoop); }
 
@@ -1646,7 +1621,6 @@ if (LITE) document.documentElement.classList.add("lite");
   // ---- Build: a higher-resolution twin is laid down over the line model, from the feet up; once it is
   // complete it replaces the line model for the rest of the page. Drawn with WebGL so the clip's black
   // ground becomes transparent and only the glowing body sits on the page. ----
-  const scan = document.querySelector(".build-scan"), bItems = [...steps.querySelectorAll(".build-steps li")], bBar = steps.querySelector(".build-bar i"), bPc = steps.querySelector(".build-pc");
   const hiCv = document.createElement("canvas"); hiCv.id = "twinHi"; hiCv.setAttribute("aria-hidden", "true"); light.after(hiCv);
   // fallback when a browser won't let us draw the walking clip (seen in Safari): the same twin as a still picture
   const hiImg = new Image(); hiImg.id = "twinHiImg"; hiImg.alt = ""; hiImg.setAttribute("aria-hidden", "true"); hiImg.decoding = "async";
@@ -1789,11 +1763,6 @@ if (LITE) document.documentElement.classList.add("lite");
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     glp = { r: gl.getUniformLocation(pr, "r"), cv: gl.getUniformLocation(pr, "cv"), ct: gl.getUniformLocation(pr, "ct"), tex };
-  }
-  function hiUI(k) {
-    const marks = [.02, .3, .62, .98];
-    bItems.forEach((li, i) => { const done = k >= (marks[i + 1] ?? 1) || (i === 3 && k >= 1); li.classList.toggle("done", done); li.classList.toggle("now", !done && k >= marks[i]); });
-    bBar.style.width = (k * 100).toFixed(1) + "%"; bPc.textContent = k < 1 ? "Building · " + Math.round(k * 100) + "%" : "Ready · updates as new data arrives";
   }
   // ---- biomarkers on the twin (scene): sets of three come up, hold, and give way to the next ----
   // anchors are positions on the clip's body: u across, v down (0..1 of the video frame)
@@ -1993,7 +1962,6 @@ if (LITE) document.documentElement.classList.add("lite");
       bmPaths[j].setAttribute("d", `M${ax} ${ay}L${lx - 22} ${ly[j]}L${lx} ${ly[j]}`);
     });
   }
-  let hiBuild = 0;
   function hiLoop(now) {
     if (bentoVisible && !document.hidden) {
       const tile = bentoTile.getBoundingClientRect(), viewport = innerHeight;
@@ -2050,11 +2018,11 @@ if (LITE) document.documentElement.classList.add("lite");
     // the front follows the blue section's lower edge: below it the new twin, above it the line twin
     // the blue band: inside it the line twin (white), outside it the new twin; both edges hand over layer by layer
     const br = statement.getBoundingClientRect(), bandTop = br.top, stT = steps.getBoundingClientRect().top, si0 = Number(steps.dataset.i);
-    const dtH = hiLoop.last ? Math.min(.05, (now - hiLoop.last) / 1000) : 0; hiLoop.last = now;
-    { const u0 = motion.matches && si0 >= 1 ? 1 : hiT0 ? Math.min(1, (now - hiT0) / 3800) : 0; hiBuild = stT > H * .55 ? 0 : u0 * u0 * (3 - 2 * u0); }
-    // the glowing twin rises from the feet up as the data comes in; until then the line twin
-    const improving = si0 === 3;
-    const bandBot = improving ? top : stT > H * .55 || hiBuild <= 0 ? Math.max(stT, top + Hh + 20) : top + (1 - hiBuild) * Hh * .99;
+    const buildProgress = hiT0 ? Math.max(0, Math.min(1, (now - hiT0 - 650) / 2400)) : 0;
+    const hiBuild = stT > H * .55 ? 0 : motion.matches || si0 > 0 ? 1 : buildProgress ** 2 * (3 - 2 * buildProgress);
+    const improving = si0 === 2;
+    // Reveal the full-colour twin from the feet up while the intake cards are feeding it.
+    const bandBot = hiBuild <= 0 ? Math.max(stT, top + Hh + 20) : top + (1 - hiBuild) * Hh * .99;
     const onScreen = Math.max(top, clipTop, 0) < Math.min(top + Hh, clipBot, H);
     const covered = bandTop <= top + .015 * Hh && bandBot >= top + .985 * Hh;
     // The wire render loop owns sprite playback during Capture.
@@ -2063,7 +2031,7 @@ if (LITE) document.documentElement.classList.add("lite");
       else if (sheets.size) clearWalk();
     }
     const hiOK = GLM ? !!(glp && glp.has) : hiVidOK || hiImgOK;
-    lineBot = hiOK && si0 === 1 && hiBuild > 0 ? bandBot : null;
+    lineBot = hiOK && si0 === 0 && hiBuild > 0 ? bandBot : null;
     const ct = (bandTop - top) / Hh, cvv = (bandBot - top) / Hh, lineVisible = !hiOK || (bandTop < bandBot && ct < .985 && cvv > .015), full = !lineVisible;
     // keep the last good frame on the GPU: when the clip loops it briefly has no picture, so only refresh when it does
     if (!GLM) twinFrame = Math.floor((Math.floor(now / 1000 * 36) % 186) * 124 / 186);
@@ -2099,14 +2067,11 @@ if (LITE) document.documentElement.classList.add("lite");
     }
     const sr = steps.getBoundingClientRect();
     bmClip = { top: Math.max(sr.top, bandTop, 0), bottom: Math.min(sr.bottom, H) };
-    bmUpdate((si0 === 2 || improving) && !steps.hasAttribute("data-title-changing") && hiOK && sr.top < H * .3 && sr.bottom > H * .7, now, cx, top, Wh, Hh, improving);
+    bmUpdate(si0 > 0 && !steps.hasAttribute("data-title-changing") && hiOK && sr.top < H * .3 && sr.bottom > H * .7, now, cx, top, Wh, Hh, improving);
     const elTop = cur.top - cur.size / 2, elBot = cur.top + cur.size / 2;
     const cut = !hiOK ? `inset(${Math.max(-5, (bandTop - elTop) / cur.size * 100).toFixed(2)}% -30% -5% -30%)` : full ? "" : `inset(${Math.max(-5, (bandTop - elTop) / cur.size * 100).toFixed(2)}% -30% ${Math.max(-5, (elBot - bandBot) / cur.size * 100).toFixed(2)}% -30%)`;
     both.forEach(v => { if (v.style.clipPath !== cut) v.style.clipPath = cut; v.classList.toggle("is-swapped", full); });
     wireFade = hiOK && !full && bandTop > top - Hh * .1 && bandTop < top + Hh ? [bandTop, bandTop + Hh * .07] : null;
-    // "We build your twin": the checklist ticks off when you reach it
-    const si = Number(steps.dataset.i), u = motion.matches && si >= 1 ? 1 : hiT0 ? Math.min(1, (now - hiT0) / 3800) : 0;
-    hiUI(u * u * (3 - 2 * u));
     hiRaf = requestAnimationFrame(hiLoop);
   }
   function impDraw(o, p, vi) {
@@ -2509,13 +2474,13 @@ if (LITE) document.documentElement.classList.add("lite");
     if (motion.matches) showTitle(Number(sec.dataset.i));
   });
   const span = () => sec.offsetHeight - innerHeight;
-  const pick = () => { const r = sec.getBoundingClientRect(), p = Math.min(.9999, Math.max(0, -r.top / span())), x = p * 4, i = Math.min(3, Math.floor(x));
+  const pick = () => { const r = sec.getBoundingClientRect(), p = Math.min(.9999, Math.max(0, -r.top / span())), x = p * steps.length, i = Math.min(steps.length - 1, Math.floor(x));
     bars.forEach((b, j) => { if (b) b.style.width = (j === i ? Math.min(1, (x - i)) * 100 : 0) + "%"; });
     if (sec.dataset.i !== String(i)) { sec.dataset.i = i; showTitle(i); } };
   steps.forEach((step, index) => step.addEventListener("click", () => {
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
     scrollTo({
-      top: sec.offsetTop + span() * (index + .02) / 4,
+      top: sec.offsetTop + span() * (index + .02) / steps.length,
       behavior: reducedMotion ? "instant" : "smooth"
     });
   }));
