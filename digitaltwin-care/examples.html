@@ -139,7 +139,11 @@ body[data-example="jy"] .examples-cover{display:none}
 .model-card h3{margin:0 0 7px;font-size:27px;line-height:1.1}
 .model-card p{margin:0 0 10px;font-size:13px;color:var(--ink2)}
 .model-card dl{margin:8px 0 0}
-.model-card .model-context{border-top:var(--hair-soft);padding-top:8px;margin:0}
+.model-summary{margin-top:12px}
+.model-summary h3{font-size:23px}
+.model-summary p{font-size:14px;line-height:1.55}
+.model-summary p:last-child{margin-bottom:0}
+.model-summary a{color:var(--action);font-size:12px}
 .model-data-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:baseline;padding:7px 0;border-top:var(--hair-soft);font-size:13px}
 .model-data-row dd{margin:0;color:var(--action);font-weight:700;text-align:right}
 .model-data-row dd[data-flag]{color:var(--flag)}
@@ -863,6 +867,7 @@ button.report-source{background:none;border:0;padding:0;text-decoration:underlin
           <button class="model-spin" type="button" hidden>Pause rotation</button>
         </div>
         <p class="model-credit">Reference anatomy · <a href="https://jasper-n1.github.io/n1website-pages/heartbeat/models/ATTRIBUTION.md">BodyParts3D, © DBCLS · CC BY 4.0</a></p>
+        <div class="model-card model-summary" id="organ-summary" aria-live="polite"></div>
       </div>
       <div class="model-card model-results" id="organ-readings" aria-live="polite"></div>
     </div>
@@ -1736,7 +1741,7 @@ const L = LABS.map(([name, unit, lo, hi, group, pts]) => {
 });
 const byName = n => L.find(x => x.name === n);
 
-import("./examples-studio/organ-explorer.js")
+import("./examples-studio/organ-explorer.js?v=organ-findings")
   .then(({ mountOrganExplorer }) => mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }))
   .catch(error => {
     $("organ-stage").querySelector(".model-status").textContent = "The organ explorer could not load.";

@@ -1,25 +1,25 @@
 const atlasRoot = "https://jasper-n1.github.io/n1website-pages/heartbeat/";
 const organs = [
-  ["Heart", ["FJ2428"], ["LDL Cholesterol", "HDL Cholesterol", "Triglycerides"], "Blood pressure and lipids give cardiovascular context. No cardiac imaging is recorded."],
-  ["Lungs", ["left lung", "right lung"], [], "The atlas shows airways and vessels. No spirometry or lung imaging is recorded."],
-  ["Brain", ["brain"], [], "No brain imaging or neurological test is recorded."],
-  ["Eyes", ["FJ1317", "FJ1368"], [], "No eye exam or vision test is recorded."],
-  ["Liver", ["FJ2816", "FJ2818", "FJ2819", "FJ2820", "FJ2821", "FJ2822", "FJ2823", "FJ2824", "FJ2409"], ["ALT", "AST", "GGT", "Alkaline Phosphatase", "Total Bilirubin", "Albumin"], "Blood markers related to liver function and injury."],
-  ["Gallbladder", ["FJ2817"], ["Total Bilirubin", "Alkaline Phosphatase", "GGT"], "These blood tests give context on bile flow. No gallbladder imaging is recorded."],
-  ["Pancreas", ["FJ2629"], ["Fasting Glucose", "HbA1c"], "These blood tests track glucose regulation. No pancreatic imaging or enzyme test is recorded."],
-  ["Spleen", ["FJ2561"], ["Platelets", "White Blood Cells"], "Blood counts give general context. No spleen imaging or function test is recorded."],
-  ["Stomach", ["FJ2564"], [], "H. pylori antibody was recorded as normal. No endoscopy is recorded."],
-  ["Esophagus", ["FJ2563"], [], "No esophageal imaging, endoscopy or reflux study is recorded."],
-  ["Small intestine", ["small intestine"], ["Vitamin B12", "Iron"], "Blood nutrient levels give indirect context. No intestinal absorption test is recorded."],
-  ["Large intestine", ["large intestine"], [], "No colonoscopy or stool test is recorded."],
-  ["Kidneys", ["kidney"], ["Creatinine", "eGFR", "Urea", "Uric Acid", "Potassium", "Sodium", "Urine specific gravity"], "Creatinine is measured in blood, eGFR is calculated, and protein and ketones come from spot urine."],
-  ["Adrenal glands", ["adrenal gland"], [], "No cortisol, aldosterone or adrenal imaging is recorded."],
-  ["Urinary bladder", ["FJ3149"], ["Urine pH", "Urine erythrocytes", "Urine leukocytes"], "Spot urine results give urinary tract context. No bladder imaging or emptying test is recorded."],
-  ["Prostate", ["FJ3139"], ["PSA (total)"], "PSA is measured in blood. No prostate imaging is recorded."],
-  ["Testes", ["testis"], [], "No testosterone, fertility test or testicular imaging is recorded."],
-  ["Pituitary gland", ["FJ1796"], ["TSH"], "TSH is a pituitary hormone measured in the thyroid panel. No pituitary imaging is recorded."],
-  ["Trachea", ["FJ2541"], [], "No airway imaging or bronchoscopy is recorded."],
-  ["Skin", ["FJ2810"], [], "No skin exam or biopsy is recorded."]
+  ["Heart", ["FJ2428"], ["LDL Cholesterol", "HDL Cholesterol", "Triglycerides"], "LDL cholesterol fell from 3.61 in May to 2.98 mmol/L in November 2026, but remained above the lab limit of 2.58 at all three draws. The latest home blood pressure was 132/62 mmHg. These are cardiovascular risk measurements. The record contains no test of how well the heart pumps."],
+  ["Lungs", ["left lung", "right lung"], [], "Jasper’s record contains no spirometry or lung imaging. The oxygen saturation and breathing-rate series elsewhere in the example are simulated, so Jasper’s lung function remains unmeasured here."],
+  ["Brain", ["brain"], [], "The record contains no brain imaging or neurological exam. The example’s simulated sleep data cannot establish a finding about Jasper’s brain."],
+  ["Eyes", ["FJ1317", "FJ1368"], [], "There are no recorded vision, eye pressure, or retinal exam results. Jasper’s eye health remains unassessed in this record."],
+  ["Liver", ["FJ2816", "FJ2818", "FJ2819", "FJ2820", "FJ2821", "FJ2822", "FJ2823", "FJ2824", "FJ2409"], ["ALT", "AST", "GGT", "Alkaline Phosphatase", "Total Bilirubin", "Albumin"], "ALT, AST, GGT, alkaline phosphatase, bilirubin and albumin stayed within their lab ranges across all three draws. The record contains no liver imaging, so it leaves questions such as liver fat and scarring open."],
+  ["Gallbladder", ["FJ2817"], ["Total Bilirubin", "Alkaline Phosphatase", "GGT"], "Bilirubin, alkaline phosphatase and GGT stayed within the lab ranges across all three draws. Those are indirect markers of bile flow. There is no ultrasound to show whether Jasper has gallstones."],
+  ["Pancreas", ["FJ2629"], ["Fasting Glucose", "HbA1c"], "HbA1c stayed below the lab’s upper limit across all three draws. Fasting glucose was below the lab range at 3.77 mmol/L in November 2026, after 4.61 in May. The record leaves the cause of the low reading and pancreatic function unresolved."],
+  ["Spleen", ["FJ2561"], ["Platelets", "White Blood Cells"], "White blood cells and platelets stayed within their lab ranges across all three draws. These blood counts provide context, while spleen size and function remain unassessed."],
+  ["Stomach", ["FJ2564"], [], "The record labels Jasper’s H. pylori antibody results normal. It contains no endoscopy findings or stool antigen or breath-test results to assess active infection."],
+  ["Esophagus", ["FJ2563"], [], "The available record contains no endoscopy, swallowing study or reflux monitoring. It gives no direct evidence about Jasper’s esophageal function."],
+  ["Small intestine", ["small intestine"], ["Vitamin B12", "Iron"], "Blood B12 and iron stayed within their lab ranges across all three draws. Their levels also depend on intake and supplements. The record contains no direct assessment of intestinal absorption."],
+  ["Large intestine", ["large intestine"], [], "The record contains no colonoscopy or stool testing results. The data leave bowel findings and colorectal screening status unknown."],
+  ["Kidneys", ["kidney"], ["Creatinine", "eGFR", "Urea", "Uric Acid", "Potassium", "Sodium", "Urine specific gravity"], "Blood creatinine rose from 99.2 to 119.4 µmol/L between May and November 2026, and calculated eGFR fell from 82 to 66. Creatine use could explain some of the change, but creatinine was already above range in 2025 and these tests leave actual filtration uncertain. Urine protein was trace, negative, then trace. There is no urine albumin-to-creatinine ratio to quantify it."],
+  ["Adrenal glands", ["adrenal gland"], [], "Jasper has no recorded cortisol, aldosterone or adrenal imaging results. The available measurements leave adrenal hormone function unknown."],
+  ["Urinary bladder", ["FJ3149"], ["Urine pH", "Urine erythrocytes", "Urine leukocytes"], "Urine microscopy found zero red and white blood cells at all three draws. These spot samples give urinary tract context. The record contains no test of bladder structure or emptying."],
+  ["Prostate", ["FJ3139"], ["PSA (total)"], "PSA was 0.46, 0.32 and 0.46 µg/L across the three draws, all within the lab range. Jasper has no recorded prostate exam or imaging in this dataset."],
+  ["Testes", ["testis"], [], "The record contains no testosterone, semen analysis or testicular imaging results. Testicular function and fertility remain unassessed here."],
+  ["Pituitary gland", ["FJ1796"], ["TSH"], "TSH was 1.69, 2.89 and 2.37 mIU/L across the three draws, all within range. TSH is one signal the pituitary sends to the thyroid. The record cannot establish overall pituitary function from that test alone."],
+  ["Trachea", ["FJ2541"], [], "The record contains no bronchoscopy or airway imaging. Jasper’s trachea has no direct assessment in this dataset."],
+  ["Skin", ["FJ2810"], [], "The record contains no skin examination or biopsy results. There is no direct skin finding to summarize."]
 ];
 export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
   const select = document.querySelector("#organ-select");
@@ -27,6 +27,7 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
   const status = stage.querySelector(".model-status");
   const overlay = stage.querySelector(".model-overlay");
   const spin = stage.querySelector(".model-spin");
+  const summary = document.querySelector("#organ-summary");
   const readings = document.querySelector("#organ-readings");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -72,10 +73,17 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
       add("Urine protein", "Trace", "Spot urine dipstick · 18 Nov 2026", true);
       add("Urine ketones", "+++", "Spot urine dipstick · 18 Nov 2026", true);
     }
-    readings.replaceChildren(H("h3", {}, name), H("p", {}, note));
+    readings.replaceChildren(H("h3", {}, name));
     if (list.childElementCount) readings.append(list);
+    else readings.append(H("p", {}, "No directly relevant measurements in the record."));
+
+    summary.replaceChildren(
+      H("h3", {}, organ ? name + " · Main findings" : "How to read this view"),
+      H("p", {}, note)
+    );
     if (name === "Kidneys") {
-      readings.append(H("p", {class:"model-context"}, "Urine protein was trace, negative, then trace across the three draws. Creatine was logged at about 3 g/day and resumed 32 days before the November draw."));
+      summary.append(H("p", {}, "Uric acid exceeded the lab limit in 2025 and November 2026. November’s spot urine also showed +++ ketones. Jasper resumed creatine at about 3 g/day, 32 days before that draw."));
+      summary.append(H("a", {href:"https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/tests-diagnosis"}, "How eGFR and urine albumin are used (NIDDK)"));
     }
   }
 
