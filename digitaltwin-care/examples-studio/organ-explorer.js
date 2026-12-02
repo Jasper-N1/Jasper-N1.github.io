@@ -87,7 +87,9 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
     }
   });
   dropdown.addEventListener("focusout", event => {
-    if (!dropdown.contains(event.relatedTarget)) closeOptions();
+    // Safari can blur the focused option before dispatching a click on another button.
+    // Pointer dismissal is handled independently, so an unknown focus destination can wait.
+    if (event.relatedTarget && !dropdown.contains(event.relatedTarget)) closeOptions();
   });
   document.addEventListener("pointerdown", event => {
     if (!dropdown.contains(event.target) && !options.hidden) closeOptions();
