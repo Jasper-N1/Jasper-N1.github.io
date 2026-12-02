@@ -416,6 +416,7 @@ h1 em { color: var(--product-accent); font-style: normal; }
         <ul>
           <li><a href="#parsing">Connect records</a></li>
           <li><a href="#wearables">Connect wearables</a></li>
+          <li><a href="#chat">Chat</a></li>
           <li><a href="#visualisation">Explore your health</a></li>
           <li><a href="#meals">Log meals and workouts</a></li>
           <li><a href="#reports">Prepare and share</a></li>
@@ -494,6 +495,30 @@ h1 em { color: var(--product-accent); font-style: normal; }
               </article>
           </div>
         </section>
+        <section class="feature" id="chat" aria-labelledby="chat-title">
+          <div class="feature-copy">
+            <h3 id="chat-title">Chat with your digital twin.</h3>
+            <p>Ask a question about your health history. Follow up on a result, compare readings over time, and open the records behind the answer.</p>
+          </div>
+          <div class="feature-stage">
+            <figure class="product-window">
+              <figcaption class="window-bar">Chat · Sample conversation</figcaption>
+              <video class="chat-demo hero-demo" width="2160" height="1080" controls playsinline preload="none" poster="product-previews/chat-answer.webp" src="product-previews/chat-workflow.mp4?v=3" aria-label="Example chat showing a health question, an answer with a trend chart, and how to open its sources."></video>
+            </figure>
+          </div>
+          <div class="focus-detail-row">
+            <article class="focus-detail">
+              <h4>Follow the answer back to the record.</h4>
+              <p>Open a cited source to see the original result and when it was collected.</p>
+              <div class="focus-detail-visual"><a href="#parsing">See how records connect to your twin</a></div>
+            </article>
+            <article class="focus-detail" id="notes">
+              <h4>Keep track of what you notice.</h4>
+              <p>Save symptoms, routines, and questions in Notes so you can refer back to them the next time you review your health.</p>
+              <div class="focus-detail-visual"><img class="focus-photo" src="product-previews/notes.webp" loading="lazy" decoding="async" alt="The Notes view in the sample workspace."></div>
+            </article>
+          </div>
+        </section>
         <section class="feature" id="visualisation" aria-labelledby="visualisation-title">
           <div class="feature-copy">
             <h3 id="visualisation-title">See what changed and ask why.</h3>
@@ -520,11 +545,10 @@ h1 em { color: var(--product-accent); font-style: normal; }
             </div>
           </div>
           <div class="focus-detail-row">
-              <article class="focus-detail" id="chat">
-                <h4>Ask about your readings.</h4>
-                <p>Start with a question about a change, then open the evidence behind the answer.</p>
-                <div class="focus-detail-visual"><img class="focus-photo" src="product-previews/welcome.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Example conversation with its supporting sources."><a href="dashboard.html" data-open-workspace-dashboard>Explore the workspace dashboard</a></div>
-                <p id="notes">Save symptoms, routines, and questions in Notes so they’re available the next time you review your health.</p>
+              <article class="focus-detail">
+                <h4>Open the health dashboard.</h4>
+                <p>Choose a metric and compare readings across dates in the sample workspace.</p>
+                <div class="focus-detail-visual"><a href="dashboard.html" data-open-workspace-dashboard>Explore the workspace dashboard</a></div>
               </article>
               <article class="focus-detail" id="model">
                 <h4>Explore by body system.</h4>
@@ -610,7 +634,7 @@ h1 em { color: var(--product-accent); font-style: normal; }
 <script src="site-menu.js" defer></script>
 <script>
 (() => {
-  const video = document.querySelector(".hero-demo");
+  const video = document.querySelector("#workspace-demo");
   const control = document.querySelector(".hero-motion");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const dashboard = document.getElementById("workspace-dashboard");
