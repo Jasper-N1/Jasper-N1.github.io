@@ -125,10 +125,9 @@ body[data-example="jy"] .examples-cover{display:none}
 .model-picker{grid-column:2;grid-row:1}
 .model-results{grid-column:2;grid-row:2}
 .model-stage{position:relative;display:grid;place-items:center;min-height:clamp(430px,60svh,680px);overflow:hidden;border:var(--hair-soft);border-radius:14px;background:radial-gradient(ellipse at 50% 40%,#eff5f6,#d7e2e7)}
-.model-stage canvas,.model-overlay{position:absolute;inset:0;width:100%;height:100%;display:block}
-.model-overlay{pointer-events:none;object-fit:contain;padding:0;box-sizing:border-box;opacity:.19}
-.model-stage[data-organ] .model-overlay{display:none}
-.model-stage:not([data-ready]) .model-overlay{opacity:.58;padding:34px}
+.model-stage canvas,.model-placeholder{position:absolute;inset:0;width:100%;height:100%;display:block}
+.model-placeholder{pointer-events:none;object-fit:contain;padding:34px;box-sizing:border-box;opacity:.58}
+.model-stage[data-ready] .model-placeholder,.model-stage[data-organ] .model-placeholder{display:none}
 .model-stage:not([data-ready]) canvas{visibility:hidden}
 .model-status{position:absolute;bottom:14px;margin:0 12px;padding:5px 10px;border-radius:6px;background:var(--paper);color:var(--ink2);font-size:12px;text-align:center}
 .model-spin{position:absolute;bottom:14px;right:14px;padding:6px 10px;border:var(--hair-soft);border-radius:7px;background:var(--paper);color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
@@ -862,7 +861,7 @@ button.report-source{background:none;border:0;padding:0;text-decoration:underlin
       </div>
       <div class="model-visual">
         <div class="model-stage" id="organ-stage">
-          <img class="model-overlay" src="examples-studio/twin-neutral.png" alt="" loading="lazy">
+          <img class="model-placeholder" src="examples-studio/twin-neutral.png" alt="" loading="lazy">
           <p class="model-status" role="status">Loading reference anatomy…</p>
           <button class="model-spin" type="button" hidden>Pause rotation</button>
         </div>
@@ -1741,7 +1740,7 @@ const L = LABS.map(([name, unit, lo, hi, group, pts]) => {
 });
 const byName = n => L.find(x => x.name === n);
 
-import("./examples-studio/organ-explorer.js?v=organ-findings")
+import("./examples-studio/organ-explorer.js?v=aligned-twin")
   .then(({ mountOrganExplorer }) => mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }))
   .catch(error => {
     $("organ-stage").querySelector(".model-status").textContent = "The organ explorer could not load.";

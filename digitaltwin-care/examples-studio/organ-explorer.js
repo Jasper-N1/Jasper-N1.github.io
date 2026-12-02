@@ -25,7 +25,6 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
   const select = document.querySelector("#organ-select");
   const stage = document.querySelector("#organ-stage");
   const status = stage.querySelector(".model-status");
-  const overlay = stage.querySelector(".model-overlay");
   const spin = stage.querySelector(".model-spin");
   const summary = document.querySelector("#organ-summary");
   const readings = document.querySelector("#organ-readings");
@@ -190,6 +189,31 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
       group.userData.origin = origin;
     }
 
+    // Share the atlas geometry so the blue layer stays registered as the camera moves.
+    const twinMaterial = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      depthFunc: THREE.EqualDepth,
+      side: THREE.DoubleSide,
+      uniforms: {tint: {value: new THREE.Color("#35a8ec")}},
+      vertexShader: `
+        varying vec3 viewNormal;
+        void main() {
+          viewNormal = normalMatrix * normal;
+          gl_Position = projectionMatrix * (modelViewMatrix * vec4(position, 1.0));
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 tint;
+        varying vec3 viewNormal;
+        void main() {
+          float rim = pow(1.0 - abs(normalize(viewNormal).z), 2.0);
+          gl_FragColor = vec4(tint, 0.12 + rim * 0.28);
+          #include <colorspace_fragment>
+        }
+      `
+    });
+
     async function loadBody() {
       if (body.userData.size) return;
       body.clear();
@@ -208,6 +232,13 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
         }
       }));
       center(body);
+      const twin = new THREE.Group();
+      for (const original of body.children) {
+        const layer = new THREE.Mesh(original.geometry, twinMaterial);
+        layer.position.copy(original.position);
+        twin.add(layer);
+      }
+      body.add(twin);
     }
 
     async function loadOrgan(key) {
@@ -264,9 +295,6 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
       if (!active) return;
       const radius = radiusFor(active);
       if (!zoom) frameCamera(radius);
-      if (active === body) {
-        overlay.style.paddingBlock = Math.max(0, (height - active.userData.size.y / (2 * radius) * height) / 2) + "px";
-      }
       requestFrame();
     }
 
