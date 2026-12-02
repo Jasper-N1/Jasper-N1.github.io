@@ -49,7 +49,7 @@ h1 em { color: var(--product-accent); font-style: normal; }
 .hero-motion, .workspace-view { padding: .15rem .4rem; border: 1px solid #a8c3c9; border-radius: 5px; background: #fff; color: var(--product-accent); font: 500 .8rem var(--sans); cursor: pointer; }
 .hero-motion:hover, .workspace-view:hover { background: #eaf1f0; }
 .hero-motion:focus-visible { outline: 2px solid var(--product-accent); outline-offset: 3px; }
-.hero-demo { display: block; width: 100%; height: auto; aspect-ratio: 2; background: #fff; }
+.hero-demo { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; background: #fff; }
 .product-window { overflow: hidden; margin: 0; border-radius: 9px; background: #fff; box-shadow: none; }
 .window-bar { display: flex; align-items: center; gap: .48rem; padding: .6rem .85rem; background: #f4f8f6; color: #425b61; font: 500 .8rem var(--mono); }
 .window-bar::before { content: ""; width: .6rem; height: .6rem; border: 2px solid var(--blue); border-radius: 50%; }
@@ -157,10 +157,13 @@ h1 em { color: var(--product-accent); font-style: normal; }
 .health-pulse { padding: .7rem; margin-top: .8rem; border-radius: 8px; background: #fff; }
 .health-pulse strong { display: block; font-size: 1.45rem; }
 .health-pulse small, .health-summary-values small { font-size: .75rem; font-weight: 500; color: var(--product-muted); }
-.health-pulse-chart { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; gap: clamp(3px, 1vw, 10px); height: 70px; border-bottom: 1px solid #cbdcde; }
-.health-pulse-chart i { height: var(--reading); background: #72afbe; border-radius: 3px 3px 0 0; }
-.health-pulse-chart i:last-child { background: var(--product-accent); }
-.health-chart-dates { display: flex; justify-content: space-between; }
+.health-pulse-chart { display: block; width: 100%; height: auto; margin-top: .65rem; }
+.health-grid-lines { fill: none; stroke: #dbe5e5; }
+.health-axis { fill: var(--product-muted); font: 12px var(--sans); }
+.health-trend-line { fill: none; stroke: var(--product-accent); stroke-width: 2.5; }
+.health-trend-points { fill: #fff; stroke: var(--product-accent); stroke-width: 2; }
+.health-trend-gain { display: block; color: var(--product-accent); font-size: .78rem; font-weight: 600; }
+.health-summary-values dd span { display: block; font-size: .75rem; font-weight: 500; color: var(--product-muted); }
 .health-summary-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: .65rem 0 0; }
 .health-summary-values > div { min-width: 0; padding: .55rem; background: #fff; border-radius: 7px; }
 .health-summary-values dt { color: var(--product-muted); font-size: .8rem; }
@@ -182,7 +185,7 @@ h1 em { color: var(--product-accent); font-style: normal; }
   padding-block: clamp(12px, 3vw, 44px) clamp(35px, 7vw, 108px);
   background: #f5f6f1;
 }
-.product-structure .workspace-band .hero-stage { margin-top: 0; }
+.product-structure .workspace-band .hero-stage { margin-top: 0; width: min(1120px, calc(100% - 2 * var(--edge))); }
 .product-structure .hero-stage .product-window { box-shadow: 0 4px 16px #21454c14; }
 .product-structure .explorer { width: min(1480px, calc(100% - 2 * var(--edge))); }
 .product-overview { max-width: 800px; margin-bottom: clamp(36px, 6vw, 82px); padding-inline: clamp(0px, 3vw, 44px); }
@@ -275,7 +278,7 @@ h1 em { color: var(--product-accent); font-style: normal; }
   .focus-source { transform: none; margin-top: .6rem; }
 }
 
-.product-structure :is(.hero-stage, .explorer, .twin-signup) {
+.product-structure :is(.explorer, .twin-signup) {
   width: min(1480px, calc(100% - 2 * var(--edge)));
 }
 .product-structure .signup-benefits { padding-block: clamp(10px, 2vw, 24px); }
@@ -342,6 +345,21 @@ h1 em { color: var(--product-accent); font-style: normal; }
   @keyframes example-in { from { opacity: .3; translate: 0 8px; } }
 }
 .focus-detail[id], #notes { scroll-margin-top: calc(var(--bar) + 18px); }
+
+.feature-group { scroll-margin-top: calc(var(--bar) + 60px); }
+.feature-group + .feature-group { border-top: 1px solid var(--product-line); }
+.feature-group-intro { padding: clamp(24px, 5vw, 66px) clamp(18px, 4.3vw, 62px); border-bottom: 1px solid var(--product-line); }
+.feature-group-intro h3 { margin: 0; font: 400 clamp(2.1rem, 4vw, 3.7rem)/1.05 var(--serif); letter-spacing: -.035em; }
+.feature-group-intro ul { display: flex; flex-wrap: wrap; gap: .45rem 1.3rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+.feature-group-intro a { color: var(--product-accent); text-underline-offset: .18em; }
+.feature-group .focus-detail-row + .focus-detail-row > .focus-detail:only-child { min-height: 0; grid-column: 1 / -1; }
+@media (max-width: 720px) {
+  .feature-group [id] { scroll-margin-top: calc(var(--bar) + 60px); }
+}
+.health-connect-steps { margin: .9rem 0 0; padding-left: 1.35rem; color: var(--product-muted); font-size: .9rem; }
+.health-connect-steps li + li { margin-top: .6rem; }
+.health-connect-steps strong { color: var(--ink); }
+#wearable-trends .health-readings { box-shadow: none; padding: 0; background: transparent; }
 </style>
 </head>
 <body class="product-structure">
@@ -370,14 +388,14 @@ h1 em { color: var(--product-accent); font-style: normal; }
     <div class="hero-stage wrap" id="sample-workspace">
       <figure class="product-window">
         <figcaption class="window-bar">
-          <span>Digital Twin · Sample workspace</span>
+          <span>Digital Twin · Live app preview</span>
           <div class="workspace-controls" role="group" aria-label="Sample workspace views">
             <button class="workspace-view" type="button" aria-controls="workspace-demo" aria-pressed="true" hidden>Demo</button>
             <button class="workspace-view" type="button" aria-controls="workspace-dashboard" aria-pressed="false" hidden>Dashboard</button>
             <button class="hero-motion" type="button" hidden>Pause animation</button>
           </div>
         </figcaption>
-        <video id="workspace-demo" class="hero-demo" width="2160" height="1080" muted loop playsinline preload="none" poster="product-previews/chat-start.webp" data-src="product-previews/chat-workflow.mp4?v=3" aria-label="Demo of asking a health question, opening the evidence, and exploring Jasper’s health dashboard."></video>
+        <video id="workspace-demo" class="hero-demo" width="1440" height="900" muted loop playsinline preload="none" poster="product-previews/app-chat.webp" data-src="product-previews/app-workspace.mp4" aria-label="Screens from the live read-only n1.care demo showing Chat, Records, and Data."></video>
         <section class="workspace-dashboard" id="workspace-dashboard" aria-labelledby="workspace-dashboard-title" hidden>
           <header>
             <h2 id="workspace-dashboard-title">Health at a glance</h2>
@@ -414,15 +432,18 @@ h1 em { color: var(--product-accent); font-style: normal; }
     <div class="explorer-grid">
       <nav class="feature-menu" aria-label="Product walkthrough">
         <ul>
-          <li><a href="#parsing">Connect records</a></li>
-          <li><a href="#wearables">Connect wearables</a></li>
-          <li><a href="#chat">Chat</a></li>
-          <li><a href="#visualisation">Explore your health</a></li>
-          <li><a href="#meals">Log meals and workouts</a></li>
-          <li><a href="#reports">Prepare and share</a></li>
+          <li><a href="#connect-data">Connect your data</a></li>
+          <li><a href="#explore-health">Explore your health</a></li>
+          <li><a href="#analyse-improve">Analyse and improve</a></li>
+          <li><a href="#share">Share</a></li>
         </ul>
       </nav>
       <div class="feature-content">
+        <section class="feature-group" id="connect-data" aria-labelledby="connect-data-title">
+          <header class="feature-group-intro">
+            <h3 id="connect-data-title">Connect your data</h3>
+            <ul><li><a href="#parsing">Records</a></li><li><a href="#wearables">Wearables</a></li><li><a href="#chat-data">Chat</a></li><li><a href="#meal-logging">Meal logging</a></li><li><a href="#workouts">Exercise logging</a></li><li><a href="#connect-genetics">Genetics</a></li></ul>
+          </header>
         <section class="feature" id="parsing" aria-labelledby="parsing-title">
           <div class="feature-copy">
             <h3 id="parsing-title">Turn documents into a health record.</h3>
@@ -430,9 +451,9 @@ h1 em { color: var(--product-accent); font-style: normal; }
           </div>
           <div class="feature-stage">
             <div class="focus-record-stage"><figure class="product-window">
-              <figcaption class="window-bar">Data extraction from records · Example</figcaption>
-              <img src="product-previews/records.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The demo Records view with uploaded documents, dates and processing statuses.">
-            </figure><div class="focus-source"><small>Example extracted result</small><strong>LDL cholesterol</strong><b>2.98 <small>mmol/L</small></b><p>Lab upper limit · 2.58 mmol/L</p><a href="examples.html#labs">View lab history</a></div></div>
+              <figcaption class="window-bar">Records · Live app demo</figcaption>
+              <img src="product-previews/app-records.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The live app Records view with imported documents and processing statuses.">
+            </figure><div class="focus-source"><small>Example extracted result</small><strong>LDL cholesterol</strong><b>2.98 <small>mmol/L</small></b><p>From the uploaded blood panel · 18 Nov 2026</p></div></div>
           </div>
           <div class="focus-detail-row">
               <article class="focus-detail">
@@ -441,16 +462,15 @@ h1 em { color: var(--product-accent); font-style: normal; }
                 <div class="focus-detail-visual"><div class="focus-widget" data-focus-widget><div class="focus-choices" role="group" aria-label="Example record sources"><button type="button" aria-pressed="true" data-focus-choice="0">Lab PDF</button><button type="button" aria-pressed="false" data-focus-choice="1">EHR export</button></div><div aria-live="polite"><div class="focus-result" data-focus-result="0"><strong>Blood panel</strong><small>Value, unit, collection date and lab range</small></div><div class="focus-result" data-focus-result="1" hidden><strong>Clinical history</strong><small>Supported C-CDA and FHIR records</small></div></div></div></div>
               </article>
               <article class="focus-detail">
-                <h4>Follow a result back to its source.</h4>
-                <p>Grouped readings show changes over time. The source lets you verify what was reported.</p>
-                <div class="focus-detail-visual"><div class="focus-widget" data-focus-widget><div class="focus-choices" role="group" aria-label="Example LDL results"><button type="button" aria-pressed="true" data-focus-choice="0">May 2025</button><button type="button" aria-pressed="false" data-focus-choice="1">May 2026</button><button type="button" aria-pressed="false" data-focus-choice="2">Nov 2026</button></div><div aria-live="polite"><div class="focus-result" data-focus-result="0"><strong>3.34 mmol/L</strong><small>LDL cholesterol · 22 May 2025</small></div><div class="focus-result" data-focus-result="1" hidden><strong>3.61 mmol/L</strong><small>LDL cholesterol · 11 May 2026</small></div><div class="focus-result" data-focus-result="2" hidden><strong>2.98 mmol/L</strong><small>LDL cholesterol · 18 November 2026</small></div></div></div></div>
+                <h4>Keep the original with each reading.</h4>
+                <p>When Digital Twin extracts a result, it saves the value, unit, collection date, and reported range with a link to the original document.</p>
               </article>
           </div>
         </section>
         <section class="feature" id="wearables" aria-labelledby="wearables-title">
           <div class="feature-copy">
-            <h3 id="wearables-title">Bring your wearable readings into context.</h3>
-            <p>Connect Apple Health in the iPhone app and see supported readings alongside your records.</p>
+            <h3 id="wearables-title">Connect wearables through Apple Health.</h3>
+            <p>Give the iPhone app permission to import the supported readings you choose to share.</p>
           </div>
           <div class="feature-stage">
             <figure class="apple-health-preview">
@@ -465,18 +485,12 @@ h1 em { color: var(--product-accent); font-style: normal; }
                 </div>
                 <div class="health-sync" aria-hidden="true"><span>Sync</span></div>
                 <div class="health-readings">
-                  <header><h4>In your Digital Twin</h4><span>Simulated example readings</span></header>
-                  <div class="health-pulse">
-                    <div><span>Resting heart rate · 7-day average</span><strong>56 <small>bpm</small></strong></div>
-                    <div class="health-pulse-chart" role="img" aria-label="Simulated 7-day rolling averages from 20 to 26 November. 55, 54, 55, 55, 55, 56 and 56 beats per minute.">
-                      <i style="--reading:55%"></i><i style="--reading:54%"></i><i style="--reading:55%"></i><i style="--reading:55%"></i><i style="--reading:55%"></i><i style="--reading:56%"></i><i style="--reading:56%"></i>
-                    </div>
-                    <div class="health-chart-dates" aria-hidden="true"><span>20 Nov</span><span>26 Nov</span></div>
-                  </div>
-                  <dl class="health-summary-values">
-                    <div><dt>Estimated VO₂ max</dt><dd>45.3 <small>mL/kg/min</small></dd></div>
-                    <div><dt>Weight</dt><dd>81.9 <small>kg</small></dd></div>
-                  </dl>
+                  <header><h4>Connect Apple Health</h4><span>Digital Twin iPhone app</span></header>
+                  <ol class="health-connect-steps">
+                    <li><strong>Open Settings.</strong> Choose Apple Health in the Digital Twin app.</li>
+                    <li><strong>Choose what to share.</strong> Allow access to the supported readings you want to import.</li>
+                    <li><strong>Check the connection.</strong> Return to Settings to see when the app last synced.</li>
+                  </ol>
                 </div>
               </div>
               <p class="health-photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Close_Up_of_Apple_Watch_8.jpg">Apple Watch photo by iGeeksBlog</a>, cropped and resized, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
@@ -488,37 +502,57 @@ h1 em { color: var(--product-accent); font-style: normal; }
                 <p>Decide what to share through Apple Health. Manage the connection in the iPhone app’s Settings.</p>
                 <div class="focus-detail-visual"><div class="focus-widget" data-focus-widget><div class="focus-choices" role="group" aria-label="Supported Apple Health readings"><button type="button" aria-pressed="true" data-focus-choice="0">Heart</button><button type="button" aria-pressed="false" data-focus-choice="1">Body</button><button type="button" aria-pressed="false" data-focus-choice="2">Overnight</button></div><div aria-live="polite"><div class="focus-result" data-focus-result="0"><strong>Resting heart rate</strong><small>Also walking heart rate, recovery and estimated VO₂ max</small></div><div class="focus-result" data-focus-result="1" hidden><strong>Body measurements</strong><small>Includes weight, body fat and blood pressure</small></div><div class="focus-result" data-focus-result="2" hidden><strong>Overnight signals</strong><small>Includes compatible wrist temperature and breathing disturbances</small></div></div></div></div>
               </article>
-              <article class="focus-detail" id="wearable-analysis">
-                <h4>See how your readings change.</h4>
-                <p>Look at sleep, recovery and activity patterns in this simulated example.</p>
-                <div class="focus-detail-visual"><img class="focus-photo" src="product-previews/wearables.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Example recovery calendar and heart-rate summary."><a href="examples.html#wear">Explore sleep and recovery</a></div>
+              <article class="focus-detail">
+                <h4>Manage the connection.</h4>
+                <p>Change permissions in Apple Health or disconnect in the Digital Twin app to stop future syncing. Readings already imported stay in your record.</p>
               </article>
           </div>
         </section>
-        <section class="feature" id="chat" aria-labelledby="chat-title">
+        <section class="feature" id="meals" aria-labelledby="meals-title">
           <div class="feature-copy">
-            <h3 id="chat-title">Chat with your digital twin.</h3>
-            <p>Ask a question about your health history. Follow up on a result, compare readings over time, and open the records behind the answer.</p>
+            <h3 id="meals-title">Add meals, workouts, and observations.</h3>
+            <p>Use mobile Chat to describe what you ate, log an exercise session, or add an observation to your record.</p>
           </div>
           <div class="feature-stage">
-            <figure class="product-window">
-              <figcaption class="window-bar">Chat · Sample conversation</figcaption>
-              <video class="chat-demo hero-demo" width="2160" height="1080" controls playsinline preload="none" poster="product-previews/chat-answer.webp" src="product-previews/chat-workflow.mp4?v=3" aria-label="Example chat showing a health question, an answer with a trend chart, and how to open its sources."></video>
-            </figure>
+            <div class="focus-log-stage" data-focus-widget><div class="focus-choices" role="group" aria-label="Example logs"><button type="button" aria-pressed="true" data-focus-choice="0">Meals</button><button type="button" aria-pressed="false" data-focus-choice="1">Workouts</button></div><div data-focus-result="0"><figure class="product-window">
+              <figcaption class="window-bar">Meals · Live app demo</figcaption>
+              <img src="product-previews/app-meals.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The live app Meals view, where entries logged in Chat appear.">
+            </figure></div><div data-focus-result="1" hidden><figure class="product-window">
+              <figcaption class="window-bar">Workouts · Live app demo</figcaption>
+              <img src="product-previews/app-workouts.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The live app Workouts view, where sessions logged in Chat appear.">
+            </figure></div></div>
           </div>
           <div class="focus-detail-row">
-            <article class="focus-detail">
-              <h4>Follow the answer back to the record.</h4>
-              <p>Open a cited source to see the original result and when it was collected.</p>
-              <div class="focus-detail-visual"><a href="#parsing">See how records connect to your twin</a></div>
-            </article>
-            <article class="focus-detail" id="notes">
-              <h4>Keep track of what you notice.</h4>
-              <p>Save symptoms, routines, and questions in Notes so you can refer back to them the next time you review your health.</p>
-              <div class="focus-detail-visual"><img class="focus-photo" src="product-previews/notes.webp" loading="lazy" decoding="async" alt="The Notes view in the sample workspace."></div>
-            </article>
+              <article class="focus-detail" id="meal-logging">
+                <h4>Log a meal from chat.</h4>
+                <p>Describe what you ate or attach a photo. Revisit the saved entry and its details.</p>
+                <div class="focus-detail-visual"><div class="focus-widget" data-focus-widget><div class="focus-choices" role="group" aria-label="Example meal estimate"><button type="button" aria-pressed="true" data-focus-choice="0">Ingredients</button><button type="button" aria-pressed="false" data-focus-choice="1">Nutrition</button></div><div aria-live="polite"><div class="focus-result" data-focus-result="0"><strong>Salmon poke bowl</strong><small>Example meal · 25 November</small></div><div class="focus-result" data-focus-result="1" hidden><strong>44 g protein</strong><small>Estimated · 23 g carbs and 16 g fat</small></div></div></div><a href="examples.html#food">Explore the meal log</a></div>
+              </article>
+              <article class="focus-detail" id="workouts">
+                <h4>Log an exercise session.</h4>
+                <p>Add the exercises, sets, reps, weights, and any notes you want to save with the session.</p>
+                <div class="focus-detail-visual"><a href="examples.html#train">Explore the training history</a></div>
+              </article>
+          </div>
+          <div class="focus-detail-row">
+              <article class="focus-detail" id="chat-data">
+                <h4>Add context in Chat.</h4>
+                <p>Tell your twin about symptoms, routines, or changes you want to remember. Save details in Notes for later.</p>
+                <div class="focus-detail-visual"><a href="#chat">See how Chat works</a></div>
+              </article>
+              <article class="focus-detail" id="connect-genetics">
+                <h4>Connect genetic results.</h4>
+                <p>Bring your genetic report alongside the rest of your health record.</p>
+                <div class="focus-detail-visual"><a href="#parsing">See how to upload a record</a></div>
+              </article>
           </div>
         </section>
+        </section>
+        <section class="feature-group" id="explore-health" aria-labelledby="explore-health-title">
+          <header class="feature-group-intro">
+            <h3 id="explore-health-title">Explore your health</h3>
+            <ul><li><a href="#visualisation">Graph visualisation</a></li><li><a href="#genetic-analysis">Genetic overview and analysis</a></li><li><a href="#chat">In-depth research with Chat</a></li><li><a href="#model">Organ and body visualisation</a></li><li><a href="#correlations">Statistics and correlations</a></li><li><a href="#wearable-trends">Wearable trends</a></li></ul>
+          </header>
         <section class="feature" id="visualisation" aria-labelledby="visualisation-title">
           <div class="feature-copy">
             <h3 id="visualisation-title">See what changed and ask why.</h3>
@@ -526,8 +560,8 @@ h1 em { color: var(--product-accent); font-style: normal; }
           </div>
           <div class="feature-stage">
             <figure class="product-window">
-              <figcaption class="window-bar">Data visualisation · Example</figcaption>
-              <img src="product-previews/charts.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The demo Biomarkers view with an expanded chart and source readings.">
+              <figcaption class="window-bar">Biomarkers · Live app demo</figcaption>
+              <img src="product-previews/app-biomarkers.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The live app Biomarkers view with an expanded trend chart.">
             </figure>
             <div class="lab-timeline" data-focus-widget>
               <h4>Lab draws and creatine log</h4>
@@ -553,46 +587,101 @@ h1 em { color: var(--product-accent); font-style: normal; }
               <article class="focus-detail" id="model">
                 <h4>Explore by body system.</h4>
                 <p>See which measurements are linked to the heart, brain, kidneys and other systems.</p>
-                <div class="focus-detail-visual"><img class="focus-photo" src="product-previews/model.webp" width="942" height="660" loading="lazy" decoding="async" alt="Example body model with its linked readings."><a href="examples.html#model">Open the example model</a></div>
+                <div class="focus-detail-visual"><a href="examples.html#model">Open the example model</a></div>
               </article>
-          </div>
-        </section>
-        <section class="feature" id="meals" aria-labelledby="meals-title">
-          <div class="feature-copy">
-            <h3 id="meals-title">Keep track of what happens between appointments.</h3>
-            <p>Use mobile chat to log meals, workouts and observations. Reopen an entry when you want to add context.</p>
-          </div>
-          <div class="feature-stage">
-            <div class="focus-log-stage" data-focus-widget><div class="focus-choices" role="group" aria-label="Example logs"><button type="button" aria-pressed="true" data-focus-choice="0">Meals</button><button type="button" aria-pressed="false" data-focus-choice="1">Workouts</button></div><div data-focus-result="0"><figure class="product-window">
-              <figcaption class="window-bar">Meal tracking · Example with estimated and simulated entries</figcaption>
-              <img src="product-previews/meals.webp" width="942" height="506" loading="lazy" decoding="async" alt="The example meal log with meal names, times and estimated protein, carbs and fat.">
-            </figure></div><div data-focus-result="1" hidden><figure class="product-window">
-              <figcaption class="window-bar">Workout tracking · Simulated example sessions</figcaption>
-              <img src="product-previews/workouts.webp" width="788" height="429" loading="lazy" decoding="async" alt="Three example strength sessions showing exercises and weights by date.">
-            </figure></div></div>
           </div>
           <div class="focus-detail-row">
-              <article class="focus-detail">
-                <h4>Log a meal from chat.</h4>
-                <p>Describe what you ate or attach a photo. Revisit the saved entry and its details.</p>
-                <div class="focus-detail-visual"><div class="focus-widget" data-focus-widget><div class="focus-choices" role="group" aria-label="Example meal estimate"><button type="button" aria-pressed="true" data-focus-choice="0">Ingredients</button><button type="button" aria-pressed="false" data-focus-choice="1">Nutrition</button></div><div aria-live="polite"><div class="focus-result" data-focus-result="0"><strong>Salmon poke bowl</strong><small>Example meal · 25 November</small></div><div class="focus-result" data-focus-result="1" hidden><strong>44 g protein</strong><small>Estimated · 23 g carbs and 16 g fat</small></div></div></div><a href="examples.html#food">Explore the meal log</a></div>
+              <article class="focus-detail" id="genetic-analysis">
+                <h4>Review genetic findings.</h4>
+                <p>Explore variants and see how the example groups trait and medication-response findings.</p>
+                <div class="focus-detail-visual"><img class="focus-photo" src="product-previews/app-genetics.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The live app Genetics view listing imported genetic findings."><a href="examples.html#dna">Open the illustrative genetics example</a></div>
               </article>
-              <article class="focus-detail" id="workouts">
-                <h4>Keep the detail that matters.</h4>
-                <p>Add exercises, sets, weights or a note about your session. Look back at it when you’re reviewing your progress.</p>
-                <div class="focus-detail-visual"><img class="focus-photo" src="product-previews/workouts.webp" width="788" height="429" loading="lazy" decoding="async" alt="Three simulated strength-training sessions."><a href="examples.html#train">Explore the training history</a></div>
+              <article class="focus-detail" id="correlations">
+                <h4>Explore statistics and correlations.</h4>
+                <p>Compare health signals over time and see which measurements moved together.</p>
+                <div class="focus-detail-visual"><a href="examples.html#corrsec">Open the example correlations</a></div>
               </article>
           </div>
         </section>
-        <section class="feature" id="reports" aria-labelledby="reports-title">
+        <section class="feature" id="chat" aria-labelledby="chat-title">
           <div class="feature-copy">
-            <h3 id="reports-title">Take the relevant details into your next visit.</h3>
-            <p>Review findings, generate a report, and share the information with the people you choose.</p>
+            <h3 id="chat-title">Ask Chat anything.</h3>
+            <p>Use Chat for in-depth research across your health history. Follow up on a result, compare readings over time, and open the records behind the answer.</p>
           </div>
           <div class="feature-stage">
             <figure class="product-window">
-              <figcaption class="window-bar">Report generation · Example</figcaption>
-              <img src="product-previews/reports.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The demo Reports library showing health overview, cardiometabolic review and clinician handoff.">
+              <figcaption class="window-bar">Chat · Live app demo</figcaption>
+              <img src="product-previews/app-chat.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The new Chat view in the live read-only n1.care demo.">
+            </figure>
+          </div>
+          <div class="focus-detail-row">
+            <article class="focus-detail">
+              <h4>Follow the answer back to the record.</h4>
+              <p>Open a cited source to see the original result and when it was collected.</p>
+              <div class="focus-detail-visual"><a href="https://app.n1.care/demo">Open the read-only app demo</a></div>
+            </article>
+            <article class="focus-detail" id="notes">
+              <h4>Keep track of what you notice.</h4>
+              <p>Save symptoms, routines, and questions in Notes so you can refer back to them the next time you review your health.</p>
+            </article>
+          </div>
+        </section>
+        <section class="feature" id="wearable-trends" aria-labelledby="wearable-trends-title">
+          <div class="feature-copy">
+            <h3 id="wearable-trends-title">Compare wearable readings over time.</h3>
+            <p>Review longer-term changes in fitness, resting heart rate, and recovery.</p>
+          </div>
+          <div class="focus-detail-row">
+              <article class="focus-detail">
+                <div class="health-readings">
+                  <header><h4>Fitness over six months</h4><span>Simulated Apple Health readings · Jun–Nov</span></header>
+                  <div class="health-pulse">
+                    <div>
+                      <span>Cardio fitness · Estimated VO₂ max</span>
+                      <strong>45.3 <small>mL/kg/min</small></strong>
+                      <span class="health-trend-gain">↑ 6.7 mL/kg/min since June · +17%</span>
+                    </div>
+                    <svg class="health-pulse-chart" viewBox="0 0 340 133" role="img" aria-label="Simulated monthly estimated VO₂ max from June through November: 38.6, 39.8, 41.4, 41.1, 43.7 and 45.3 millilitres per kilogram per minute.">
+                      <path class="health-grid-lines" d="M28 14H328 M28 42H328 M28 70H328 M28 98H328"/>
+                      <g class="health-axis" aria-hidden="true">
+                        <text x="0" y="18">48</text><text x="0" y="46">44</text><text x="0" y="74">40</text><text x="0" y="102">36</text>
+                        <g text-anchor="middle"><text x="34" y="122">Jun</text><text x="91" y="122">Jul</text><text x="149" y="122">Aug</text><text x="207" y="122">Sep</text><text x="265" y="122">Oct</text><text x="322" y="122">Nov</text></g>
+                      </g>
+                      <path class="health-trend-line" d="M34 79.8 L91 71.4 L149 60.2 L207 62.3 L265 44.1 L322 32.9"/>
+                      <g class="health-trend-points">
+                        <circle cx="34" cy="79.8" r="3"/><circle cx="91" cy="71.4" r="3"/><circle cx="149" cy="60.2" r="3"/>
+                        <circle cx="207" cy="62.3" r="3"/><circle cx="265" cy="44.1" r="3"/><circle cx="322" cy="32.9" r="4"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <dl class="health-summary-values">
+                    <div><dt>Resting heart rate</dt><dd>56 <small>bpm</small><span>Down from 63 bpm in June</span></dd></div>
+                    <div><dt>1-minute heart rate recovery</dt><dd>32 <small>bpm</small><span>Up from 22 bpm in June</span></dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="focus-detail" id="wearable-analysis">
+                <h4>See how your readings change.</h4>
+                <p>Look at sleep, recovery and activity patterns in this simulated example.</p>
+                <div class="focus-detail-visual"><a href="examples.html#wear">Explore sleep and recovery</a></div>
+              </article>
+          </div>
+        </section>
+        </section>
+        <section class="feature-group" id="analyse-improve" aria-labelledby="analyse-improve-title">
+          <header class="feature-group-intro">
+            <h3 id="analyse-improve-title">Analyse and improve</h3>
+            <ul><li><a href="#reports">Comprehensive health reports</a></li><li><a href="#marker-progress">Marker progress</a></li><li><a href="#exercise-progress">Exercise progress</a></li></ul>
+          </header>
+        <section class="feature" id="reports" aria-labelledby="reports-title">
+          <div class="feature-copy">
+            <h3 id="reports-title">Create comprehensive health reports.</h3>
+            <p>Bring together findings, trends, and source records in a report you can use to prepare for a follow-up.</p>
+          </div>
+          <div class="feature-stage">
+            <figure class="product-window">
+              <figcaption class="window-bar">Reports · Live app demo</figcaption>
+              <img src="product-previews/app-reports.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Reports library in the live read-only demo.">
             </figure>
           </div>
           <div class="focus-detail-row">
@@ -601,12 +690,54 @@ h1 em { color: var(--product-accent); font-style: normal; }
                 <p>See what the assessment flagged and prepare questions for a follow-up visit.</p>
                 <div class="focus-detail-visual"><div class="focus-widget" data-focus-widget><div class="focus-choices" role="group" aria-label="Example assessment findings"><button type="button" aria-pressed="true" data-focus-choice="0">Cholesterol</button><button type="button" aria-pressed="false" data-focus-choice="1">Blood pressure</button></div><div aria-live="polite"><div class="focus-result" data-focus-result="0"><strong>Review the LDL trend</strong><small>Example assessment · Three lab draws</small></div><div class="focus-result" data-focus-result="1" hidden><strong>Check the home readings</strong><small>Example assessment · Limited measurement series</small></div></div></div><a href="examples.html#medical-analysis">Read the example assessment</a></div>
               </article>
+              <article class="focus-detail" id="marker-progress">
+                <h4>Track progress on specific markers.</h4>
+                <p>Choose a marker and compare readings across visits to see what changed.</p>
+                <div class="focus-detail-visual"><a href="#visualisation">Explore marker trends</a></div>
+              </article>
+          </div>
+          <div class="focus-detail-row">
+              <article class="focus-detail" id="exercise-progress">
+                <h4>Track exercise progress.</h4>
+                <p>Review logged workouts across sessions, including exercises, sets, reps, and weights.</p>
+                <div class="focus-detail-visual"><a href="#workouts">See the workout example</a></div>
+              </article>
+          </div>
+        </section>
+        </section>
+        <section class="feature-group" id="share" aria-labelledby="share-title">
+          <header class="feature-group-intro">
+            <h3 id="share-title">Share</h3>
+            <ul><li><a href="#slide-decks">Slide decks in Chat</a></li><li><a href="#sharing">Share reports</a></li><li><a href="#document-export">DOCX and PDF exports</a></li><li><a href="#data-export">Export all your data</a></li></ul>
+          </header>
+        <section class="feature" id="share-demo" aria-labelledby="share-demo-title">
+          <div class="feature-copy">
+            <h3 id="share-demo-title">Take your information with you.</h3>
+            <p>Use Chat to create a slide deck, share a report with someone you choose, or download a copy of your records.</p>
+          </div>
+          <div class="focus-detail-row">
+              <article class="focus-detail" id="slide-decks">
+                <h4>Create slide decks in Chat.</h4>
+                <p>Ask Chat to turn your findings into a presentation you can walk through.</p>
+              </article>
               <article class="focus-detail" id="sharing">
-                <h4>Choose how to share.</h4>
+                <h4>Share a report with anyone you choose.</h4>
                 <p>Take a PDF to an appointment or create a share link with an expiry date and optional password.</p>
                 <div class="focus-detail-visual"><div class="focus-widget" data-focus-widget><div class="focus-choices" role="group" aria-label="Ways to share a report"><button type="button" aria-pressed="true" data-focus-choice="0">PDF</button><button type="button" aria-pressed="false" data-focus-choice="1">Share link</button></div><div aria-live="polite"><div class="focus-result" data-focus-result="0"><strong>Download a copy</strong><small>Bring it to an appointment or keep it for your records</small></div><div class="focus-result" data-focus-result="1" hidden><strong>Set link access</strong><small>Choose an expiry or revoke access later</small></div></div></div></div>
               </article>
           </div>
+          <div class="focus-detail-row">
+              <article class="focus-detail" id="document-export">
+                <h4>Export reports as DOCX or PDF.</h4>
+                <p>Download an editable Word document or a PDF ready to share.</p>
+              </article>
+              <article class="focus-detail" id="data-export">
+                <h4>Export all your data in one go.</h4>
+                <p>Your data is yours. Download a full copy in a single export.</p>
+                <div class="focus-detail-visual"><a href="examples.html#raw">See the example data exports</a></div>
+              </article>
+          </div>
+        </section>
         </section>
       </div>
     </div>
