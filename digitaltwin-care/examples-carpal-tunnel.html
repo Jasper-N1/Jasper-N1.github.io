@@ -19,17 +19,20 @@ h3{font-size:23px;margin:0 0 7px}
 .intro{max-width:65ch;margin-bottom:22px;color:var(--muted)}
 .study{position:relative;background:#090509;border-radius:9px;overflow:hidden;width:min(100%,640px,max(285px,calc((100svh - 100px) * .747)));margin-inline:auto;padding-bottom:63px}
 .stage-heading{position:absolute;z-index:1;inset:0 12px auto;pointer-events:none}
-.stage-heading{color:#fafaf7}
+.stage-heading{color:#fafaf7;inset-inline:0;padding:8px 12px 28px;background:linear-gradient(#09090bd9,#09090b8c 68%,transparent)}
 .stage-heading .kicker,.stage-heading .intro{color:#f2f2e8}
 .stage-heading h1{font-size:clamp(26px,3.5vw,45px)}
 .stage-heading p{margin:3px 0}
 .hand{position:relative;overflow:hidden;width:100%;margin:0;background:#090509}
+.hand .specimen{position:relative;aspect-ratio:1036/1386;transition:transform 650ms cubic-bezier(.25,.75,.25,1);transform-origin:var(--focus-x,50%) var(--focus-y,50%);transform:translate(var(--move-x,0%),var(--move-y,0%)) scale(var(--zoom,1))}
+@media(prefers-reduced-motion:reduce){.hand .specimen{transition:none}}
 .hand video{display:block;width:100%;aspect-ratio:1036/1386;object-fit:contain}
 .hand .markers{position:absolute;inset:0;pointer-events:none}
 .hand .markers span{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:13px;height:13px;border:2px solid #fff;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px #3a9ec080}
-.hand .markers span[data-tissue="tendon"]{background:#466c8c}
-.hand .markers span[data-tissue="muscle"]{background:#ad655b}
-.hand .markers span[data-tissue="roof"]{background:#267967}
+.hand .markers span[data-kind="pressure"]{width:24px;height:15px;background:#efab6740;border:1px solid #ffc28c;box-shadow:0 0 0 3px #ffac6b48}
+.hand .markers span[data-kind="nerve"]{background:#f6d487;box-shadow:0 0 0 3px #f6d48765}
+.hand .markers span[data-kind="roof"]{background:#8adcc8}
+.inspector .chapter-next{margin-top:5px}
 .inspector,.visit{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:15px}
 .inspector p{margin:7px 0}
 .tabs,.playback{display:flex;flex-wrap:wrap;gap:6px}
@@ -49,7 +52,7 @@ button[aria-pressed="true"],#play{background:var(--blue);border-color:var(--blue
 .visits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .visit p{margin:0;color:var(--muted)}
 .clinical{max-width:72ch;margin-top:28px}
-@media(max-width:690px){.visits{grid-template-columns:1fr}.study{padding-top:38px}.stage-heading{inset-inline:4px}#explanation{left:4px;width:37%;top:52%;padding:6px}.hand-controls{inset-inline:4px}.tabs button{font-size:11px;padding:4px 6px}}
+@media(max-width:690px){.visits{grid-template-columns:1fr}.study{padding-top:38px}.stage-heading{padding-inline:8px}#explanation{left:4px;width:37%;top:52%;padding:6px}.hand-controls{inset-inline:4px}.tabs button{font-size:11px;padding:4px 6px}}
 </style>
 </head>
 <body>
@@ -61,22 +64,25 @@ button[aria-pressed="true"],#play{background:var(--blue);border-color:var(--blue
       <p class="intro">Tingling wakes Maya in her right thumb, index and middle fingers.</p>
     </div>
     <figure class="hand">
-      <video id="hand-video" src="https://nyxera-anatomy.vercel.app/fist.mp4" poster="https://nyxera-anatomy.vercel.app/fist-poster.webp" preload="metadata" muted playsinline loop aria-label="Illustrative hand opening and closing"></video>
-      <div class="markers" id="hand-markers" aria-hidden="true" hidden></div>
+      <div class="specimen"><video id="hand-video" src="https://nyxera-anatomy.vercel.app/fist.mp4" poster="https://nyxera-anatomy.vercel.app/fist-poster.webp" preload="metadata" muted playsinline loop aria-label="Illustrative hand opening and closing"></video>
+      <div class="markers" id="hand-markers" aria-hidden="true" hidden></div></div>
     </figure>
-    <div class="inspector" id="explanation" aria-live="polite">
-      <p class="label">Hand in motion</p>
-      <h2>From wrist to fingers</h2>
-      <p>Watch the hand open and close. The wrist connects the tendons that bend the fingers and the nerves that carry sensation. Maya’s symptoms start with pressure on a nerve at the wrist.</p>
+    <div class="inspector" id="explanation">
+      <div class="chapter-copy" aria-live="polite">
+        <p class="label">01 / 06 · Wrist anatomy</p>
+        <h2>Find the carpal tunnel</h2>
+        <p>On the palm side of the wrist, carpal bones form a channel. A strong ligament called the flexor retinaculum forms its roof.</p>
+      </div>
+      <button type="button" class="chapter-next">Next →</button>
     </div>
     <div class="hand-controls">
-      <div class="tabs" role="group" aria-label="Select a hand study">
-        <button type="button" data-view="overview" aria-pressed="true">Overview</button>
-        <button type="button" data-view="tendons" aria-pressed="false">Tendons</button>
-        <button type="button" data-view="tunnel" aria-pressed="false">Carpal tunnel</button>
-        <button type="button" data-view="fingers" aria-pressed="false">Fingers</button>
-        <button type="button" data-view="palm" aria-pressed="false">Palm</button>
-        <button type="button" data-view="tissue" aria-pressed="false">Tissue map</button>
+      <div class="tabs" role="group" aria-label="Select a carpal tunnel chapter">
+        <button type="button" data-view="tunnel" aria-pressed="true">Carpal tunnel</button>
+        <button type="button" data-view="nerve" aria-pressed="false">Median nerve</button>
+        <button type="button" data-view="fingers" aria-pressed="false">Symptoms</button>
+        <button type="button" data-view="compression" aria-pressed="false">Compression</button>
+        <button type="button" data-view="causes" aria-pressed="false">Causes</button>
+        <button type="button" data-view="care" aria-pressed="false">Care</button>
       </div>
       <div class="playback">
         <button type="button" id="play" disabled>Play</button>
@@ -85,7 +91,7 @@ button[aria-pressed="true"],#play{background:var(--blue);border-color:var(--blue
       </div>
     </div>
   </section>
-  <p class="caption">The hand clip illustrates movement. The highlighted locations are approximate. <a href="https://nyxera-anatomy.vercel.app/fist">Original hand study by Nyxera</a></p>
+  <p class="caption">The hand clip illustrates movement. The labels mark approximate locations, and the compression highlight is explanatory. <a href="https://nyxera-anatomy.vercel.app/fist">Original hand study by Nyxera</a> · <a href="https://www.orthoinfo.org/bodypart/hand-wrist/carpal-tunnel-animation/">AAOS animation reference</a></p>
   <p id="video-error" class="caption" hidden>The hand clip is unavailable. <a href="https://nyxera-anatomy.vercel.app/fist">Open the original study</a>.</p>
 
   <section class="history" aria-labelledby="history-title">
@@ -107,46 +113,83 @@ const play = document.querySelector('#play');
 const scrub = document.querySelector('#scrub');
 const time = document.querySelector('#clip-time');
 const markers = document.querySelector('#hand-markers');
-const panel = document.querySelector('#explanation');
+const panel = document.querySelector('.chapter-copy');
+const specimen = document.querySelector('.specimen');
+const next = document.querySelector('.chapter-next');
 const buttons = [...document.querySelectorAll('[data-view][aria-pressed]')];
 const chapters = {
-  overview: ['Hand in motion', 'From wrist to fingers', 'Watch the hand open and close. The wrist connects the tendons that bend the fingers and the nerves that carry sensation. Maya’s symptoms start with pressure on a nerve at the wrist.', []],
-  tendons: ['Finger movement', 'Tendons transmit the pull', 'Tendons carry the pull from the forearm into the fingers so they can bend. Nine flexor tendons share the carpal tunnel with the median nerve.', [[50, 65, 'tendon'], [51, 75, 'tendon']]],
-  tunnel: ['At the wrist', 'A narrow space for the median nerve', 'Carpal bones form the floor and sides. The flexor retinaculum forms the roof. Pressure in this narrow space can irritate the median nerve and cause Maya’s nighttime tingling.', [[51, 80, 'roof']]],
-  fingers: ['Maya’s symptoms', 'Thumb, index and middle fingers', 'These are the fingers where Maya feels tingling. Carpal tunnel symptoms can also affect the thumb-side half of the ring finger. Maya’s little finger feels normal.', [[68, 46], [57, 29], [49, 26]]],
-  palm: ['In the palm', 'The muscles near the thumb help pinch', 'The median nerve also supplies muscles at the base of the thumb that help it oppose the fingers. Maya reported no loss of thumb strength.', [[61, 66, 'muscle']]],
-  tissue: ['Illustrative landmarks', 'Three tissues at a glance', 'Blue marks the tendon region, rose marks muscle near the thumb, and green marks the band over the wrist. The markers indicate approximate locations on the specimen.', [[50, 65, 'tendon'], [61, 66, 'muscle'], [51, 80, 'roof']]],
+  tunnel: {
+    label:'Wrist anatomy', title:'Find the carpal tunnel',
+    copy:'On the palm side of the wrist, carpal bones form a channel. A strong ligament called the flexor retinaculum forms its roof.',
+    camera:[51,79,1.8,5,-27], points:[[51,80,'roof']],
+  },
+  nerve: {
+    label:'What passes through', title:'The nerve shares space with nine tendons',
+    copy:'Nine tendons carry the pull that bends the fingers. The median nerve travels beside them, from the forearm through the tunnel and into the palm.',
+    camera:[51,75,1.65,5,-24], points:[[51,82,'nerve'],[51,75,'nerve'],[51,66,'nerve']],
+  },
+  fingers: {
+    label:'Maya’s symptoms', title:'The tingling follows the nerve',
+    copy:'Maya wakes with tingling in her thumb, index and middle fingers. The median nerve also serves the thumb-side half of the ring finger. Her little finger feels normal.',
+    camera:[55,39,1.18,3,1], points:[[68,46],[57,29],[49,26]],
+  },
+  compression: {
+    label:'What changes', title:'Pressure builds at the wrist',
+    copy:'When space in the tunnel narrows, the median nerve can be squeezed beneath the ligament. That can cause tingling farther down the hand. Maya’s wrist exam reproduced her familiar symptoms.',
+    camera:[51,79,2.3,7,-30], points:[[51,80,'pressure']],
+  },
+  causes: {
+    label:'Why space can shrink', title:'The tunnel has little room to spare',
+    copy:'Swelling around the tendons can leave less room for the nerve. Some people naturally have a narrower tunnel. Maya’s record leaves the exact cause of the pressure open.',
+    camera:[51,78,2,6,-29], points:[[51,80,'pressure'],[50,75,'nerve']],
+  },
+  care: {
+    label:'Maya’s follow-up', title:'A neutral wrist splint helped at night',
+    copy:'Maya reported fewer awakenings after trying a night splint. The clinician follows sensation, strength and daily function. Injections or surgery may be considered in some cases.',
+    camera:[50,50,1,0,0], points:[],
+  },
 };
-let active = 'overview';
+let chapterIndex = 0;
 
 function syncMarkers() {
-  markers.hidden = active === 'overview' || !video.paused || Math.abs(video.currentTime - 1) > 0.08;
+  markers.hidden = !markers.children.length || !video.paused || Math.abs(video.currentTime - 1) > 0.08;
 }
 
-for (const button of buttons) {
-  button.addEventListener('click', () => {
-    for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
-    active = button.dataset.view;
-    const [label, title, copy, points] = chapters[active];
-    for (const [index, text] of [label, title, copy].entries()) panel.children[index].textContent = text;
-    markers.replaceChildren(...points.map(([x, y, tissue]) => {
-      const marker = document.createElement('span');
-      marker.style.setProperty('--x', x + '%');
-      marker.style.setProperty('--y', y + '%');
-      if (tissue) marker.dataset.tissue = tissue;
-      return marker;
-    }));
-    if (points.length && video.readyState >= 1) {
-      video.pause();
-      video.currentTime = 1;
-    }
-    syncMarkers();
-  });
+function selectChapter(index) {
+  chapterIndex = index;
+  const button = buttons[index];
+  for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+  const {label, title, copy, points, camera} = chapters[button.dataset.view];
+  for (const [i, text] of [`0${index + 1} / 06 · ${label}`, title, copy].entries()) panel.children[i].textContent = text;
+  const [x, y, zoom, dx, dy] = camera;
+  for (const [name, value] of Object.entries({'--focus-x':x+'%','--focus-y':y+'%','--zoom':zoom,'--move-x':dx+'%','--move-y':dy+'%'})) {
+    specimen.style.setProperty(name, value);
+  }
+  markers.replaceChildren(...points.map(([x, y, kind]) => {
+    const marker = document.createElement('span');
+    marker.style.setProperty('--x', x + '%');
+    marker.style.setProperty('--y', y + '%');
+    if (kind) marker.dataset.kind = kind;
+    return marker;
+  }));
+  if (points.length && video.readyState >= 1) {
+    video.pause();
+    video.currentTime = 1;
+  }
+  next.textContent = index === buttons.length - 1 ? 'Back to start' : 'Next →';
+  syncMarkers();
 }
+
+for (const [index, button] of buttons.entries()) {
+  button.addEventListener('click', () => selectChapter(index));
+}
+next.addEventListener('click', () => selectChapter((chapterIndex + 1) % buttons.length));
+selectChapter(0);
 function enablePlayback() {
   scrub.max = String(video.duration);
   scrub.disabled = false;
   play.disabled = false;
+  if (markers.children.length && video.paused) video.currentTime = 1;
 }
 video.addEventListener('loadedmetadata', enablePlayback);
 if (video.readyState >= 1) enablePlayback();
