@@ -299,8 +299,11 @@ viewer.addEventListener('motion-chapter-change', event => {
     video.addEventListener('seeked', () => requestAnimationFrame(positionAnatomyCard));
     video.addEventListener('loadeddata', () => {
       scrubber.disabled = false;
+      if (document.documentElement.classList.contains('inline')) {
+        parent.postMessage('kidney-filtration-ready', location.origin);
+      }
       video.playbackRate = 0.32;
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (!document.documentElement.classList.contains('inline') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         video.play().catch(() => {});
       }
     }, {once: true});

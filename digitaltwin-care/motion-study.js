@@ -323,6 +323,10 @@ function mount(scope, study, manifest) {
 class MotionStudy extends HTMLElement {
   connectedCallback() {
     if (this.shadowRoot) return;
+    if (this.hasAttribute("eager")) {
+      this.load();
+      return;
+    }
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();

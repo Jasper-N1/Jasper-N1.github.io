@@ -160,14 +160,14 @@ motion-study::part(anatomy-marker-active){background:#006e9c;box-shadow:0 0 0 5p
 .embedded .kidney-analysis{padding-inline:16px}
 .inline .kidney-view{padding:0}
 .inline motion-study{--stage-height:100vh;margin:0}
-.inline motion-study::part(canvas),.inline motion-study::part(hotspots){top:45%;width:min(100%,calc((100vh - 36px) * 16 / 9))}
+.inline motion-study::part(canvas),.inline motion-study::part(hotspots){top:50%;width:min(100%,calc((100vh - 22px) * 16 / 9))}
 .inline .draw-timeline,.inline .case-notes,.inline .kidney-analysis{display:none}
-.inline .activity-feed{width:min(180px,48%)}
+.inline .activity-feed{width:min(285px,46%)}
 .inline .activity-feed h2{font-size:13px;margin-bottom:4px}
-.inline .activity-list{max-height:calc(40vh - 14px)}
-.inline .anatomy-controls{width:calc(100% - 12px);bottom:5px}
+.inline .activity-list{max-height:calc(66vh - 32px)}
+.inline .anatomy-controls{width:calc(100% - 20px);bottom:9px}
 .inline .anatomy-tags{margin-bottom:4px}
-.inline .anatomy-tags button{font-size:9px;padding:4px 2px}
+.inline .anatomy-tags button{font-size:clamp(9px,1.6vw,12px);padding:5px 3px}
 .inline .story-controls{gap:6px;padding:3px 6px}
 .inline .story-controls #story-watch{width:27px;height:27px}
 .inline .story-date{font-size:13px}
@@ -182,7 +182,7 @@ motion-study::part(anatomy-marker-active){background:#006e9c;box-shadow:0 0 0 5p
 .activity-list button:hover,.activity-list button:focus-visible{background:#fffdf3f5}
 .activity-metrics span{background:#ffffff80}
 .inline .activity-feed{top:5px;right:5px;padding:0}
-.inline .activity-feed h2{font-size:9px;margin-bottom:4px;padding:3px 5px}
+.inline .activity-feed h2{font-size:11px;margin-bottom:4px;padding:4px 6px}
 .inline .activity-list{gap:3px}
 .inline .activity-list button{border-radius:7px}
 </style>
@@ -190,7 +190,7 @@ motion-study::part(anatomy-marker-active){background:#006e9c;box-shadow:0 0 0 5p
 <body>
 <main aria-label="Jasper’s kidney story">
   <div class="kidney-view">
-  <motion-study src="examples-kidneys/filtration.json">
+  <motion-study eager src="examples-kidneys/filtration.json">
     <aside slot="video-story" class="anatomy-copy" id="anatomy-copy" aria-live="polite" hidden><strong></strong><p></p></aside>
     <div slot="video-story" class="anatomy-controls">
       <div class="anatomy-tags" role="group" aria-label="Explore kidney anatomy">
