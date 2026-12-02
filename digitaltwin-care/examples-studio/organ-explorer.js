@@ -319,25 +319,90 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
       return group;
     }
 
+    // Composite complete silhouettes so internal surfaces do not show through one another.
+    const fadeType = renderer.extensions.has("EXT_color_buffer_float") ? THREE.HalfFloatType : THREE.UnsignedByteType;
+    const fadeTarget = new THREE.WebGLRenderTarget(1, 1, {type:fadeType});
+    const fadeScene = new THREE.Scene();
+    const fadeCamera = new THREE.Camera();
+    const fadeMaterial = new THREE.ShaderMaterial({
+      transparent:true,
+      depthTest:false,
+      depthWrite:false,
+      uniforms:{image:{value:fadeTarget.texture}, opacity:{value:1}},
+      vertexShader:`
+        varying vec2 layerUV;
+        void main() {
+          layerUV = uv;
+          gl_Position = vec4(position.xy, 0.0, 1.0);
+        }
+      `,
+      fragmentShader:`
+        uniform sampler2D image;
+        uniform float opacity;
+        varying vec2 layerUV;
+        void main() {
+          vec4 layer = texture2D(image, layerUV);
+          gl_FragColor = vec4(layer.rgb / max(layer.a, 0.0001), layer.a * opacity);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }
+      `
+    });
+    const fadeQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), fadeMaterial);
+    fadeQuad.frustumCulled = false;
+    fadeScene.add(fadeQuad);
+
+    function paintLayer(opacity) {
+      renderer.setRenderTarget(fadeTarget);
+      renderer.clear();
+      renderer.render(scene, camera);
+      renderer.setRenderTarget(null);
+      fadeMaterial.uniforms.opacity.value = opacity;
+      renderer.render(fadeScene, fadeCamera);
+    }
+
+    function clearZoom() {
+      if (!zoom) return;
+      scene.remove(zoom.organ);
+      zoom.organ.position.set(0, 0, 0);
+      zoom = undefined;
+    }
+
     function draw(stamp) {
       frame = 0;
       if (!active || !visible) return;
       if (zoom) {
         zoom.started ??= stamp;
-        const progress = Math.min((stamp - zoom.started) / 900, 1);
-        const eased = progress * progress * (3 - 2 * progress);
-        const target = zoom.organ.userData.origin.clone().sub(body.userData.origin).multiplyScalar(eased);
+        const progress = Math.min((stamp - zoom.started) / 1200, 1);
+        const eased = THREE.MathUtils.smoothstep(progress, 0, 1);
+        const target = zoom.organ.position.clone().multiplyScalar(eased);
         const radius = THREE.MathUtils.lerp(radiusFor(body), radiusFor(zoom.organ), eased);
-        frameCamera(radius, target);
+        const tilt = THREE.MathUtils.smoothstep(progress, .48, 1) * .38;
+        frameCamera(radius, target, tilt);
         if (progress === 1) {
           const { organ, name } = zoom;
-          zoom = undefined;
+          clearZoom();
           present(organ, name, 0);
+          renderer.render(scene, camera);
+        } else {
+          const bodyOpacity = 1 - THREE.MathUtils.smoothstep(progress, .24, .89);
+          const organOpacity = THREE.MathUtils.smoothstep(progress, .38, .94);
+          renderer.autoClear = false;
+          renderer.clear();
+          if (bodyOpacity > 0) paintLayer(bodyOpacity);
+          if (organOpacity > 0) {
+            body.visible = false;
+            zoom.organ.visible = true;
+            paintLayer(organOpacity);
+            zoom.organ.visible = false;
+            body.visible = true;
+          }
+          renderer.autoClear = true;
         }
-      } else if (playing && previous) {
-        active.rotation.y += Math.min(stamp - previous, 50) * .00046;
+      } else {
+        if (playing && previous) active.rotation.y += Math.min(stamp - previous, 50) * .00046;
+        renderer.render(scene, camera);
       }
-      renderer.render(scene, camera);
       previous = stamp;
       if (playing || zoom) requestFrame();
     }
@@ -352,6 +417,7 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
       if (!width || !height) return;
       renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
       renderer.setSize(width, height, false);
+      fadeTarget.setSize(renderer.domElement.width, renderer.domElement.height);
       if (!active) return;
       const radius = radiusFor(active);
       if (!zoom) frameCamera(radius);
@@ -365,7 +431,7 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
       return Math.max(size.y, (full ? size.x : Math.hypot(size.x, size.z)) / aspect) * (full ? 1.1 : 1.28) / 2;
     }
 
-    function frameCamera(radius, target) {
+    function frameCamera(radius, target, tilt = active === body ? 0 : .38) {
       const aspect = stage.clientWidth / stage.clientHeight;
       const x = target?.x ?? 0;
       const y = target?.y ?? 0;
@@ -375,8 +441,9 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
       camera.bottom = -radius;
       camera.near = .001;
       camera.far = 10;
-      camera.position.set(x, y + (active === body ? 0 : radius * .38), 3);
-      camera.lookAt(x, y, 0);
+      const z = target?.z ?? 0;
+      camera.position.set(x, y + radius * tilt, z + 3);
+      camera.lookAt(x, y, z);
       camera.updateProjectionMatrix();
     }
 
@@ -384,6 +451,7 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
       if (active) scene.remove(active);
       active = group;
       active.rotation.y = rotation;
+      active.visible = true;
       scene.add(active);
       renderer.domElement.setAttribute("aria-label", name ? "Rotating " + name + " reference anatomy" : "Full-body reference anatomy");
       stage.setAttribute("data-ready", "");
@@ -405,7 +473,7 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
       const token = ++selection;
       const key = selectedKey;
       const full = key === "body";
-      zoom = undefined;
+      clearZoom();
       spin.hidden = true;
       status.hidden = false;
       status.textContent = full ? "Loading full-body anatomy…" : "Loading " + organs[key][0].toLowerCase() + "…";
@@ -426,6 +494,10 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
         const name = full ? undefined : organs[key][0].toLowerCase();
         if (!full && !reduce.matches && body.userData.size) {
           present(body, undefined, 0);
+          group.position.copy(group.userData.origin).sub(body.userData.origin);
+          group.rotation.y = 0;
+          group.visible = false;
+          scene.add(group);
           zoom = { organ: group, name };
           renderer.domElement.setAttribute("aria-label", "Zooming into " + name + " on the full-body reference anatomy");
           requestFrame();
@@ -442,7 +514,7 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
     reduce.addEventListener("change", () => {
       if (zoom && reduce.matches) {
         const { organ, name } = zoom;
-        zoom = undefined;
+        clearZoom();
         present(organ, name, 0);
       } else {
         setPlaying(active && active !== body && !reduce.matches);

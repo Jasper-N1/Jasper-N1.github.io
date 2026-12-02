@@ -1754,7 +1754,7 @@ const L = LABS.map(([name, unit, lo, hi, group, pts]) => {
 });
 const byName = n => L.find(x => x.name === n);
 
-import("./examples-studio/organ-explorer.js?v=branded-picker")
+import("./examples-studio/organ-explorer.js?v=organ-fade")
   .then(({ mountOrganExplorer }) => mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }))
   .catch(error => {
     $("organ-stage").querySelector(".model-status").textContent = "The organ explorer could not load.";
