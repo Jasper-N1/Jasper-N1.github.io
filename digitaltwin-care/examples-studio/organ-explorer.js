@@ -22,7 +22,11 @@ const organs = [
   ["Skin", ["FJ2810"], [], "The record contains no skin examination or biopsy results. There is no direct skin finding to summarize."]
 ];
 export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
-  const select = document.querySelector("#organ-select");
+  const trigger = document.querySelector("#organ-trigger");
+  const options = document.querySelector("#organ-options");
+  const dropdown = trigger.parentElement;
+  let selectedKey = "body";
+  let updateModel = () => {};
   const stage = document.querySelector("#organ-stage");
   const status = stage.querySelector(".model-status");
   const spin = stage.querySelector(".model-spin");
@@ -30,12 +34,68 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
   const readings = document.querySelector("#organ-readings");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 
-  for (const [index, [name]] of organs.entries()) select.add(new Option(name, String(index)));
-  select.addEventListener("change", showReadings);
+  const choices = [["body", "Full body"], ...organs.map(([name], index) => [String(index), name])];
+  const buttons = choices.map(([key, name]) => {
+    const button = H("button", {type:"button", class:"organ-option", "aria-pressed":String(key === selectedKey)}, name);
+    button.onclick = () => {
+      closeOptions(true);
+      if (key === selectedKey) return;
+      options.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
+      button.setAttribute("aria-pressed", "true");
+      selectedKey = key;
+      trigger.textContent = name;
+      showReadings();
+      updateModel();
+    };
+    options.append(button);
+    return button;
+  });
+
+  function closeOptions(restoreFocus = false) {
+    options.hidden = true;
+    trigger.setAttribute("aria-expanded", "false");
+    if (restoreFocus) trigger.focus();
+  }
+
+  function openOptions() {
+    const rect = trigger.getBoundingClientRect();
+    const below = innerHeight - rect.bottom - 14;
+    const above = rect.top - 14;
+    const openAbove = below < 240 && above > below;
+    options.toggleAttribute("data-above", openAbove);
+    options.style.setProperty("--organ-menu-space", Math.max(80, openAbove ? above : below) + "px");
+    options.hidden = false;
+    trigger.setAttribute("aria-expanded", "true");
+    options.querySelector('[aria-pressed="true"]').focus();
+  }
+
+  trigger.onclick = () => options.hidden ? openOptions() : closeOptions();
+  dropdown.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !options.hidden) {
+      event.preventDefault();
+      closeOptions(true);
+    } else if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
+      event.preventDefault();
+      if (options.hidden) {
+        openOptions();
+        return;
+      }
+      const current = buttons.indexOf(document.activeElement);
+      const next = event.key === "Home" ? 0 : event.key === "End" ? buttons.length - 1
+        : Math.max(0, Math.min(buttons.length - 1, current + (event.key === "ArrowDown" ? 1 : -1)));
+      buttons[next].focus();
+    }
+  });
+  dropdown.addEventListener("focusout", event => {
+    if (!dropdown.contains(event.relatedTarget)) closeOptions();
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!dropdown.contains(event.target) && !options.hidden) closeOptions();
+  });
   showReadings();
 
   function showReadings() {
-    const organ = organs[select.value];
+    const organ = organs[selectedKey];
     stage.toggleAttribute("data-organ", Boolean(organ));
     const [name, , markers, note] = organ ?? ["Full body", [], [], "Select an organ to view it in isolation and see the related entries in Jasper’s record."];
     const list = H("dl");
@@ -228,7 +288,7 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
             body.add(mesh(items, buffer, colors[system]));
           }
           done++;
-          if (select.value === "body") status.textContent = "Loading full-body anatomy… " + Math.round(done / atlas.chunks.length * 100) + "%";
+          if (selectedKey === "body") status.textContent = "Loading full-body anatomy… " + Math.round(done / atlas.chunks.length * 100) + "%";
         }
       }));
       center(body);
@@ -343,7 +403,7 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
     let bodyJob;
     async function showModel() {
       const token = ++selection;
-      const key = select.value;
+      const key = selectedKey;
       const full = key === "body";
       zoom = undefined;
       spin.hidden = true;
@@ -394,7 +454,7 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
       previous = 0;
       requestFrame();
     }).observe(stage);
-    select.addEventListener("change", showModel);
+    updateModel = showModel;
     await showModel();
   }
 

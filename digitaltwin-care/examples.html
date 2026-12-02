@@ -133,8 +133,19 @@ body[data-example="jy"] .examples-cover{display:none}
 .model-spin{position:absolute;bottom:14px;right:14px;padding:6px 10px;border:var(--hair-soft);border-radius:7px;background:var(--paper);color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
 .model-credit{margin:7px 0 0;font-size:11px;color:var(--ink2)}
 .model-card{padding:clamp(12px,1.5vw,18px);border:var(--hair-soft);border-radius:12px;background:var(--paper);min-width:0}
-.model-card label{display:block;font-weight:700;margin-bottom:6px}
-.model-card select{width:100%;padding:8px;border:var(--hair-soft);border-radius:7px;background:var(--paper);color:var(--ink);font:inherit}
+.model-picker-label{display:block;font-weight:700;margin-bottom:6px}
+.organ-dropdown{position:relative}
+.organ-trigger,.organ-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;font:inherit;cursor:pointer}
+.organ-trigger{min-height:44px;padding:8px 13px;border:1px solid var(--action);border-radius:9px;background:var(--paper);color:var(--action);font-weight:700}
+.organ-trigger::after{content:"";width:7px;height:7px;margin-right:2px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.organ-trigger[aria-expanded="true"]::after{transform:translateY(2px) rotate(225deg)}
+.organ-options{position:absolute;z-index:5;inset:calc(100% + 6px) 0 auto;max-height:min(360px,var(--organ-menu-space,50svh));overflow:auto;overscroll-behavior:contain;background:var(--paper);border:var(--hair-soft);border-radius:10px;padding:5px;box-shadow:0 10px 25px rgba(30,42,43,.16)}
+.organ-options[data-above]{inset:auto 0 calc(100% + 6px)}
+.organ-option{min-height:38px;padding:6px 9px;border:0;border-radius:6px;background:transparent;color:var(--ink)}
+.organ-option:hover,.organ-option[aria-pressed="true"]{background:#e6f1f3;color:var(--action)}
+.organ-option[aria-pressed="true"]{font-weight:700}
+.organ-option[aria-pressed="true"]::after{content:"✓"}
+.organ-trigger:focus-visible,.organ-option:focus-visible{outline:2px solid var(--action);outline-offset:-2px}
 .model-card h3{margin:0 0 7px;font-size:27px;line-height:1.1}
 .model-card p{margin:0 0 10px;font-size:13px;color:var(--ink2)}
 .model-card dl{margin:8px 0 0}
@@ -856,8 +867,11 @@ button.report-source{background:none;border:0;padding:0;text-decoration:underlin
     <div class="sechead"><div><h2>Explore Jasper’s <em>twin.</em></h2></div></div>
     <div class="model-layout">
       <div class="model-card model-picker">
-        <label for="organ-select">Choose an organ</label>
-        <select id="organ-select"><option value="body">Full body</option></select>
+        <span class="model-picker-label" id="organ-picker-label">Choose an organ</span>
+        <div class="organ-dropdown">
+          <button class="organ-trigger" id="organ-trigger" type="button" aria-labelledby="organ-picker-label organ-trigger" aria-expanded="false" aria-controls="organ-options">Full body</button>
+          <div class="organ-options" id="organ-options" role="group" aria-labelledby="organ-picker-label" hidden></div>
+        </div>
       </div>
       <div class="model-visual">
         <div class="model-stage" id="organ-stage">
@@ -1740,7 +1754,7 @@ const L = LABS.map(([name, unit, lo, hi, group, pts]) => {
 });
 const byName = n => L.find(x => x.name === n);
 
-import("./examples-studio/organ-explorer.js?v=aligned-twin")
+import("./examples-studio/organ-explorer.js?v=branded-picker")
   .then(({ mountOrganExplorer }) => mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }))
   .catch(error => {
     $("organ-stage").querySelector(".model-status").textContent = "The organ explorer could not load.";
