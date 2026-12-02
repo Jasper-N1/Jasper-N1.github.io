@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maya’s carpal tunnel case · digitaltwin.care</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,600&amp;display=swap">
+<style>
+:root{color-scheme:dark;--bg:#09090b;--paper:#17171c;--ink:#f2f1ed;--muted:#c3c1c8;--blue:#82d8f8;--line:#34353d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",sans-serif}
+main{width:min(990px,calc(100% - 32px));margin:auto;padding:24px 0 60px}
+a{color:var(--blue)}
+h1,h2,h3{font-family:Newsreader,serif;line-height:1.08}
+h1{font-size:clamp(38px,6vw,65px);margin:5px 0 10px}
+h2{font-size:30px;margin:0 0 8px}
+h3{font-size:23px;margin:0 0 7px}
+.kicker,.label{font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.intro{max-width:65ch;margin-bottom:22px;color:var(--muted)}
+.study{position:relative;background:#090509;border-radius:9px;overflow:hidden;width:min(100%,640px,max(285px,calc((100svh - 100px) * .747)));margin-inline:auto;padding-bottom:63px}
+.stage-heading{position:absolute;z-index:1;inset:0 12px auto;pointer-events:none}
+.stage-heading{color:#fafaf7}
+.stage-heading .kicker,.stage-heading .intro{color:#f2f2e8}
+.stage-heading h1{font-size:clamp(26px,3.5vw,45px)}
+.stage-heading p{margin:3px 0}
+.hand{position:relative;overflow:hidden;width:100%;margin:0;background:#090509}
+.hand video{display:block;width:100%;aspect-ratio:1036/1386;object-fit:contain}
+.hand .markers{position:absolute;inset:0;pointer-events:none}
+.hand .markers span{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:13px;height:13px;border:2px solid #fff;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px #3a9ec080}
+.hand .markers span[data-tissue="tendon"]{background:#466c8c}
+.hand .markers span[data-tissue="muscle"]{background:#ad655b}
+.hand .markers span[data-tissue="roof"]{background:#267967}
+.inspector,.visit{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:15px}
+.inspector p{margin:7px 0}
+.tabs,.playback{display:flex;flex-wrap:wrap;gap:6px}
+button{padding:5px 9px;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);font:600 13px "DM Sans",sans-serif;cursor:pointer}
+button[aria-pressed="true"],#play{background:var(--blue);border-color:var(--blue);color:#09151c}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#explanation{position:absolute;z-index:2;top:56%;left:12px;width:min(34%,215px);padding:9px 10px;background:#17171ceb;backdrop-filter:blur(10px)}
+#explanation h2{font-size:clamp(15px,2.1vw,23px)}
+#explanation p{font-size:clamp(10px,1.35vw,13px);line-height:1.35}
+#explanation .label{font-size:10px;margin-top:0}
+.hand-controls{position:absolute;z-index:2;bottom:0;inset-inline:12px;padding:7px 9px;background:#17171ceb;border:1px solid var(--line);border-radius:9px}
+.playback{align-items:center;flex-wrap:nowrap;margin-top:6px}
+.playback input{width:100%;min-width:0;accent-color:var(--blue)}
+.playback output{min-width:4ch;font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted)}
+.caption{font-size:12px;color:var(--muted)}
+.history{margin-top:26px}
+.visits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.visit p{margin:0;color:var(--muted)}
+.clinical{max-width:72ch;margin-top:28px}
+@media(max-width:690px){.visits{grid-template-columns:1fr}.study{padding-top:38px}.stage-heading{inset-inline:4px}#explanation{left:4px;width:37%;top:52%;padding:6px}.hand-controls{inset-inline:4px}.tabs button{font-size:11px;padding:4px 6px}}
+</style>
+</head>
+<body>
+<main>
+  <section class="study" aria-label="Interactive hand study">
+    <div class="stage-heading">
+      <p class="kicker">Fictional patient · Maya, 42</p>
+      <h1>Why does Maya’s hand go numb at night?</h1>
+      <p class="intro">Tingling wakes Maya in her right thumb, index and middle fingers.</p>
+    </div>
+    <figure class="hand">
+      <video id="hand-video" src="https://nyxera-anatomy.vercel.app/fist.mp4" poster="https://nyxera-anatomy.vercel.app/fist-poster.webp" preload="metadata" muted playsinline loop aria-label="Illustrative hand opening and closing"></video>
+      <div class="markers" id="hand-markers" aria-hidden="true" hidden></div>
+    </figure>
+    <div class="inspector" id="explanation" aria-live="polite">
+      <p class="label">Hand in motion</p>
+      <h2>From wrist to fingers</h2>
+      <p>Watch the hand open and close. The wrist connects the tendons that bend the fingers and the nerves that carry sensation. Maya’s symptoms start with pressure on a nerve at the wrist.</p>
+    </div>
+    <div class="hand-controls">
+      <div class="tabs" role="group" aria-label="Select a hand study">
+        <button type="button" data-view="overview" aria-pressed="true">Overview</button>
+        <button type="button" data-view="tendons" aria-pressed="false">Tendons</button>
+        <button type="button" data-view="tunnel" aria-pressed="false">Carpal tunnel</button>
+        <button type="button" data-view="fingers" aria-pressed="false">Fingers</button>
+        <button type="button" data-view="palm" aria-pressed="false">Palm</button>
+        <button type="button" data-view="tissue" aria-pressed="false">Tissue map</button>
+      </div>
+      <div class="playback">
+        <button type="button" id="play" disabled>Play</button>
+        <input id="scrub" type="range" min="0" max="10" step=".04" value="0" aria-label="Scrub hand movement" disabled>
+        <output id="clip-time" for="scrub">0.0 s</output>
+      </div>
+    </div>
+  </section>
+  <p class="caption">The hand clip illustrates movement. The highlighted locations are approximate. <a href="https://nyxera-anatomy.vercel.app/fist">Original hand study by Nyxera</a></p>
+  <p id="video-error" class="caption" hidden>The hand clip is unavailable. <a href="https://nyxera-anatomy.vercel.app/fist">Open the original study</a>.</p>
+
+  <section class="history" aria-labelledby="history-title">
+    <h2 id="history-title">Maya’s fictional record</h2>
+    <div class="visits">
+      <article class="visit"><h3>Week 1 · Symptoms start</h3><p>Intermittent right thumb, index and middle finger tingling wakes her. The little finger feels normal.</p></article>
+      <article class="visit"><h3>Week 4 · Clinician assessment</h3><p>The wrist compression exam reproduces the familiar tingling. She reports no persistent numbness or loss of thumb strength. The clinician’s working diagnosis is carpal tunnel syndrome.</p></article>
+      <article class="visit"><h3>Week 8 · Review</h3><p>After trying a neutral wrist splint at night, she reports fewer awakenings. Digit sensation, thumb strength and daily function remain part of follow-up.</p></article>
+    </div>
+  </section>
+  <section class="clinical" aria-labelledby="assessment-title">
+    <h2 id="assessment-title">What makes the diagnosis plausible?</h2>
+    <p>The affected fingers match part of the median nerve’s sensory territory. Nighttime symptoms and reproducing the same tingling during the wrist exam add evidence. A clinician evaluates the pattern together with examination findings. If the pattern is unclear or another nerve problem is possible, they may use additional testing. This example has no nerve conduction result. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11928260/">AAOS/ASSH clinical practice guideline</a></p>
+  </section>
+</main>
+<script type="module">
+const video = document.querySelector('#hand-video');
+const play = document.querySelector('#play');
+const scrub = document.querySelector('#scrub');
+const time = document.querySelector('#clip-time');
+const markers = document.querySelector('#hand-markers');
+const panel = document.querySelector('#explanation');
+const buttons = [...document.querySelectorAll('[data-view][aria-pressed]')];
+const chapters = {
+  overview: ['Hand in motion', 'From wrist to fingers', 'Watch the hand open and close. The wrist connects the tendons that bend the fingers and the nerves that carry sensation. Maya’s symptoms start with pressure on a nerve at the wrist.', []],
+  tendons: ['Finger movement', 'Tendons transmit the pull', 'Tendons carry the pull from the forearm into the fingers so they can bend. Nine flexor tendons share the carpal tunnel with the median nerve.', [[50, 65, 'tendon'], [51, 75, 'tendon']]],
+  tunnel: ['At the wrist', 'A narrow space for the median nerve', 'Carpal bones form the floor and sides. The flexor retinaculum forms the roof. Pressure in this narrow space can irritate the median nerve and cause Maya’s nighttime tingling.', [[51, 80, 'roof']]],
+  fingers: ['Maya’s symptoms', 'Thumb, index and middle fingers', 'These are the fingers where Maya feels tingling. Carpal tunnel symptoms can also affect the thumb-side half of the ring finger. Maya’s little finger feels normal.', [[68, 46], [57, 29], [49, 26]]],
+  palm: ['In the palm', 'The muscles near the thumb help pinch', 'The median nerve also supplies muscles at the base of the thumb that help it oppose the fingers. Maya reported no loss of thumb strength.', [[61, 66, 'muscle']]],
+  tissue: ['Illustrative landmarks', 'Three tissues at a glance', 'Blue marks the tendon region, rose marks muscle near the thumb, and green marks the band over the wrist. The markers indicate approximate locations on the specimen.', [[50, 65, 'tendon'], [61, 66, 'muscle'], [51, 80, 'roof']]],
+};
+let active = 'overview';
+
+function syncMarkers() {
+  markers.hidden = active === 'overview' || !video.paused || Math.abs(video.currentTime - 1) > 0.08;
+}
+
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+    active = button.dataset.view;
+    const [label, title, copy, points] = chapters[active];
+    for (const [index, text] of [label, title, copy].entries()) panel.children[index].textContent = text;
+    markers.replaceChildren(...points.map(([x, y, tissue]) => {
+      const marker = document.createElement('span');
+      marker.style.setProperty('--x', x + '%');
+      marker.style.setProperty('--y', y + '%');
+      if (tissue) marker.dataset.tissue = tissue;
+      return marker;
+    }));
+    if (points.length && video.readyState >= 1) {
+      video.pause();
+      video.currentTime = 1;
+    }
+    syncMarkers();
+  });
+}
+function enablePlayback() {
+  scrub.max = String(video.duration);
+  scrub.disabled = false;
+  play.disabled = false;
+}
+video.addEventListener('loadedmetadata', enablePlayback);
+if (video.readyState >= 1) enablePlayback();
+video.addEventListener('timeupdate', () => {
+  scrub.value = String(video.currentTime);
+  time.textContent = video.currentTime.toFixed(1) + ' s';
+});
+video.addEventListener('seeked', syncMarkers);
+video.addEventListener('play', () => { play.textContent = 'Pause'; syncMarkers(); });
+video.addEventListener('pause', () => { play.textContent = 'Play'; syncMarkers(); });
+video.addEventListener('error', () => { document.querySelector('#video-error').hidden = false; });
+play.addEventListener('click', () => {
+  if (video.paused) video.play().catch(() => {});
+  else video.pause();
+});
+scrub.addEventListener('input', () => {
+  video.pause();
+  video.currentTime = Number(scrub.value);
+});
+</script>
+</body>
+</html>

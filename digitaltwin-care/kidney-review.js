@@ -100,7 +100,7 @@ const clipTimes = [0, 2.35, 3.85];
 const formatDate = new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'});
 const activityList = document.querySelector('.activity-list');
 const activity = [
-  ['2025-05-22', 'Lab draw', ['Creatinine 113.6 µmol/L', 'eGFR 70', 'Urate 520 µmol/L', 'Urine protein trace'], 'Creatinine and urate were above range before the first creatine entry in the available log.'],
+  ['2025-05-22', 'Lab draw', [['Creatinine 113.6 µmol/L', 'High'], 'eGFR 70', ['Urate 520 µmol/L', 'High'], ['Urine protein trace', 'Flagged'], ['Urine bilirubin +', 'Flagged'], ['Urine urobilinogen +', 'Flagged']], 'Creatinine and urate were above range before the first creatine entry in the available log.'],
   ['2026-05-11', 'Lab draw', ['Creatinine 99.2 µmol/L', 'eGFR 82', 'Urate 328 µmol/L', 'Urine protein negative'], 'Creatinine and urate returned to their lab ranges.'],
   ['2026-08-31', 'Creatine started', ['~3 g/day'], 'First creatine entry. Vitamin D3 1,000 IU/day and magnesium bisglycinate 250 mg/day were also logged from this date.'],
   ['2026-09-01', 'Weight baseline', ['88.1 kg'], 'First weight in the available September log.'],
@@ -108,44 +108,73 @@ const activity = [
   ['2026-10-10', 'Creatine paused', [], 'The first logged period ended. No lab draw was recorded during the gap.'],
   ['2026-10-17', 'Creatine resumed', ['~3 g/day'], 'Restarted 32 days before the November draw.'],
   ['2026-11-01', 'Vitamin D3 dose increased', ['1,000 → 2,000 IU/day'], 'Relevant supplement context for the blood calcium readings.'],
-  ['2026-11-18', 'Lab draw', ['Creatinine 119.4 µmol/L', 'eGFR 66', 'Urate 541 µmol/L', 'Urine protein trace', 'Urine ketones +++', 'Weight 82.0 kg'], 'Compared with May, creatinine rose 20.2 µmol/L and calculated eGFR fell 16. Fasting glucose was 3.77 mmol/L.'],
+  ['2026-11-18', 'Lab draw', [['Creatinine 119.4 µmol/L', 'High'], 'eGFR 66', ['Urate 541 µmol/L', 'High'], ['Fasting glucose 3.77 mmol/L', 'Low'], ['Urine protein trace', 'Flagged'], ['Urine ketones +++', 'Flagged'], 'Weight 82.0 kg'], 'Compared with May, creatinine rose 20.2 µmol/L and calculated eGFR fell 16.'],
 ];
 let latestActivity = -1;
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function activityRow([date, label, metrics, update]) {
+  const item = document.createElement('li');
+  const button = document.createElement('button');
+  button.type = 'button';
+  const time = document.createElement('time');
+  time.dateTime = date;
+  time.textContent = formatDate.format(Date.parse(date));
+  const title = document.createElement('strong');
+  title.textContent = label;
+  const header = document.createElement('span');
+  header.className = 'activity-event-header';
+  header.append(title, time);
+  const values = document.createElement('span');
+  values.className = 'activity-metrics';
+  for (const metric of metrics) {
+    const value = document.createElement('span');
+    const [reading, flag] = Array.isArray(metric) ? metric : [metric];
+    value.textContent = reading;
+    if (flag) {
+      value.classList.add('activity-flag');
+      const status = document.createElement('b');
+      status.className = 'activity-status';
+      status.textContent = flag;
+      value.append(' ', status);
+    }
+    values.append(value);
+  }
+  const copy = document.createElement('span');
+  copy.className = 'activity-context';
+  copy.textContent = update;
+  button.append(header);
+  if (metrics.length) button.append(values);
+  button.append(copy);
+  button.addEventListener('click', () => scrubToPosition(datePosition(date)));
+  item.append(button);
+  return item;
+}
 
 function renderActivity(position) {
   const index = activity.findLastIndex(([date]) => datePosition(date) <= position + 0.0001);
   if (index === latestActivity) return;
-  latestActivity = index;
-  const rows = activity.slice(0, index + 1).reverse().map(([date, label, metrics, update]) => {
-    const item = document.createElement('li');
-    const button = document.createElement('button');
-    button.type = 'button';
-    const time = document.createElement('time');
-    time.dateTime = date;
-    time.textContent = formatDate.format(Date.parse(date));
-    const title = document.createElement('strong');
-    title.textContent = label;
-    const header = document.createElement('span');
-    header.className = 'activity-event-header';
-    header.append(title, time);
-    const values = document.createElement('span');
-    values.className = 'activity-metrics';
-    for (const metric of metrics) {
-      const value = document.createElement('span');
-      value.textContent = metric;
-      values.append(value);
+  if (index < latestActivity) {
+    for (let i = latestActivity; i > index; i--) activityList.firstElementChild.remove();
+  } else {
+    const animate = !reducedMotion.matches && activityList.scrollTop < 8;
+    const previous = animate
+      ? [...activityList.children].map(row => [row, row.getBoundingClientRect().top])
+      : [];
+    const arriving = activity.slice(latestActivity + 1, index + 1).reverse().map(activityRow);
+    activityList.prepend(...arriving);
+    if (animate) {
+      for (const [row, top] of previous) {
+        const offset = top - row.getBoundingClientRect().top;
+        if (offset) row.animate([{transform:`translateY(${offset}px)`}, {transform:'none'}], {duration:280,easing:'ease-out'});
+      }
+      for (const row of arriving) {
+        row.animate([{opacity:0,transform:'translate(18px,-8px)'}, {opacity:1,transform:'none'}], {duration:320,easing:'ease-out'});
+      }
     }
-    const copy = document.createElement('span');
-    copy.className = 'activity-context';
-    copy.textContent = update;
-    button.append(header);
-    if (metrics.length) button.append(values);
-    button.append(copy);
-    button.addEventListener('click', () => scrubToPosition(datePosition(date)));
-    item.append(button);
-    return item;
-  });
-  activityList.replaceChildren(...rows);
+  }
+  latestActivity = index;
   activityList.scrollTop = 0;
 }
 

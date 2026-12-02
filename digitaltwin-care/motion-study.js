@@ -341,6 +341,9 @@ class MotionStudy extends HTMLElement {
       const response = await fetch(manifest);
       if (!response.ok) throw new Error('Motion study unavailable');
       const study = await response.json();
+      for (const asset of ['video', 'poster']) {
+        if (this.hasAttribute(asset)) study[asset] = this.getAttribute(asset);
+      }
       const scope = this.attachShadow({mode:'open'});
       scope.innerHTML = template;
       mount(scope, study, manifest);
