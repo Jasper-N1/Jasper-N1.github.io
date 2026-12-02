@@ -71,7 +71,12 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
 
   trigger.onclick = () => options.hidden ? openOptions() : closeOptions();
   dropdown.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !options.hidden) {
+    if (event.key === "Tab" && !options.hidden) {
+      // Let the browser move focus before dismissing on keyboard exit.
+      setTimeout(() => {
+        if (!dropdown.contains(document.activeElement)) closeOptions();
+      }, 0);
+    } else if (event.key === "Escape" && !options.hidden) {
       event.preventDefault();
       closeOptions(true);
     } else if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
@@ -85,11 +90,6 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
         : Math.max(0, Math.min(buttons.length - 1, current + (event.key === "ArrowDown" ? 1 : -1)));
       buttons[next].focus();
     }
-  });
-  dropdown.addEventListener("focusout", event => {
-    // Safari can blur the focused option before dispatching a click on another button.
-    // Pointer dismissal is handled independently, so an unknown focus destination can wait.
-    if (event.relatedTarget && !dropdown.contains(event.relatedTarget)) closeOptions();
   });
   document.addEventListener("pointerdown", event => {
     if (!dropdown.contains(event.target) && !options.hidden) closeOptions();
