@@ -129,6 +129,7 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
     let active;
     let playing = false;
     let selection = 0;
+    let zoom;
 
     function chunk(index) {
       if (!batches.has(index)) {
@@ -178,6 +179,7 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
       const origin = box.getCenter(new THREE.Vector3());
       for (const child of group.children) child.position.sub(origin);
       group.userData.size = box.getSize(new THREE.Vector3());
+      group.userData.origin = origin;
     }
 
     async function loadBody() {
@@ -221,10 +223,24 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
     function draw(stamp) {
       frame = 0;
       if (!active || !visible) return;
-      if (playing && previous) active.rotation.y += Math.min(stamp - previous, 50) * .00046;
+      if (zoom) {
+        zoom.started ??= stamp;
+        const progress = Math.min((stamp - zoom.started) / 900, 1);
+        const eased = progress * progress * (3 - 2 * progress);
+        const target = zoom.organ.userData.origin.clone().sub(body.userData.origin).multiplyScalar(eased);
+        const radius = THREE.MathUtils.lerp(radiusFor(body), radiusFor(zoom.organ), eased);
+        frameCamera(radius, target);
+        if (progress === 1) {
+          const { organ, name } = zoom;
+          zoom = undefined;
+          present(organ, name, 0);
+        }
+      } else if (playing && previous) {
+        active.rotation.y += Math.min(stamp - previous, 50) * .00046;
+      }
       renderer.render(scene, camera);
       previous = stamp;
-      if (playing) requestFrame();
+      if (playing || zoom) requestFrame();
     }
 
     function requestFrame() {
@@ -238,22 +254,47 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
       renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
       renderer.setSize(width, height, false);
       if (!active) return;
-      const size = active.userData.size;
-      const aspect = width / height;
-      const full = active === body;
-      const scale = full ? 1.1 : 1.28;
-      const radius = Math.max(size.y, (full ? size.x : Math.hypot(size.x, size.z)) / aspect) * scale / 2;
+      const radius = radiusFor(active);
+      if (!zoom) frameCamera(radius);
+      if (active === body) {
+        overlay.style.paddingBlock = Math.max(0, (height - active.userData.size.y / (2 * radius) * height) / 2) + "px";
+      }
+      requestFrame();
+    }
+
+    function radiusFor(group) {
+      const size = group.userData.size;
+      const aspect = stage.clientWidth / stage.clientHeight;
+      const full = group === body;
+      return Math.max(size.y, (full ? size.x : Math.hypot(size.x, size.z)) / aspect) * (full ? 1.1 : 1.28) / 2;
+    }
+
+    function frameCamera(radius, target) {
+      const aspect = stage.clientWidth / stage.clientHeight;
+      const x = target?.x ?? 0;
+      const y = target?.y ?? 0;
       camera.left = -radius * aspect;
       camera.right = radius * aspect;
       camera.top = radius;
       camera.bottom = -radius;
       camera.near = .001;
       camera.far = 10;
-      camera.position.set(0, full ? 0 : radius * .38, 3);
-      camera.lookAt(0, 0, 0);
+      camera.position.set(x, y + (active === body ? 0 : radius * .38), 3);
+      camera.lookAt(x, y, 0);
       camera.updateProjectionMatrix();
-      overlay.style.paddingBlock = Math.max(0, (height - size.y / (2 * radius) * height) / 2) + "px";
-      requestFrame();
+    }
+
+    function present(group, name, rotation) {
+      if (active) scene.remove(active);
+      active = group;
+      active.rotation.y = rotation;
+      scene.add(active);
+      renderer.domElement.setAttribute("aria-label", name ? "Rotating " + name + " reference anatomy" : "Full-body reference anatomy");
+      stage.setAttribute("data-ready", "");
+      status.hidden = true;
+      spin.hidden = !name;
+      setPlaying(Boolean(name) && !reduce.matches);
+      resize();
     }
 
     function setPlaying(value) {
@@ -268,32 +309,33 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
       const token = ++selection;
       const key = select.value;
       const full = key === "body";
-      stage.removeAttribute("data-ready");
+      zoom = undefined;
       spin.hidden = true;
       status.hidden = false;
       status.textContent = full ? "Loading full-body anatomy…" : "Loading " + organs[key][0].toLowerCase() + "…";
       setPlaying(false);
       try {
-        if (full) {
+        if (full || !reduce.matches) {
           bodyJob ??= loadBody().catch(error => {
             bodyJob = undefined;
             throw error;
           });
-          await bodyJob;
-        } else if (!groups.has(key)) {
-          groups.set(key, await loadOrgan(key));
         }
+        const organJob = full || groups.has(key) ? Promise.resolve() : loadOrgan(key).then(group => groups.set(key, group));
+        // An isolated organ can still open if an unrelated full-body chunk fails.
+        const overview = full ? bodyJob : bodyJob?.catch(error => console.error(error));
+        await Promise.all([organJob, overview]);
         if (token !== selection) return;
-        if (active) scene.remove(active);
-        active = groups.get(key);
-        active.rotation.y = full ? 0 : .38;
-        scene.add(active);
-        renderer.domElement.setAttribute("aria-label", full ? "Full-body reference anatomy" : "Rotating " + organs[key][0].toLowerCase() + " reference anatomy");
-        stage.setAttribute("data-ready", "");
-        status.hidden = true;
-        spin.hidden = full;
-        setPlaying(!full && !reduce.matches);
-        resize();
+        const group = groups.get(key);
+        const name = full ? undefined : organs[key][0].toLowerCase();
+        if (!full && !reduce.matches && body.userData.size) {
+          present(body, undefined, 0);
+          zoom = { organ: group, name };
+          renderer.domElement.setAttribute("aria-label", "Zooming into " + name + " on the full-body reference anatomy");
+          requestFrame();
+        } else {
+          present(group, name, full ? 0 : .38);
+        }
       } catch (error) {
         if (token === selection) status.textContent = "The anatomy could not load. Choose another view to continue.";
         console.error(error);
@@ -301,7 +343,15 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
     }
 
     spin.onclick = () => setPlaying(!playing);
-    reduce.addEventListener("change", () => setPlaying(active && active !== body && !reduce.matches));
+    reduce.addEventListener("change", () => {
+      if (zoom && reduce.matches) {
+        const { organ, name } = zoom;
+        zoom = undefined;
+        present(organ, name, 0);
+      } else {
+        setPlaying(active && active !== body && !reduce.matches);
+      }
+    });
     new ResizeObserver(resize).observe(stage);
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
