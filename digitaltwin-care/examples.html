@@ -125,13 +125,13 @@ body:is([data-timeline-workspace],[data-anatomy-workspace]) :is(.jasper-tools > 
 body[data-anatomy-workspace] .example-tools-panel{max-height:none;overflow:visible}
 .anatomy-rail .organ-options,.anatomy-rail .organ-options[data-above]{position:relative;inset:auto;margin-top:6px;max-height:min(55dvh,420px)}
 .model-results,.model-summary{padding:14px;border:var(--hair-soft);border-radius:8px;background:var(--paper)}
-.model-evidence{grid-column:2;grid-row:1/3;min-width:0;min-height:0;overflow:auto;align-self:stretch}
+.model-evidence{grid-column:2;grid-row:1;min-width:0;min-height:0;overflow:auto;align-self:stretch}
 .model-evidence h3{margin:0 0 7px;font-size:23px;line-height:1.1}
 .model-evidence p{margin:0 0 10px;font-size:13px;color:var(--ink2)}
 .model-evidence dl{margin:8px 0 0}
 .examples-main>#model{padding:12px 0;overflow:hidden}
-#model>.anatomy-canvas{width:100%;max-width:none;height:100%;padding-inline:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,26%);grid-template-rows:minmax(0,1fr) auto;gap:0 14px}
-@media(max-width:760px){.examples-main>#model{overflow:auto}#model>.anatomy-canvas{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:60dvh auto auto}.model-evidence{grid-column:1;grid-row:3;margin-top:12px}}
+#model>.anatomy-canvas{width:100%;max-width:none;height:100%;padding-inline:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,26%);grid-template-rows:minmax(0,1fr);gap:0 14px}
+@media(max-width:760px){.examples-main>#model{overflow:auto}#model>.anatomy-canvas{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:60dvh auto}.model-evidence{grid-column:1;grid-row:2;margin-top:12px}}
 .model-stage{position:relative;display:grid;place-items:center;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#eff6f5,#dfeff2)}
 .model-stage canvas,.model-placeholder{position:absolute;inset:0;width:100%;height:100%;display:block}
 .model-placeholder{pointer-events:none;object-fit:contain;padding:34px;box-sizing:border-box;opacity:.58}
@@ -139,7 +139,9 @@ body[data-anatomy-workspace] .example-tools-panel{max-height:none;overflow:visib
 .model-stage:not([data-ready]) canvas{visibility:hidden}
 .model-status{position:absolute;bottom:14px;margin:0 12px;padding:5px 10px;border-radius:6px;background:var(--paper);color:var(--ink2);font-size:12px;text-align:center}
 .model-spin{position:absolute;bottom:14px;right:14px;padding:6px 10px;border:var(--hair-soft);border-radius:7px;background:var(--paper);color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
-.model-credit{margin:7px 0 0;font-size:11px;color:var(--ink2)}
+.model-credit{margin:12px 0 0;font-size:11px;color:var(--ink2)}
+.model-credit summary{cursor:pointer}
+.model-credit a{display:inline-block;margin-top:5px}
 .model-card{padding:clamp(12px,1.5vw,18px);border:var(--hair-soft);border-radius:12px;background:var(--paper);min-width:0}
 .model-picker-label{display:block;font-weight:700;margin-bottom:6px}
 .organ-dropdown{position:relative}
@@ -933,6 +935,10 @@ body>.page-note,body>.endcta,body>footer{display:none}
           <div class="organ-options" id="organ-options" role="group" aria-labelledby="organ-picker-label" hidden></div>
         </div>
       </div>
+      <details class="model-credit">
+        <summary>Model credits</summary>
+        <a href="https://jasper-n1.github.io/n1website-pages/heartbeat/models/ATTRIBUTION.md">BodyParts3D, © DBCLS · CC BY 4.0</a>
+      </details>
     </div>
     <div class="goal-rail" id="goal-rail" role="group" aria-labelledby="goal-rail-title">
       <h2 id="goal-rail-title">Goals</h2>
@@ -1030,7 +1036,6 @@ body>.page-note,body>.endcta,body>footer{display:none}
       <p class="model-status" role="status">Loading reference anatomy…</p>
       <button class="model-spin" type="button" hidden>Pause rotation</button>
     </div>
-    <p class="model-credit">Reference anatomy · <a href="https://jasper-n1.github.io/n1website-pages/heartbeat/models/ATTRIBUTION.md">BodyParts3D, © DBCLS · CC BY 4.0</a></p>
     <aside class="model-evidence" aria-label="Jasper’s organ data">
       <div class="model-results" id="organ-readings" aria-live="polite"></div>
       <div class="model-summary" id="organ-summary" aria-live="polite"></div>
