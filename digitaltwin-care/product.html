@@ -234,7 +234,7 @@ h1 em { color: var(--product-accent); font-style: normal; }
 
 .product-structure .explorer-grid { --feature-top: clamp(42px, 5vw, 72px); }
 .product-structure .feature-menu { padding-top: calc(var(--feature-top) - .42rem); }
-.product-structure .feature-menu a { position: relative; border-left: 0; padding-left: clamp(22px, 4vw, 58px); }
+.product-structure .feature-menu a { position: relative; border-left: 0; font-size: clamp(1rem, 1.3vw, 1.2rem); padding-left: clamp(22px, 4vw, 58px); }
 .product-structure .feature-menu a[aria-current] { background: transparent; color: var(--ink); }
 .product-structure .feature-menu a[aria-current]::before { content: ""; position: absolute; inset: 50% auto auto 0; width: 2px; height: 27px; background: var(--blue); transform: translateY(-50%); }
 .product-structure .feature-copy { min-height: clamp(175px, 16vw, 230px); padding-top: var(--feature-top); }
@@ -344,6 +344,32 @@ h1 em { color: var(--product-accent); font-style: normal; }
 #meals .focus-detail { min-height: 0; }
 #meals .focus-detail-visual { align-content: start; }
 #chat-data .connect-example-photo { object-fit: contain; background: #fff; }
+.correlation-preview { display: block; width: min(100%, 340px); height: auto; border-radius: 5px; }
+.chat-example-thread { padding: clamp(16px, 4.5vw, 62px); max-width: 790px; margin: auto; color: var(--ink); }
+.chat-example-question { width: fit-content; max-width: min(100%, 56ch); margin: 0 0 1.6rem auto; background: #e7f0f2; padding: .8rem 1rem; border-radius: 14px 14px 3px 14px; }
+.chat-example-answer { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .7rem; }
+.chat-example-brand { font-weight: 700; color: var(--product-accent); }
+.chat-example-answer h4 { margin: 0 0 .55rem; font: 700 clamp(1.05rem,1.75vw,1.35rem)/1.25 var(--sans); }
+.chat-example-answer p, .chat-example-answer dd { margin: 0; color: var(--product-muted); font-size: .95rem; }
+.chat-example-answer dl { margin: .65rem 0; }
+.chat-example-answer dl > div { padding: .55rem 0; border-bottom: 1px solid var(--product-line); }
+.chat-example-answer dt { font-size: .9rem; font-weight: 700; }
+.chat-example-answer a { display: inline-block; margin-top: .8rem; color: var(--product-accent); font-size: .87rem; }
+.variant-preview { margin: 0; }
+.variant-preview figcaption { display: flex; align-items: center; gap: .6rem; }
+.variant-preview figcaption strong { font-size: 1.35rem; }
+.variant-preview figcaption span { padding: .12rem .4rem; border-radius: 4px; background: #e2eef0; color: var(--product-accent); font: 500 .85rem var(--mono); }
+.variant-preview p { margin: .3rem 0 .8rem; }
+.variant-preview img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.imaging-preview-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .52fr); }
+.imaging-screen { align-self: stretch; display: grid; align-content: center; background: #090d10; }
+.imaging-screen video { display: block; width: 100%; height: auto; }
+.imaging-plane-labels { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .25rem; padding: .6rem; color: #d7e5e9; text-align: center; font: 500 .72rem var(--mono); }
+.imaging-preview-detail { padding: clamp(14px, 2.4vw, 28px); }
+.imaging-preview-detail h4 { margin: 0; font-size: 1rem; }
+.imaging-preview-detail p { margin: .35rem 0; color: var(--product-muted); font-size: .87rem; }
+.imaging-preview-detail .focus-choices, .imaging-preview-detail .focus-result { padding-inline: 0; }
+@media (max-width: 950px) { .imaging-preview-layout { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body class="product-structure">
@@ -599,9 +625,9 @@ h1 em { color: var(--product-accent); font-style: normal; }
           </div>
           <div class="focus-detail-row">
               <article class="focus-detail">
-                <h4>Open the health dashboard.</h4>
-                <p>Choose a metric and compare readings across dates in the sample workspace.</p>
-                <div class="focus-detail-visual"><a href="dashboard.html" data-open-workspace-dashboard>Explore the workspace dashboard</a></div>
+                <h4>Review all your data.</h4>
+                <p>Browse your lab results and wearable readings in one place. Pick a marker to see how it changed over time.</p>
+                <div class="focus-detail-visual"><a href="dashboard.html" data-open-workspace-dashboard>Open the sample dashboard</a></div>
               </article>
               <article class="focus-detail" id="model">
                 <h4>Explore by body system.</h4>
@@ -611,26 +637,51 @@ h1 em { color: var(--product-accent); font-style: normal; }
           </div>
           <div class="focus-detail-row">
               <article class="focus-detail" id="genetic-analysis">
-                <h4>Review genetic findings.</h4>
-                <p>Explore variants and see how the example groups trait and medication-response findings.</p>
-                <div class="focus-detail-visual"><img class="focus-photo" src="product-previews/app-genetics.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The live app Genetics view listing imported genetic findings."><a href="examples.html#dna">Open the illustrative genetics example</a></div>
+                <h4>Explore your genetic data.</h4>
+                <p>See what your report says about each variant and what it may mean for your health, including traits and medication response.</p>
+                <div class="focus-detail-visual">
+                  <figure class="variant-preview">
+                    <figcaption><strong>FOXO3</strong><span>GG</span></figcaption>
+                    <p>The uploaded report describes this finding as longevity-associated.</p>
+                    <img src="product-previews/app-genetics-foxo3.webp" width="839" height="275" loading="lazy" decoding="async" alt="Live n1.care demo showing the FOXO3 genotype GG and its original report annotation.">
+                  </figure>
+                  <a href="https://app.n1.care/demo">Explore Genetics in the app demo</a>
+                </div>
               </article>
               <article class="focus-detail" id="correlations">
                 <h4>Explore statistics and correlations.</h4>
                 <p>Compare health signals over time and see which measurements moved together.</p>
-                <div class="focus-detail-visual"><a href="examples.html#corrsec">Open the example correlations</a></div>
+                <div class="focus-detail-visual">
+                  <a href="examples.html#cmx" aria-label="Open the interactive correlation matrix"><img class="correlation-preview" src="product-previews/correlation-matrix.webp" width="893" height="858" loading="lazy" decoding="async" alt="The Examples page’s clustered correlation matrix, with coloured cells showing the direction and strength of relationships between measurements."></a>
+                  <a href="examples.html#cmx">Explore the interactive matrix</a>
+                </div>
               </article>
           </div>
         </section>
         <section class="feature" id="chat" aria-labelledby="chat-title">
           <div class="feature-copy">
-            <h3 id="chat-title">Ask Chat anything.</h3>
+            <h3 id="chat-title">Ask an in-depth question in Chat.</h3>
             <p>Use Chat for in-depth research across your health history. Follow up on a result, compare readings over time, and open the records behind the answer.</p>
           </div>
           <div class="feature-stage">
-            <figure class="product-window">
-              <figcaption class="window-bar">Chat · Live app demo</figcaption>
-              <img src="product-previews/app-chat.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The new Chat view in the live read-only n1.care demo.">
+            <figure class="product-window chat-example">
+              <figcaption class="window-bar">Chat · Illustrative conversation</figcaption>
+              <div class="chat-example-thread">
+                <p class="chat-example-question">When did my ApoB start to fall? Compare the trend before and after the changes I logged, and show me the evidence.</p>
+                <div class="chat-example-answer">
+                  <span class="chat-example-brand" aria-hidden="true">n1</span>
+                  <div>
+                    <h4>The biggest drop came in the second half of the year.</h4>
+                    <p>ApoB went from <strong>126 mg/dL in January to 89 mg/dL in December</strong>, a drop of 37 mg/dL. The monthly readings show two distinct periods.</p>
+                    <dl>
+                      <div><dt>April to July</dt><dd>After you logged a change in diet, ApoB moved from 122 to 117 mg/dL.</dd></div>
+                      <div><dt>August to December</dt><dd>The medication start appears in August, when ApoB was 104 mg/dL. By December it was 89 mg/dL.</dd></div>
+                    </dl>
+                    <p>The readings show when the changes happened. They can’t tell us how much each change contributed.</p>
+                    <a href="#visualisation">View the 12 monthly readings and logged events</a>
+                  </div>
+                </div>
+              </div>
             </figure>
           </div>
           <div class="focus-detail-row">
@@ -725,9 +776,28 @@ h1 em { color: var(--product-accent); font-style: normal; }
             <p>Open a processed scan in Data → Imaging studies. Browse its image series and jump from a finding to the slice it references.</p>
           </div>
           <div class="feature-stage">
-            <figure class="product-window">
-              <figcaption class="window-bar">Imaging studies · Live read-only demo</figcaption>
-              <img src="product-previews/app-imaging.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The live n1.care Imaging studies screen showing where uploaded and processed scans appear.">
+            <figure class="product-window imaging-preview" data-focus-widget>
+              <figcaption class="window-bar">Imaging explorer · Sample head MRI</figcaption>
+              <div class="imaging-preview-layout">
+                <div class="imaging-screen">
+                  <div class="imaging-plane-labels" aria-hidden="true"><span>Sagittal</span><span>Coronal</span><span>Axial</span></div>
+                  <video width="610" height="256" controls playsinline preload="metadata" poster="product-previews/head-mri-poster.webp" src="product-previews/head-mri-series.mp4" aria-label="Head MRI slice playback in sagittal, coronal, and axial planes."></video>
+                </div>
+                <div class="imaging-preview-detail">
+                  <h4>Review the scan by plane</h4>
+                  <p>Play or scrub through the series. Select a view to jump to a reference frame.</p>
+                  <div class="focus-choices" role="group" aria-label="Jump to an MRI view">
+                    <button type="button" data-focus-choice="0" data-scan-time="5" aria-pressed="true">Sagittal</button>
+                    <button type="button" data-focus-choice="1" data-scan-time="6.2" aria-pressed="false">Coronal</button>
+                    <button type="button" data-focus-choice="2" data-scan-time="8.5" aria-pressed="false">Axial</button>
+                  </div>
+                  <div aria-live="polite">
+                    <div class="focus-result" data-focus-result="0"><strong>Side view</strong><small>The left panel shows the head in profile as the series moves from one side to the other.</small></div>
+                    <div class="focus-result" data-focus-result="1" hidden><strong>Front view</strong><small>The middle panel lets you compare the left and right sides at the same level.</small></div>
+                    <div class="focus-result" data-focus-result="2" hidden><strong>Horizontal slices</strong><small>The right panel moves through successive levels of the head, as if viewing it from below.</small></div>
+                  </div>
+                </div>
+              </div>
             </figure>
           </div>
           <div class="focus-detail-row">
@@ -881,6 +951,18 @@ h1 em { color: var(--product-accent); font-style: normal; }
   const menu = document.querySelector(".feature-menu");
   const links = [...menu.querySelectorAll("a")];
   const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  links.forEach((link, index) => {
+    link.addEventListener("click", event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const section = sections[index];
+      if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+      section.scrollIntoView({ block: "start", behavior: reducedMotion.matches ? "instant" : "smooth" });
+    });
+  });
+
   let activeLink;
   let frame;
 
@@ -919,6 +1001,20 @@ if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-
   }, { threshold: 0.45 });
   document.querySelectorAll(".focus-source, .focus-detail-visual").forEach(example => examples.observe(example));
 }
+
+const scanPreview = document.querySelector(".imaging-preview");
+const scanVideo = scanPreview.querySelector("video");
+let pendingScanTime;
+scanVideo.addEventListener("loadedmetadata", () => {
+  if (pendingScanTime !== undefined) scanVideo.currentTime = pendingScanTime;
+});
+scanPreview.addEventListener("click", event => {
+  const button = event.target.closest("[data-scan-time]");
+  if (!button) return;
+  scanVideo.pause();
+  pendingScanTime = Number(button.dataset.scanTime);
+  if (scanVideo.readyState) scanVideo.currentTime = pendingScanTime;
+});
 
 for (const widget of document.querySelectorAll("[data-focus-widget]")) {
   const buttons = [...widget.querySelectorAll("[data-focus-choice]")];
