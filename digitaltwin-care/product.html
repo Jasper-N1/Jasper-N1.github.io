@@ -24,6 +24,7 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.5 var(--sans); }
+.product-structure .bar { padding-inline: max(var(--edge), calc((100% - 1480px) / 2)); }
 .bar .logo { color: var(--ink); }
 a:focus-visible { outline: 2px solid var(--product-accent); outline-offset: 4px; }
 .skip { position: fixed; top: 12px; left: 12px; z-index: 20; padding: 8px; background: var(--bg); transform: translateY(-150%); }
@@ -188,12 +189,12 @@ h1 em { color: var(--product-accent); font-style: normal; }
 .product-structure .workspace-band .hero-stage { margin-top: 0; width: min(1120px, calc(100% - 2 * var(--edge))); }
 .product-structure .hero-stage .product-window { box-shadow: 0 4px 16px #21454c14; }
 .product-structure .explorer { width: min(1480px, calc(100% - 2 * var(--edge))); }
-.product-overview { max-width: 800px; margin-bottom: clamp(36px, 6vw, 82px); padding-inline: clamp(0px, 3vw, 44px); }
-.product-overview .explorer-title { margin: 0; font-size: clamp(2.65rem, 5.1vw, 5.15rem); }
-.product-overview em { color: var(--product-accent); font-style: normal; }
+.product-overview { max-width: 940px; margin-bottom: clamp(30px, 5vw, 66px); padding-inline: clamp(18px, 4.3vw, 62px); }
+.product-overview .kicker { display: inline-block; margin: 0 0 1.15rem; padding: .2rem .48rem; border-radius: 5px; background: #e8f1ee; font: 500 .8rem/1.25 var(--sans); letter-spacing: 0; text-transform: none; }
+.product-overview .explorer-title { margin: 0; font: 500 clamp(1.6rem, 2.8vw, 2.55rem)/1.15 var(--sans); letter-spacing: -.035em; }
+.product-overview .explorer-title span { display: block; color: var(--product-muted); }
 .product-structure .explorer-grid { grid-template-columns: minmax(220px, 1fr) minmax(0, 3fr); background: #f8f8f3; border-radius: 0; }
 .product-structure .feature-menu a { padding-block: .48rem; }
-.product-structure .feature-menu a[aria-current] { background: #e9f0e9; }
 .product-structure .feature-copy { padding: clamp(25px, 5vw, 72px) clamp(18px, 4.3vw, 62px); }
 .product-structure .feature-copy h3, .product-structure .feature-copy p { font-size: clamp(1.22rem, 1.8vw, 1.65rem); }
 .product-structure .feature-copy p { color: #53665f; }
@@ -231,10 +232,12 @@ h1 em { color: var(--product-accent); font-style: normal; }
   .product-structure .feature-support .feature-detail-list li { border-left: 0; }
 }
 
-.product-structure .feature-menu { padding-top: clamp(55px, 8vw, 112px); }
-.product-structure .feature-menu a { padding-left: clamp(22px, 4vw, 58px); }
-.product-structure .feature-menu a[aria-current] { background: transparent; border-left-width: 2px; color: var(--ink); }
-.product-structure .feature-copy { min-height: clamp(175px, 18vw, 265px); align-content: center; }
+.product-structure .explorer-grid { --feature-top: clamp(42px, 5vw, 72px); }
+.product-structure .feature-menu { padding-top: calc(var(--feature-top) - .42rem); }
+.product-structure .feature-menu a { position: relative; border-left: 0; padding-left: clamp(22px, 4vw, 58px); }
+.product-structure .feature-menu a[aria-current] { background: transparent; color: var(--ink); }
+.product-structure .feature-menu a[aria-current]::before { content: ""; position: absolute; inset: 50% auto auto 0; width: 2px; height: 27px; background: var(--blue); transform: translateY(-50%); }
+.product-structure .feature-copy { min-height: clamp(175px, 16vw, 230px); padding-top: var(--feature-top); }
 .product-structure .feature-copy h3, .product-structure .feature-copy p { font-size: clamp(1.23rem, 1.7vw, 1.6rem); line-height: 1.33; }
 .product-structure .feature-copy h3 { font-weight: 600; }
 .product-structure .feature-copy p { color: #54645d; }
@@ -268,7 +271,7 @@ h1 em { color: var(--product-accent); font-style: normal; }
 @media(max-width: 720px) {
   .product-structure .feature-menu { padding-top: 0; }
   .product-structure .feature-menu a { padding-left: .7rem; }
-  .product-structure .feature-menu a[aria-current] { border-left-width: 0; }
+  .product-structure .feature-menu a[aria-current]::before { content: none; }
   .product-structure .feature-copy { min-height: 0; padding: 24px 18px; }
   .product-structure .feature-stage { min-height: 0; }
   .focus-detail-row { grid-template-columns: minmax(0, 1fr); }
@@ -282,60 +285,35 @@ h1 em { color: var(--product-accent); font-style: normal; }
   width: min(1480px, calc(100% - 2 * var(--edge)));
 }
 .product-structure .signup-benefits { padding-block: clamp(10px, 2vw, 24px); }
-.lab-timeline {
-  margin-top: 1.15rem;
-  padding: clamp(.85rem, 2vw, 1.5rem);
-  border-radius: 9px;
-  background: #fbfaf3;
+.marker-story { margin: 0; padding: clamp(16px, 4vw, 44px); border-radius: 10px; background: #fff; }
+.marker-story figcaption { font-size: .82rem; color: var(--product-muted); }
+.marker-story h4 { margin: .25rem 0 0; font: 600 clamp(1.5rem, 2.9vw, 2.4rem)/1.15 var(--sans); letter-spacing: -.04em; }
+.marker-chart { display: block; width: 100%; margin-top: 1rem; overflow: visible; }
+.marker-chart-wide { display: none; }
+.marker-guide { stroke: #d7e2dd; stroke-width: 1; }
+.marker-limit { stroke: #96633d; stroke-width: 1; stroke-dasharray: 4 4; }
+.marker-trend { fill: none; stroke: var(--product-accent); stroke-width: 2.5; }
+.marker-dot { fill: #fff; stroke: var(--product-accent); stroke-width: 2; }
+.marker-story:has([data-focus-choice="0"][aria-pressed="true"]) .marker-select-0,
+.marker-story:has([data-focus-choice="1"][aria-pressed="true"]) .marker-select-1,
+.marker-story:has([data-focus-choice="2"][aria-pressed="true"]) .marker-select-2 { fill: var(--product-accent); }
+.marker-chart text { fill: var(--product-muted); font: 11px var(--sans); }
+.marker-story .focus-choices { padding: .55rem 0; }
+.marker-story .focus-result { min-height: 92px; padding: .6rem 0 0; }
+.marker-story .focus-result strong { font-weight: 600; }
+.marker-story .focus-result p, .marker-story .marker-note { margin: .25rem 0 0; color: var(--product-muted); font-size: .88rem; }
+@media (min-width: 1000px) {
+  .marker-chart-wide { display: block; }
+  .marker-chart-small { display: none; }
 }
-.lab-timeline h4 { margin: 0 0 .8rem; font: 600 clamp(1.1rem, 2vw, 1.5rem)/1.15 var(--serif); }
-.lab-timeline .focus-choices {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 0;
-}
-.lab-timeline .focus-choices::before {
-  content: "";
-  position: absolute;
-  inset: 7px 7px auto;
-  border-top: 1px solid var(--product-line);
-}
-.lab-timeline .focus-choices button {
-  position: relative;
-  display: grid;
-  justify-items: start;
-  gap: .28rem;
-  padding: 0;
-  text-align: left;
-  background: transparent;
-  border: 0;
-  font-variant-numeric: tabular-nums;
-}
-.lab-timeline .focus-choices button:nth-child(2) { justify-items: center; text-align: center; }
-.lab-timeline .focus-choices button:last-child { justify-items: end; text-align: right; }
-.lab-timeline button::before {
-  content: "";
-  width: 14px;
-  height: 14px;
-  border: 2px solid var(--product-accent);
-  border-radius: 50%;
-  background: #fbfaf3;
-}
-.lab-timeline button[aria-pressed=true]::before { background: var(--product-accent); }
-.lab-timeline .focus-result { margin-top: .8rem; min-height: 0; padding: .65rem 0 0; font-size: .86rem; }
-.lab-log { margin: .65rem 0 0; color: var(--product-muted); font-size: .8rem; }
-.lab-log strong { color: #8b4a19; }
-.lab-timeline .focus-result p { margin: .25rem 0 0; color: var(--product-muted); }
 
-.product-structure .product-overview { padding-inline: 0; }
+
 .product-structure .explorer-grid { border-inline: 1px solid var(--product-line); }
 .product-structure .feature-copy p { color: var(--product-muted); }
 .focus-widget .focus-choices { padding-inline: 0; }
 .focus-widget .focus-result { padding-inline: 0; }
 .focus-widget .focus-result strong { font-weight: 600; font-size: clamp(1.08rem, 1.75vw, 1.5rem); }
 .focus-detail-visual > .focus-photo { border-radius: 4px; }
-.lab-timeline { background: transparent; border-radius: 0; padding-inline: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .focus-result:not([hidden]) { animation: result-in 230ms ease-out both; }
   .focus-source.is-entering, .focus-detail-visual.is-entering {
@@ -348,10 +326,6 @@ h1 em { color: var(--product-accent); font-style: normal; }
 
 .feature-group { scroll-margin-top: calc(var(--bar) + 60px); }
 .feature-group + .feature-group { border-top: 1px solid var(--product-line); }
-.feature-group-intro { padding: clamp(24px, 5vw, 66px) clamp(18px, 4.3vw, 62px); border-bottom: 1px solid var(--product-line); }
-.feature-group-intro h3 { margin: 0; font: 400 clamp(2.1rem, 4vw, 3.7rem)/1.05 var(--serif); letter-spacing: -.035em; }
-.feature-group-intro ul { display: flex; flex-wrap: wrap; gap: .45rem 1.3rem; list-style: none; padding: 0; margin: 1rem 0 0; }
-.feature-group-intro a { color: var(--product-accent); text-underline-offset: .18em; }
 .feature-group .focus-detail-row + .focus-detail-row > .focus-detail:only-child { min-height: 0; grid-column: 1 / -1; }
 @media (max-width: 720px) {
   .feature-group [id] { scroll-margin-top: calc(var(--bar) + 60px); }
@@ -360,6 +334,16 @@ h1 em { color: var(--product-accent); font-style: normal; }
 .health-connect-steps li + li { margin-top: .6rem; }
 .health-connect-steps strong { color: var(--ink); }
 #wearable-trends .health-readings { box-shadow: none; padding: 0; background: transparent; }
+.connect-example-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; }
+.record-details .focus-detail { display: block; min-height: 0; }
+.record-icon-list { display: grid; gap: 1rem; padding: 0; margin: 1.25rem 0 0; list-style: none; }
+.record-icon-list li { display: grid; grid-template-columns: 1.45rem minmax(0, 1fr); gap: .75rem; }
+.record-icon-list svg { width: 1.3rem; height: 1.3rem; color: var(--product-accent); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.record-icon-list strong { font-weight: 600; }
+.record-icon-list p { margin-top: .12rem; max-width: none; }
+#meals .focus-detail { min-height: 0; }
+#meals .focus-detail-visual { align-content: start; }
+#chat-data .connect-example-photo { object-fit: contain; background: #fff; }
 </style>
 </head>
 <body class="product-structure">
@@ -427,7 +411,7 @@ h1 em { color: var(--product-accent); font-style: normal; }
   <section id="features" class="explorer wrap" aria-labelledby="features-title">
     <header class="product-overview">
       <p class="kicker">How it works</p>
-      <h2 id="features-title" class="explorer-title">Connect your data. See what changed. <em>Prepare for what comes next.</em></h2>
+      <h2 id="features-title" class="explorer-title">Connect your data. <span>See what changed. Prepare for what comes next.</span></h2>
     </header>
     <div class="explorer-grid">
       <nav class="feature-menu" aria-label="Product walkthrough">
@@ -439,15 +423,11 @@ h1 em { color: var(--product-accent); font-style: normal; }
         </ul>
       </nav>
       <div class="feature-content">
-        <section class="feature-group" id="connect-data" aria-labelledby="connect-data-title">
-          <header class="feature-group-intro">
-            <h3 id="connect-data-title">Connect your data</h3>
-            <ul><li><a href="#parsing">Records</a></li><li><a href="#wearables">Wearables</a></li><li><a href="#chat-data">Chat</a></li><li><a href="#meal-logging">Meal logging</a></li><li><a href="#workouts">Exercise logging</a></li><li><a href="#connect-genetics">Genetics</a></li></ul>
-          </header>
+        <section class="feature-group" id="connect-data" aria-label="Connect your data">
         <section class="feature" id="parsing" aria-labelledby="parsing-title">
           <div class="feature-copy">
-            <h3 id="parsing-title">Turn documents into a health record.</h3>
-            <p>Bring in results from different providers and check each extracted reading against its source.</p>
+            <h3 id="parsing-title">Upload lab reports and medical records.</h3>
+            <p>Digital Twin pulls out test results, units, dates, and lab reference ranges. Each result links back to the original document.</p>
           </div>
           <div class="feature-stage">
             <div class="focus-record-stage"><figure class="product-window">
@@ -455,16 +435,49 @@ h1 em { color: var(--product-accent); font-style: normal; }
               <img src="product-previews/app-records.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The live app Records view with imported documents and processing statuses.">
             </figure><div class="focus-source"><small>Example extracted result</small><strong>LDL cholesterol</strong><b>2.98 <small>mmol/L</small></b><p>From the uploaded blood panel · 18 Nov 2026</p></div></div>
           </div>
-          <div class="focus-detail-row">
-              <article class="focus-detail">
-                <h4>Different files, one record.</h4>
-                <p>Upload lab PDFs and photos or import supported records from an EHR.</p>
-                <div class="focus-detail-visual"><div class="focus-widget" data-focus-widget><div class="focus-choices" role="group" aria-label="Example record sources"><button type="button" aria-pressed="true" data-focus-choice="0">Lab PDF</button><button type="button" aria-pressed="false" data-focus-choice="1">EHR export</button></div><div aria-live="polite"><div class="focus-result" data-focus-result="0"><strong>Blood panel</strong><small>Value, unit, collection date and lab range</small></div><div class="focus-result" data-focus-result="1" hidden><strong>Clinical history</strong><small>Supported C-CDA and FHIR records</small></div></div></div></div>
-              </article>
-              <article class="focus-detail">
-                <h4>Keep the original with each reading.</h4>
-                <p>When Digital Twin extracts a result, it saves the value, unit, collection date, and reported range with a link to the original document.</p>
-              </article>
+          <div class="focus-detail-row record-details">
+            <article class="focus-detail">
+              <h4>What we extract</h4>
+              <ul class="record-icon-list">
+                <li>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 13h4l3-7 4 12 3-5h4"/></svg>
+                  <div><strong>Lab results</strong><p>Test names, values, units, dates, and reported reference ranges.</p></div>
+                </li>
+                <li>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5h10v16H5V5h4m0-2h6v4H9zm-1 9h8m-8 4h6"/></svg>
+                  <div><strong>Clinical history</strong><p>Diagnoses, medications, supplements, and procedures when documented.</p></div>
+                </li>
+                <li>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3c0 8 14 10 14 18M19 3c0 8-14 10-14 18M8 7h8m-8 10h8"/></svg>
+                  <div><strong>Genetic findings</strong><p>Reported variants and their interpretations when available.</p></div>
+                </li>
+                <li>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 15l6-6m-7 8-2 2a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m4 2a3 3 0 0 0 4 0l4-4a3 3 0 0 0-4-4l-2 2"/></svg>
+                  <div><strong>Source links</strong><p>Trace an extracted reading back to the original document.</p></div>
+                </li>
+              </ul>
+            </article>
+            <article class="focus-detail">
+              <h4>A wide range of sources</h4>
+              <ul class="record-icon-list">
+                <li>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>
+                  <div><strong>PDF documents</strong><p>Lab panels, clinician letters, discharge summaries, and scan reports.</p></div>
+                </li>
+                <li>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5m-6-8h.01"/></svg>
+                  <div><strong>Photos and scans</strong><p>Upload photos or image files of paper records.</p></div>
+                </li>
+                <li>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h15m-3-3 3 3-3 3m4 7H5m3-3-3 3 3 3"/></svg>
+                  <div><strong>Electronic health records</strong><p>Import supported C-CDA and FHIR exports.</p></div>
+                </li>
+                <li>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8V4h5m8 0h5v4m0 8v4h-5m-8 0H3v-4m4-4h10m-5-4v8"/></svg>
+                  <div><strong>DICOM imaging</strong><p>Upload a scan folder or imaging disc to process it as a study.</p></div>
+                </li>
+              </ul>
+            </article>
           </div>
         </section>
         <section class="feature" id="wearables" aria-labelledby="wearables-title">
@@ -496,17 +509,6 @@ h1 em { color: var(--product-accent); font-style: normal; }
               <p class="health-photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Close_Up_of_Apple_Watch_8.jpg">Apple Watch photo by iGeeksBlog</a>, cropped and resized, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
             </figure>
           </div>
-          <div class="focus-detail-row">
-              <article class="focus-detail">
-                <h4>Choose what to sync.</h4>
-                <p>Decide what to share through Apple Health. Manage the connection in the iPhone app’s Settings.</p>
-                <div class="focus-detail-visual"><div class="focus-widget" data-focus-widget><div class="focus-choices" role="group" aria-label="Supported Apple Health readings"><button type="button" aria-pressed="true" data-focus-choice="0">Heart</button><button type="button" aria-pressed="false" data-focus-choice="1">Body</button><button type="button" aria-pressed="false" data-focus-choice="2">Overnight</button></div><div aria-live="polite"><div class="focus-result" data-focus-result="0"><strong>Resting heart rate</strong><small>Also walking heart rate, recovery and estimated VO₂ max</small></div><div class="focus-result" data-focus-result="1" hidden><strong>Body measurements</strong><small>Includes weight, body fat and blood pressure</small></div><div class="focus-result" data-focus-result="2" hidden><strong>Overnight signals</strong><small>Includes compatible wrist temperature and breathing disturbances</small></div></div></div></div>
-              </article>
-              <article class="focus-detail">
-                <h4>Manage the connection.</h4>
-                <p>Change permissions in Apple Health or disconnect in the Digital Twin app to stop future syncing. Readings already imported stay in your record.</p>
-              </article>
-          </div>
         </section>
         <section class="feature" id="meals" aria-labelledby="meals-title">
           <div class="feature-copy">
@@ -526,57 +528,74 @@ h1 em { color: var(--product-accent); font-style: normal; }
               <article class="focus-detail" id="meal-logging">
                 <h4>Log a meal from chat.</h4>
                 <p>Describe what you ate or attach a photo. Revisit the saved entry and its details.</p>
-                <div class="focus-detail-visual"><div class="focus-widget" data-focus-widget><div class="focus-choices" role="group" aria-label="Example meal estimate"><button type="button" aria-pressed="true" data-focus-choice="0">Ingredients</button><button type="button" aria-pressed="false" data-focus-choice="1">Nutrition</button></div><div aria-live="polite"><div class="focus-result" data-focus-result="0"><strong>Salmon poke bowl</strong><small>Example meal · 25 November</small></div><div class="focus-result" data-focus-result="1" hidden><strong>44 g protein</strong><small>Estimated · 23 g carbs and 16 g fat</small></div></div></div><a href="examples.html#food">Explore the meal log</a></div>
+                <div class="focus-detail-visual">
+                  <img class="connect-example-photo" src="product-previews/salmon-poke-bowl.webp" width="960" height="640" loading="lazy" decoding="async" alt="Illustrative photo of a salmon poke bowl with cauliflower rice, edamame, cucumber, and avocado.">
+                  <div class="focus-widget" data-focus-widget><div class="focus-choices" role="group" aria-label="Example meal estimate"><button type="button" aria-pressed="true" data-focus-choice="0">Ingredients</button><button type="button" aria-pressed="false" data-focus-choice="1">Nutrition</button></div><div aria-live="polite"><div class="focus-result" data-focus-result="0"><strong>Salmon poke bowl</strong><small>Example meal · 25 November</small></div><div class="focus-result" data-focus-result="1" hidden><strong>44 g protein</strong><small>Estimated · 23 g carbs and 16 g fat</small></div></div></div><a href="examples.html#food">Explore the meal log</a></div>
               </article>
               <article class="focus-detail" id="workouts">
                 <h4>Log an exercise session.</h4>
                 <p>Add the exercises, sets, reps, weights, and any notes you want to save with the session.</p>
-                <div class="focus-detail-visual"><a href="examples.html#train">Explore the training history</a></div>
+                <div class="focus-detail-visual">
+                  <img class="connect-example-photo" src="product-previews/exercise-logging.webp" width="960" height="640" loading="lazy" decoding="async" alt="Dumbbells and a folded towel set out for a strength session.">
+                  <a href="examples.html#train">Explore the training history</a></div>
               </article>
           </div>
           <div class="focus-detail-row">
               <article class="focus-detail" id="chat-data">
                 <h4>Add context in Chat.</h4>
                 <p>Tell your twin about symptoms, routines, or changes you want to remember. Save details in Notes for later.</p>
-                <div class="focus-detail-visual"><a href="#chat">See how Chat works</a></div>
+                <div class="focus-detail-visual">
+                  <img class="connect-example-photo" src="product-previews/app-chat.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Chat composer in the actual n1.care read-only demo.">
+                  <a href="#chat">See how Chat works</a></div>
               </article>
               <article class="focus-detail" id="connect-genetics">
                 <h4>Connect genetic results.</h4>
                 <p>Bring your genetic report alongside the rest of your health record.</p>
-                <div class="focus-detail-visual"><a href="#parsing">See how to upload a record</a></div>
+                <div class="focus-detail-visual">
+                  <img class="connect-example-photo" src="product-previews/genetics-kit.webp" width="960" height="640" loading="lazy" decoding="async" alt="A sample collection tube beside an unbranded genetic testing kit box.">
+                  <a href="#parsing">See how to upload a record</a></div>
               </article>
           </div>
         </section>
         </section>
-        <section class="feature-group" id="explore-health" aria-labelledby="explore-health-title">
-          <header class="feature-group-intro">
-            <h3 id="explore-health-title">Explore your health</h3>
-            <ul><li><a href="#visualisation">Graph visualisation</a></li><li><a href="#genetic-analysis">Genetic overview and analysis</a></li><li><a href="#chat">In-depth research with Chat</a></li><li><a href="#model">Organ and body visualisation</a></li><li><a href="#correlations">Statistics and correlations</a></li><li><a href="#wearable-trends">Wearable trends</a></li></ul>
-          </header>
+        <section class="feature-group" id="explore-health" aria-label="Explore your health">
         <section class="feature" id="visualisation" aria-labelledby="visualisation-title">
           <div class="feature-copy">
             <h3 id="visualisation-title">See what changed and ask why.</h3>
             <p>Compare readings, ask a question in chat, or explore the data by body system.</p>
           </div>
           <div class="feature-stage">
-            <figure class="product-window">
-              <figcaption class="window-bar">Biomarkers · Live app demo</figcaption>
-              <img src="product-previews/app-biomarkers.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The live app Biomarkers view with an expanded trend chart.">
-            </figure>
-            <div class="lab-timeline" data-focus-widget>
-              <h4>Lab draws and creatine log</h4>
-              <div class="focus-choices" role="group" aria-label="Example lab draw dates">
-                <button type="button" aria-pressed="true" data-focus-choice="0">22 May 2025</button>
-                <button type="button" aria-pressed="false" data-focus-choice="1">11 May 2026</button>
-                <button type="button" aria-pressed="false" data-focus-choice="2">18 Nov 2026</button>
+            <figure class="marker-story" data-focus-widget>
+              <figcaption>Illustrative health record · 12 monthly readings</figcaption>
+              <h4>Apolipoprotein B <small>· mg/dL</small></h4>
+              <svg class="marker-chart marker-chart-small" viewBox="0 0 320 208" role="img" aria-label="Simulated monthly ApoB readings in milligrams per decilitre, January through December: 126, 129, 125, 122, 119, 116, 117, 104, 95, 90, 87, 89. Diet change logged in April. Medication started in August.">
+                <path class="marker-guide" d="M33 27.0H305 M33 76.0H305 M33 125.0H305 M33 174.0H305"/>
+                <path class="marker-limit" d="M107.2 13V174.0 M206.1 13V174.0"/>
+                <text x="26" y="31.0" text-anchor="end">140</text><text x="26" y="80.0" text-anchor="end">120</text><text x="26" y="129.0" text-anchor="end">100</text><text x="26" y="178.0" text-anchor="end">80</text>
+                <path class="marker-trend" d="M33.0 61.3 L57.7 54.0 L82.5 63.8 L107.2 71.1 L131.9 78.5 L156.6 85.8 L181.4 83.3 L206.1 115.2 L230.8 137.2 L255.5 149.5 L280.3 156.9 L305.0 151.9"/>
+                <circle class="marker-dot marker-select-0" cx="33.0" cy="61.3" r="4"/><circle class="marker-dot" cx="57.7" cy="54.0" r="2.5"/><circle class="marker-dot" cx="82.5" cy="63.8" r="2.5"/><circle class="marker-dot marker-select-1" cx="107.2" cy="71.1" r="4"/><circle class="marker-dot" cx="131.9" cy="78.5" r="2.5"/><circle class="marker-dot" cx="156.6" cy="85.8" r="2.5"/><circle class="marker-dot" cx="181.4" cy="83.3" r="2.5"/><circle class="marker-dot marker-select-2" cx="206.1" cy="115.2" r="4"/><circle class="marker-dot" cx="230.8" cy="137.2" r="2.5"/><circle class="marker-dot" cx="255.5" cy="149.5" r="2.5"/><circle class="marker-dot" cx="280.3" cy="156.9" r="2.5"/><circle class="marker-dot" cx="305.0" cy="151.9" r="2.5"/>
+                <text x="33.0" y="196" text-anchor="middle">Jan</text><text x="107.2" y="196" text-anchor="middle">Apr</text><text x="206.1" y="196" text-anchor="middle">Aug</text><text x="305.0" y="196" text-anchor="middle">Dec</text>
+              </svg>
+              <svg class="marker-chart marker-chart-wide" viewBox="0 0 720 208" role="img" aria-label="Simulated monthly ApoB readings in milligrams per decilitre, January through December: 126, 129, 125, 122, 119, 116, 117, 104, 95, 90, 87, 89. Diet change logged in April. Medication started in August.">
+                <path class="marker-guide" d="M33 27.0H705 M33 76.0H705 M33 125.0H705 M33 174.0H705"/>
+                <path class="marker-limit" d="M216.3 13V174.0 M460.6 13V174.0"/>
+                <text x="26" y="31.0" text-anchor="end">140</text><text x="26" y="80.0" text-anchor="end">120</text><text x="26" y="129.0" text-anchor="end">100</text><text x="26" y="178.0" text-anchor="end">80</text>
+                <path class="marker-trend" d="M33.0 61.3 L94.1 54.0 L155.2 63.8 L216.3 71.1 L277.4 78.5 L338.5 85.8 L399.5 83.3 L460.6 115.2 L521.7 137.2 L582.8 149.5 L643.9 156.9 L705.0 151.9"/>
+                <circle class="marker-dot marker-select-0" cx="33.0" cy="61.3" r="4"/><circle class="marker-dot" cx="94.1" cy="54.0" r="2.5"/><circle class="marker-dot" cx="155.2" cy="63.8" r="2.5"/><circle class="marker-dot marker-select-1" cx="216.3" cy="71.1" r="4"/><circle class="marker-dot" cx="277.4" cy="78.5" r="2.5"/><circle class="marker-dot" cx="338.5" cy="85.8" r="2.5"/><circle class="marker-dot" cx="399.5" cy="83.3" r="2.5"/><circle class="marker-dot marker-select-2" cx="460.6" cy="115.2" r="4"/><circle class="marker-dot" cx="521.7" cy="137.2" r="2.5"/><circle class="marker-dot" cx="582.8" cy="149.5" r="2.5"/><circle class="marker-dot" cx="643.9" cy="156.9" r="2.5"/><circle class="marker-dot" cx="705.0" cy="151.9" r="2.5"/>
+                <text x="33.0" y="196" text-anchor="middle">Jan</text><text x="216.3" y="196" text-anchor="middle">Apr</text><text x="460.6" y="196" text-anchor="middle">Aug</text><text x="705.0" y="196" text-anchor="middle">Dec</text>
+              </svg>
+              <div class="focus-choices" role="group" aria-label="Select a moment in the ApoB trend">
+                <button type="button" aria-pressed="true" data-focus-choice="0">January · Baseline</button>
+                <button type="button" aria-pressed="false" data-focus-choice="1">April · Diet change</button>
+                <button type="button" aria-pressed="false" data-focus-choice="2">August · Medication</button>
               </div>
               <div aria-live="polite">
-                <div class="focus-result" data-focus-result="0"><strong>First lab draw in this example</strong><p>Use this draw as a point of comparison for later readings.</p></div>
-                <div class="focus-result" data-focus-result="1" hidden><strong>Follow-up lab draw</strong><p>This draw was recorded before the August creatine log.</p></div>
-                <div class="focus-result" data-focus-result="2" hidden><strong>Lab draw 32 days after creatine resumed</strong><p>The timeline places the lab draw alongside the supplement log.</p></div>
+                <div class="focus-result" data-focus-result="0"><strong>126 → 89 mg/dL over 12 months</strong><p>ApoB stayed near its starting level in the first quarter, then fell in two stages.</p></div>
+                <div class="focus-result" data-focus-result="1" hidden><strong>April · A change in routine</strong><p>The person logged eating more fibre-rich foods. ApoB moved from 122 in April to 117 mg/dL in July.</p></div>
+                <div class="focus-result" data-focus-result="2" hidden><strong>August · A prescription was added</strong><p>A clinician prescribed a lipid-lowering medication. ApoB was 104 in August and 89 mg/dL by December.</p></div>
               </div>
-              <p class="lab-log"><strong>Creatine · about 3 g/day</strong> · Logged 31 Aug–10 Oct 2026. Resumed 17 Oct.</p>
-            </div>
+              <p class="marker-note">Dashed lines mark changes in the record. The readings and events are fictional.</p>
+            </figure>
           </div>
           <div class="focus-detail-row">
               <article class="focus-detail">
@@ -668,11 +687,7 @@ h1 em { color: var(--product-accent); font-style: normal; }
           </div>
         </section>
         </section>
-        <section class="feature-group" id="analyse-improve" aria-labelledby="analyse-improve-title">
-          <header class="feature-group-intro">
-            <h3 id="analyse-improve-title">Analyse and improve</h3>
-            <ul><li><a href="#reports">Comprehensive health reports</a></li><li><a href="#marker-progress">Marker progress</a></li><li><a href="#exercise-progress">Exercise progress</a></li></ul>
-          </header>
+        <section class="feature-group" id="analyse-improve" aria-label="Analyse and improve">
         <section class="feature" id="reports" aria-labelledby="reports-title">
           <div class="feature-copy">
             <h3 id="reports-title">Create comprehensive health reports.</h3>
@@ -704,12 +719,45 @@ h1 em { color: var(--product-accent); font-style: normal; }
               </article>
           </div>
         </section>
+        <section class="feature" id="imaging" aria-labelledby="imaging-title">
+          <div class="feature-copy">
+            <h3 id="imaging-title">In-depth imaging explorer.</h3>
+            <p>Open a processed scan in Data → Imaging studies. Browse its image series and jump from a finding to the slice it references.</p>
+          </div>
+          <div class="feature-stage">
+            <figure class="product-window">
+              <figcaption class="window-bar">Imaging studies · Live read-only demo</figcaption>
+              <img src="product-previews/app-imaging.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The live n1.care Imaging studies screen showing where uploaded and processed scans appear.">
+            </figure>
+          </div>
+          <div class="focus-detail-row">
+            <article class="focus-detail">
+              <h4>From scan folder to study.</h4>
+              <p>Upload a scan folder or imaging disc in Records and process it. Open the resulting study to see its date, modality, series, image count, and available findings.</p>
+              <div class="focus-detail-visual"><a href="#parsing">See how to add a record</a></div>
+            </article>
+            <article class="focus-detail">
+              <h4>Explore the images and the read together.</h4>
+              <p>Choose the part of the workflow you want to see.</p>
+              <div class="focus-detail-visual">
+                <div class="focus-widget" data-focus-widget>
+                  <div class="focus-choices" role="group" aria-label="Imaging explorer capabilities">
+                    <button type="button" aria-pressed="true" data-focus-choice="0">Viewer</button>
+                    <button type="button" aria-pressed="false" data-focus-choice="1">Findings</button>
+                    <button type="button" aria-pressed="false" data-focus-choice="2">Export</button>
+                  </div>
+                  <div aria-live="polite">
+                    <div class="focus-result" data-focus-result="0"><strong>Browse a series slice by slice</strong><small>Scrub or play through a series and zoom in on a slice. Compatible volume data can open in advanced 3D and multiplanar views.</small></div>
+                    <div class="focus-result" data-focus-result="1" hidden><strong>Jump to the referenced image</strong><small>Open a finding to see its linked slice and marker when available. Review measurements, the impression, and study details beside the viewer.</small></div>
+                    <div class="focus-result" data-focus-result="2" hidden><strong>Save the read and key images</strong><small>Export the study to PDF or Word, or download an individual slice from the viewer.</small></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
         </section>
-        <section class="feature-group" id="share" aria-labelledby="share-title">
-          <header class="feature-group-intro">
-            <h3 id="share-title">Share</h3>
-            <ul><li><a href="#slide-decks">Slide decks in Chat</a></li><li><a href="#sharing">Share reports</a></li><li><a href="#document-export">DOCX and PDF exports</a></li><li><a href="#data-export">Export all your data</a></li></ul>
-          </header>
+        </section>
+        <section class="feature-group" id="share" aria-label="Share">
         <section class="feature" id="share-demo" aria-labelledby="share-demo-title">
           <div class="feature-copy">
             <h3 id="share-demo-title">Take your information with you.</h3>
