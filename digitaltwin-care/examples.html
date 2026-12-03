@@ -568,6 +568,30 @@ select,.sel{font:14px var(--sans);text-transform:none;letter-spacing:0;color:var
 .dlb{font:12px var(--mono);border:0;background:var(--ink);color:var(--bg);border-radius:99px;padding:6px 12px;cursor:pointer}
 .dlb.ghost{background:transparent;color:var(--ink);border:var(--hair)}
 /* Platform data views */
+#reports-view{background:#f3f6f5;color:#192423}
+.report-reader{width:min(1140px,100%);height:100%;min-height:0;margin:auto;padding:clamp(13px,2.6vw,34px);display:grid;grid-template-rows:auto minmax(0,1fr);gap:14px}
+.report-reader-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.report-reader-header h2{margin:0;font:500 clamp(24px,4vw,40px)/1.05 var(--serif)}
+.report-reader-switch,.report-slide-controls{display:flex;align-items:center;gap:6px}
+.report-reader button,.report-reader-actions a,.report-pdf-actions a{border:1px solid #cbd8d6;border-radius:6px;background:#fff;color:#244e50;padding:7px 11px;font:600 12px var(--sans);text-decoration:none;cursor:pointer}
+.report-reader button[aria-pressed="true"]{background:#dfeef0;border-color:#9fbfc3;color:#005775}
+.report-reader button:disabled{opacity:.42;cursor:default}
+.report-reader [hidden]{display:none}
+.report-summary-view,.report-full-view{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;gap:10px}
+.report-slide{display:grid;align-content:center;gap:clamp(10px,2vw,24px);overflow:auto;align-content:safe center;min-height:0;padding:clamp(16px,5vw,62px);border:1px solid #cbd8d6;border-radius:12px;background:#fff}
+.report-slide h3{margin:0;font:500 clamp(25px,5vw,54px)/1.08 var(--serif)}
+.report-slide p{margin:0;color:#526a65;font-size:clamp(13px,1.6vw,17px)}
+.report-slide small{color:#526a65;font-size:11px}
+.report-slide-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:0}
+.report-slide-metrics div{padding:10px 0;border-top:1px solid #dce6e4}
+.report-slide-metrics dt{color:#526a65;font-size:12px}
+.report-slide-metrics dd{margin:3px 0 0;color:#005775;font:500 clamp(19px,3vw,30px)/1.16 var(--serif)}
+.report-slide svg{width:min(100%,470px);height:clamp(44px,9dvh,84px)}
+.report-reader-actions,.report-pdf-actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:7px}
+.report-slide-controls span{min-width:36px;text-align:center;font-size:12px}
+.report-full-view{grid-template-rows:auto minmax(0,1fr)}
+.report-pdf-actions{justify-content:flex-end}
+.report-full-view iframe{width:100%;height:100%;min-height:0;border:1px solid #cbd8d6;border-radius:8px;background:#fff}
 .platform-view{background:#f3f6f5;color:#192423;overflow:auto}
 .platform-content{width:100%;max-width:none;padding:clamp(16px,3vw,42px)}
 .platform-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
@@ -888,6 +912,7 @@ body>.page-note,body>.endcta,body>footer{display:none}
   <a href="#model">Anatomy</a>
   <a href="#goals">Goals</a>
   <a href="#stats">Stats</a>
+  <a href="#reports-view">Reports</a>
   <a href="#records">Data</a>
 </nav>
 <aside id="workspace-sidebar" class="example-tools" aria-label="Example navigation">
@@ -1535,6 +1560,36 @@ body>.page-note,body>.endcta,body>footer{display:none}
     </div>
     <div class="platform-toolbar"></div>
     <div class="platform-table"></div>
+  </div>
+</section>
+
+<section id="reports-view" aria-labelledby="reports-view-title">
+  <div class="report-reader">
+    <header class="report-reader-header">
+      <h2 id="reports-view-title">Jasper’s reports</h2>
+      <div class="report-reader-switch" role="group" aria-label="Report format">
+        <button id="report-summary-button" type="button" aria-controls="report-summary-view" aria-pressed="true">Summary slides</button>
+        <button id="report-pdf-button" type="button" aria-controls="report-full-view" aria-pressed="false">Full assessment PDF</button>
+      </div>
+    </header>
+    <div id="report-summary-view" class="report-summary-view" aria-label="Summary slide deck">
+      <article class="report-slide" id="report-slide" aria-live="polite" aria-atomic="true"></article>
+      <div class="report-reader-actions">
+        <a href="Jasper Digital Twin Summary - 2026.pdf" download>Download summary PDF</a>
+        <nav class="report-slide-controls" aria-label="Summary slide controls">
+          <button id="report-slide-prev" type="button" aria-label="Previous slide">←</button>
+          <span id="report-slide-page"></span>
+          <button id="report-slide-next" type="button" aria-label="Next slide">→</button>
+        </nav>
+      </div>
+    </div>
+    <div id="report-full-view" class="report-full-view" aria-label="Full health assessment" hidden>
+      <div class="report-pdf-actions">
+        <a id="report-pdf-link" href="Digital Twin Care Health Assessment - 2026 - Updated.pdf" target="_blank" rel="noopener noreferrer">Open PDF in new tab</a>
+        <a href="Digital Twin Care Health Assessment - 2026 - Updated.pdf" download>Download PDF</a>
+      </div>
+      <iframe id="report-assessment-frame" title="Jasper Middendorp’s full health assessment PDF" loading="lazy"></iframe>
+    </div>
   </div>
 </section>
 
@@ -3445,6 +3500,82 @@ window.openLab = n => { const m = byName(n); if (m) openDrawer(m); };
       ["All ranges", ["Out of range","In range"], (row,value) => value === "Out of range" ? row.flagged : row.status === "In range"]
     ]
   });
+  const summarySlide = $("report-slide");
+  const summaryView = $("report-summary-view");
+  const fullView = $("report-full-view");
+  const pdfFrame = $("report-assessment-frame");
+  const summaryButton = $("report-summary-button");
+  const pdfButton = $("report-pdf-button");
+  const slidePrev = $("report-slide-prev");
+  const slideNext = $("report-slide-next");
+  const ldlReportMarker = byName("LDL Cholesterol");
+  const creatinineReportMarker = byName("Creatinine");
+  const uricReportMarker = byName("Uric Acid");
+  const weightChange = Number((WEIGHT.at(-1)[1] - WEIGHT[0][1]).toFixed(1));
+  const reportSeries = [
+    {
+      title:"Health assessment at a glance",
+      subtitle:"Jasper Middendorp · 2026 example assessment",
+      stats:[["Lab reports",String(records.length)],["Home measurements",String(WEIGHT.length + FAT.length + BP.length)],["Latest logged weight",WEIGHT.at(-1)[1] + " kg"]]
+    },
+    {
+      title:"Weight and home measurements",
+      subtitle:"The log runs from " + formatDate(WEIGHT[0][0]) + " through " + formatDate(WEIGHT.at(-1)[0]) + ".",
+      stats:[["Logged weight",WEIGHT[0][1] + " → " + WEIGHT.at(-1)[1] + " kg"],["Net change",(weightChange > 0 ? "+" : "") + weightChange + " kg"],["Latest blood pressure",BP.at(-1).slice(1).join("/") + " mmHg"]],
+      trend:{pts:WEIGHT}
+    },
+    {
+      title:"Key lab results",
+      subtitle:"Latest available values for each marker. The line shows LDL over time.",
+      stats:[["LDL cholesterol",ldlReportMarker.v + " " + ldlReportMarker.unit],["Creatinine",creatinineReportMarker.v + " " + creatinineReportMarker.unit],["Uric acid",uricReportMarker.v + " " + uricReportMarker.unit]],
+      trend:ldlReportMarker
+    },
+    {
+      title:"Goals in Jasper’s notes",
+      subtitle:"Self-reported goals for weight, body composition, and mobility.",
+      stats:NOTE.goals.filter(([name]) => ["Weight","Body fat","Mobility"].includes(name)).map(([name,value]) => [name,value])
+    }
+  ];
+  let slideIndex = 0;
+  function showReportSlide(index) {
+    slideIndex = Math.max(0, Math.min(index, reportSeries.length - 1));
+    const slide = reportSeries[slideIndex];
+    const metrics = H("dl",{class:"report-slide-metrics"});
+    const setText = (tag,value) => {
+      const element = H(tag);
+      element.textContent = value;
+      return element;
+    };
+    for (const [label,value] of slide.stats) {
+      const group = H("div");
+      group.append(setText("dt",label),setText("dd",value));
+      metrics.append(group);
+    }
+    summarySlide.replaceChildren(setText("h3",slide.title),setText("p",slide.subtitle),metrics);
+    if (slide.trend) spark(S("svg",{"aria-hidden":"true"},summarySlide),slide.trend);
+    summarySlide.scrollTop = 0;
+    slidePrev.disabled = slideIndex === 0;
+    slideNext.disabled = slideIndex === reportSeries.length - 1;
+    $("report-slide-page").textContent = (slideIndex + 1) + " / " + reportSeries.length;
+  }
+  function showReportPdf(show) {
+    summaryView.hidden = show;
+    fullView.hidden = !show;
+    summaryButton.setAttribute("aria-pressed",String(!show));
+    pdfButton.setAttribute("aria-pressed",String(show));
+    if (show && !pdfFrame.hasAttribute("src")) pdfFrame.src = $("report-pdf-link").href;
+  }
+  summaryButton.onclick = () => showReportPdf(false);
+  pdfButton.onclick = () => showReportPdf(true);
+  slidePrev.onclick = () => showReportSlide(slideIndex - 1);
+  slideNext.onclick = () => showReportSlide(slideIndex + 1);
+  summaryView.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      showReportSlide(slideIndex + (event.key === "ArrowLeft" ? -1 : 1));
+    }
+  });
+  showReportSlide(0);
   const reports = [
     {name:"Health Assessment", href:"Digital Twin Care Health Assessment - 2026 - Updated.pdf", subtitle:"2026 · PDF"},
     {name:"Digital Twin Summary", href:"Jasper Digital Twin Summary - 2026.pdf", subtitle:"2026 · PDF"}
@@ -4921,7 +5052,7 @@ document.querySelectorAll(".sechead .num b").forEach((b, k) => b.textContent = S
     document.body.toggleAttribute("data-stats-workspace", next === "stats");
     const dataView = dataSections.has(next);
     document.body.toggleAttribute("data-data-workspace", dataView);
-    document.body.toggleAttribute("data-summary-workspace", next === "patient-profile");
+    document.body.toggleAttribute("data-summary-workspace", ["patient-profile","reports-view"].includes(next));
     toggle.textContent = next === "model" ? "Organs" : next === "record-timeline" ? "Data types" : next === "goals" ? "Goals" : next === "stats" ? "Charts" : dataView ? "Data views" : "Sections";
     for (const tab of tabs) {
       if (tab.hash === (dataView ? "#records" : "#" + next)) tab.setAttribute("aria-current", "page");
