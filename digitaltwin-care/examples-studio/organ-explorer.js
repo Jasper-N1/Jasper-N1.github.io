@@ -18,14 +18,12 @@ const organs = [
   ["Prostate", ["FJ3139"], ["PSA (total)"], "PSA was 0.46, 0.32 and 0.46 µg/L across the three draws, all within the lab range. Jasper has no recorded prostate exam or imaging in this dataset."],
   ["Testes", ["testis"], [], "The record contains no testosterone, semen analysis or testicular imaging results. Testicular function and fertility remain unassessed here."],
   ["Pituitary gland", ["FJ1796"], ["TSH"], "TSH was 1.69, 2.89 and 2.37 mIU/L across the three draws, all within range. TSH is one signal the pituitary sends to the thyroid. The record cannot establish overall pituitary function from that test alone."],
-  ["Trachea", ["FJ2541"], [], "The record contains no bronchoscopy or airway imaging. Jasper’s trachea has no direct assessment in this dataset."],
-  ["Skin", ["FJ2810"], [], "The record contains no skin examination or biopsy results. There is no direct skin finding to summarize."]
+  ["Trachea", ["FJ2541"], [], "The record contains no bronchoscopy or airway imaging. Jasper’s trachea has no direct assessment in this dataset."]
 ];
 export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
   const trigger = document.querySelector("#organ-trigger");
   const options = document.querySelector("#organ-options");
   const dropdown = trigger.parentElement;
-  let selectedKey = "body";
   let updateModel = () => {};
   const stage = document.querySelector("#organ-stage");
   const status = stage.querySelector(".model-status");
@@ -35,6 +33,10 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 
   const choices = [["body", "Full body"], ...organs.map(([name], index) => [String(index), name])];
+  const requested = new URLSearchParams(location.search).get("organ")?.trim().toLowerCase();
+  const [initialKey, initialName] = choices.find(([, name]) => name.toLowerCase() === requested) ?? choices[0];
+  let selectedKey = initialKey;
+  trigger.textContent = initialName;
   const buttons = choices.map(([key, name]) => {
     const button = H("button", {type:"button", class:"organ-option", "aria-pressed":String(key === selectedKey)}, name);
     button.onclick = () => {
@@ -370,23 +372,53 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
       zoom = undefined;
     }
 
+    function slideBetweenOrgans(progress) {
+      const aspect = stage.clientWidth / stage.clientHeight;
+      const { organ, direction } = zoom;
+      const dx = direction.x / aspect, dy = direction.y;
+      const span = Math.max(Math.abs(dx), Math.abs(dy));
+      const axis = span ? new THREE.Vector2(dx / span, dy / span) : new THREE.Vector2(1, 0);
+      const eased = THREE.MathUtils.smoothstep(progress, 0, 1);
+      const frameOrgan = (group, offset) => {
+        const radius = radiusFor(group);
+        frameCamera(radius, {
+          x:axis.x * 2 * radius * aspect * offset,
+          y:axis.y * 2 * radius * offset
+        }, .38);
+      };
+
+      renderer.autoClear = false;
+      renderer.clear();
+      frameOrgan(active, eased);
+      paintLayer(1 - .35 * eased);
+      active.visible = false;
+      organ.visible = true;
+      frameOrgan(organ, eased - 1);
+      paintLayer(.65 + .35 * eased);
+      organ.visible = false;
+      active.visible = true;
+      renderer.autoClear = true;
+    }
+
     function draw(stamp) {
       frame = 0;
       if (!active || !visible) return;
       if (zoom) {
         zoom.started ??= stamp;
-        const progress = Math.min((stamp - zoom.started) / 1200, 1);
-        const eased = THREE.MathUtils.smoothstep(progress, 0, 1);
-        const target = zoom.organ.position.clone().multiplyScalar(eased);
-        const radius = THREE.MathUtils.lerp(radiusFor(body), radiusFor(zoom.organ), eased);
-        const tilt = THREE.MathUtils.smoothstep(progress, .48, 1) * .38;
-        frameCamera(radius, target, tilt);
+        const progress = Math.min((stamp - zoom.started) / (zoom.direction ? 650 : 1200), 1);
         if (progress === 1) {
           const { organ, name } = zoom;
           clearZoom();
           present(organ, name, 0);
           renderer.render(scene, camera);
+        } else if (zoom.direction) {
+          slideBetweenOrgans(progress);
         } else {
+          const eased = THREE.MathUtils.smoothstep(progress, 0, 1);
+          const target = zoom.organ.position.clone().multiplyScalar(eased);
+          const radius = THREE.MathUtils.lerp(radiusFor(body), radiusFor(zoom.organ), eased);
+          const tilt = THREE.MathUtils.smoothstep(progress, .48, 1) * .38;
+          frameCamera(radius, target, tilt);
           const bodyOpacity = 1 - THREE.MathUtils.smoothstep(progress, .24, .89);
           const organOpacity = THREE.MathUtils.smoothstep(progress, .38, .94);
           renderer.autoClear = false;
@@ -481,7 +513,8 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
       status.textContent = full ? "Loading full-body anatomy…" : "Loading " + organs[key][0].toLowerCase() + "…";
       setPlaying(false);
       try {
-        if (full || !reduce.matches) {
+        const fromOrgan = active && active !== body;
+        if (full || (!fromOrgan && !reduce.matches)) {
           bodyJob ??= loadBody().catch(error => {
             bodyJob = undefined;
             throw error;
@@ -489,12 +522,20 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
         }
         const organJob = full || groups.has(key) ? Promise.resolve() : loadOrgan(key).then(group => groups.set(key, group));
         // An isolated organ can still open if an unrelated full-body chunk fails.
-        const overview = full ? bodyJob : bodyJob?.catch(error => console.error(error));
+        const overview = full ? bodyJob : fromOrgan ? undefined : bodyJob?.catch(error => console.error(error));
         await Promise.all([organJob, overview]);
         if (token !== selection) return;
         const group = groups.get(key);
         const name = full ? undefined : organs[key][0].toLowerCase();
-        if (!full && !reduce.matches && body.userData.size) {
+        if (!full && !reduce.matches && fromOrgan && group !== active) {
+          group.rotation.y = 0;
+          group.visible = false;
+          scene.add(group);
+          zoom = { organ:group, name, direction:group.userData.origin.clone().sub(active.userData.origin) };
+          status.hidden = true;
+          renderer.domElement.setAttribute("aria-label", "Moving to " + name + " reference anatomy");
+          requestFrame();
+        } else if (!full && !reduce.matches && !fromOrgan && body.userData.size) {
           present(body, undefined, 0);
           group.position.copy(group.userData.origin).sub(body.userData.origin);
           group.rotation.y = 0;

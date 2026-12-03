@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="site-footer.css?v=1">
 <link rel="stylesheet" href="example-workspace.css">
 <script src="health-review.js"></script>
+<script src="examples-studio/measurement-csv.js"></script>
 <style>
 :root{
   --bg:#F3F2E9; --bg2:#EAE8DB; --ink:#1C1B17; --ink2:#5B594F; --ink3:#8F8C7F; --line:#D8D5C6;
@@ -54,47 +55,46 @@ section{position:relative}
 .cta:hover{background:#005A80;transform:scale(1.02)}
 
 
-/* hero */
-.examples-cover {
-  display: grid;
-  place-items: center;
-  grid-template-rows: minmax(0, 1fr);
-  height: min(100vw, calc(100svh - var(--bar)));
-  background:
-    linear-gradient(#dadde5, #dedee8, #dfe0e8, #dedee8, #d9dae3, #d6d9e4, #d6d9e4, #cfd2df, #c1c5d2) left / 50% 100% no-repeat,
-    linear-gradient(#d8d8e2, #d8d8e4, #d4d5e0, #d0d0dc, #ceccd8, #d0ceda, #d1d1dd, #ceccd8, #c2bfc9) right / 50% 100% no-repeat;
-}
-.hero-portrait {
-  display: block;
-  width: auto;
-  height: 100%;
-  max-width: 100%;
-  min-height: 0;
-  object-fit: contain;
-}
-body[data-example="jy"] .examples-cover{display:none}
 .example-tools{transition:opacity .24s ease,visibility .24s}
 @media(prefers-reduced-motion:reduce){.example-tools{transition:none}}
 
-#health-summary{padding-top:14px}
-.health-snapshot{padding-top:7px}
-.health-snapshot h2{font-size:clamp(27px,3.5vw,42px);line-height:1.1;margin:0 0 12px}
-.snapshot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.snapshot-panel{min-width:0;padding:clamp(13px,2vw,22px);border:var(--hair-soft);border-radius:10px;background:var(--paper)}
-.snapshot-panel-head{display:flex;justify-content:space-between;gap:6px 14px;align-items:baseline;flex-wrap:wrap;margin-bottom:9px}
-.snapshot-panel-head h3{margin:0;font-size:clamp(23px,3vw,33px)}
-.snapshot-panel-head a{color:var(--action);font-size:12px;text-underline-offset:3px}
-.snapshot-reading{width:100%;display:grid;grid-template-columns:minmax(75px,1.2fr) minmax(65px,.65fr) minmax(76px,1fr);align-items:center;gap:4px 12px;min-height:70px;padding:9px 0;font:inherit;text-align:left;border:0;border-top:var(--hair-soft);color:var(--ink);background:none;cursor:pointer;text-decoration:none}
-.snapshot-reading:hover strong{text-decoration:underline;text-underline-offset:3px}
-.snapshot-reading:focus-visible{outline:2px solid var(--action);outline-offset:2px}
-.snapshot-reading strong{display:block;font-size:14px;font-weight:600}
-.snapshot-context{display:block;margin-top:2px;color:var(--ink2);font-size:11px}
-.snapshot-context.outside{color:#9d3a27}
-.snapshot-value{display:block;text-align:right;white-space:nowrap;font:400 clamp(23px,3vw,34px)/1 var(--serif)}
-.snapshot-value small{display:block;margin-top:2px;color:var(--ink2);font:11px var(--sans)}
-.snapshot-reading svg{display:block;width:100%;height:auto;max-height:40px}
-@media(max-width:800px){.snapshot-grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:410px){.snapshot-reading{grid-template-columns:minmax(75px,1fr) minmax(52px,.55fr) minmax(73px,.8fr);gap:5px}.snapshot-panel-head h3{font-size:23px}}
+.record-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.record-overview article{padding:18px 20px}
+.record-overview h3{margin:0 0 8px;font:500 23px/1.2 var(--serif)}
+.record-overview p{margin:0 0 10px;font-size:14px;color:var(--ink2)}
+.record-overview a{color:var(--action);font-size:13px;font-weight:600;text-underline-offset:3px}
+.record-links{display:flex;flex-wrap:wrap;gap:6px 14px}
+/* Health histogram */
+.timeline-close{font:600 12px var(--sans);cursor:pointer;color:#174d62;background:transparent;border:1px solid transparent;border-radius:6px;padding:7px 10px}
+.timeline-document-list{display:grid;gap:6px;margin:8px 0 2px}
+.timeline-document-list a,.timeline-source-button{color:var(--action);font:600 12px var(--sans);text-underline-offset:2px}
+.timeline-source-button[hidden]{display:none}
+.timeline-source-button{display:block;margin:8px 0 0 20px;padding:5px 0;border:0;background:transparent;text-decoration:underline;cursor:pointer}
+.timeline-cluster{display:grid;gap:4px;margin:8px 0}
+.timeline-cluster button{border:var(--hair-soft);background:var(--paper);border-radius:4px;padding:5px 8px;text-align:left;color:var(--action);cursor:pointer}
+.timeline-detail{position:absolute;z-index:3;left:var(--event-x);top:calc(50% + 14px);transform:translateX(-50%);width:min(380px,calc(100% - 24px));max-height:45%;overflow:auto;padding:13px 16px;background:var(--paper);border:var(--hair-soft);border-radius:8px;box-shadow:0 10px 30px #174d6225}
+.timeline-close{float:right;margin:-5px -6px 0 4px}
+.timeline-detail time{color:var(--action);font-size:12px;font-weight:700}
+.timeline-detail article+article{border-top:var(--hair-soft);margin-top:8px;padding-top:8px}
+.timeline-detail h3{margin:2px 0 3px;font-size:16px}
+.timeline-detail p,.timeline-detail details{margin:3px 0 6px;font-size:13px;color:var(--ink2)}
+.timeline-detail summary{cursor:pointer;color:var(--action)}
+.timeline-detail ul{padding-left:17px}
+.timeline-rail{display:none}
+body[data-timeline-workspace] .timeline-rail{display:block}
+.timeline-person-name{margin:0 0 12px;padding-inline:7px;color:#17363f;font:600 16px/1.2 var(--sans)}
+.rail-heading{margin:14px 10px 5px;color:#526c70;font-size:11px;font-weight:700;letter-spacing:.05em}
+.timeline-filters{padding:0 4px 12px;border-bottom:var(--hair-soft)}
+.timeline-filters label{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:9px;padding:9px 6px;position:relative;border-radius:5px;cursor:pointer;font-size:13px;line-height:1.25}
+.timeline-filters label:hover,.timeline-filters label:focus-within{background:#e4eeeb}
+.timeline-filters input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.rail-dot{width:8px;height:8px;border-radius:50%;border:1px solid #799396;background:transparent}
+.timeline-filters input:checked+.rail-dot{border-color:var(--action);background:var(--action)}
+.timeline-filters input:not(:checked)~span,.timeline-filters small{color:#526c70}
+.timeline-filters input:focus-visible+.rail-dot{outline:2px solid var(--action);outline-offset:3px}
+.timeline-filters small{font-size:11px;font-variant-numeric:tabular-nums}
+
+@media(max-width:700px){.record-overview{grid-template-columns:minmax(0,1fr)}}
 
 .day-close{position:sticky;top:0;height:0;z-index:2;display:flex;justify-content:flex-end;padding:0 12px}
 .day-close button{margin-top:12px;width:40px;height:40px;border:var(--hair);border-radius:50%;background:var(--paper);color:var(--ink);font:400 25px/1 var(--sans);cursor:pointer}
@@ -118,13 +118,21 @@ body[data-example="jy"] .examples-cover{display:none}
 @media(max-width:1000px){.rings{grid-template-columns:1fr 1fr}.clockwrap{grid-template-columns:1fr}}
 
 /* Organ explorer */
-#model{scroll-margin-top:70px}
-#model .sechead{margin-bottom:20px}
-.model-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(255px,34%);gap:10px 16px;align-items:start;grid-template-rows:auto 1fr}
-.model-visual{grid-column:1;grid-row:1/3}
-.model-picker{grid-column:2;grid-row:1;position:relative;z-index:2}
-.model-results{grid-column:2;grid-row:2}
-.model-stage{position:relative;display:grid;place-items:center;min-height:clamp(430px,60svh,680px);overflow:hidden;border:var(--hair-soft);border-radius:14px;background:radial-gradient(ellipse at 50% 40%,#eff5f6,#d7e2e7)}
+ .anatomy-rail{display:none}
+body[data-anatomy-workspace] .anatomy-rail{display:block}
+body:is([data-timeline-workspace],[data-anatomy-workspace]) :is(.jasper-tools > nav,.jasper-tools > .example-tools-actions,.example-tools > .example-choice){display:none}
+.model-picker{position:relative;z-index:2;padding:10px 4px 13px}
+body[data-anatomy-workspace] .example-tools-panel{max-height:none;overflow:visible}
+.anatomy-rail .organ-options,.anatomy-rail .organ-options[data-above]{position:relative;inset:auto;margin-top:6px;max-height:min(55dvh,420px)}
+.model-results,.model-summary{padding:14px;border:var(--hair-soft);border-radius:8px;background:var(--paper)}
+.model-evidence{grid-column:2;grid-row:1/3;min-width:0;min-height:0;overflow:auto;align-self:stretch}
+.model-evidence h3{margin:0 0 7px;font-size:23px;line-height:1.1}
+.model-evidence p{margin:0 0 10px;font-size:13px;color:var(--ink2)}
+.model-evidence dl{margin:8px 0 0}
+.examples-main>#model{padding:12px 0;overflow:hidden}
+#model>.anatomy-canvas{width:100%;max-width:none;height:100%;padding-inline:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,26%);grid-template-rows:minmax(0,1fr) auto;gap:0 14px}
+@media(max-width:760px){.examples-main>#model{overflow:auto}#model>.anatomy-canvas{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:60dvh auto auto}.model-evidence{grid-column:1;grid-row:3;margin-top:12px}}
+.model-stage{position:relative;display:grid;place-items:center;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#eff6f5,#dfeff2)}
 .model-stage canvas,.model-placeholder{position:absolute;inset:0;width:100%;height:100%;display:block}
 .model-placeholder{pointer-events:none;object-fit:contain;padding:34px;box-sizing:border-box;opacity:.58}
 .model-stage[data-ready] .model-placeholder,.model-stage[data-organ] .model-placeholder{display:none}
@@ -146,9 +154,6 @@ body[data-example="jy"] .examples-cover{display:none}
 .organ-option[aria-pressed="true"]{font-weight:700}
 .organ-option[aria-pressed="true"]::after{content:"✓"}
 .organ-trigger:focus-visible,.organ-option:focus-visible{outline:2px solid var(--action);outline-offset:-2px}
-.model-card h3{margin:0 0 7px;font-size:27px;line-height:1.1}
-.model-card p{margin:0 0 10px;font-size:13px;color:var(--ink2)}
-.model-card dl{margin:8px 0 0}
 .model-summary{margin-top:12px}
 .model-summary h3{font-size:23px}
 .model-summary p{font-size:14px;line-height:1.55}
@@ -159,12 +164,8 @@ body[data-example="jy"] .examples-cover{display:none}
 .model-data-row dd[data-flag]{color:var(--flag)}
 .model-data-row small{display:block;color:var(--ink2);font-size:10px}
 .model-marker{border:0;background:none;color:var(--action);font:inherit;padding:0;text-align:left;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
-#model [hidden]{display:none}
-@media(max-width:760px){
-  .model-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
-  .model-picker,.model-visual,.model-results{grid-column:1;grid-row:auto}
-  .model-stage{min-height:clamp(310px,55svh,550px)}
-}
+#model [hidden],.anatomy-rail [hidden]{display:none}
+
  
 /* comprehensive health review */
 #health-review .sechead{margin-bottom:24px}
@@ -191,14 +192,32 @@ body[data-example="jy"] .examples-cover{display:none}
 
 /* medical analysis */
 #medical-analysis .sechead{margin-bottom:26px}
- #patient-profile{padding:clamp(24px,4.4vw,62px) 0;border-top:var(--hair-soft);scroll-margin-top:80px}
-#patient-profile h2{font-size:clamp(35px,5vw,67px);line-height:1;margin:8px 0 12px}
-.profile-lead{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:end;gap:clamp(16px,4vw,48px);margin-bottom:24px}
-.profile-deck{color:var(--ink2);max-width:62ch;margin:0;font-size:clamp(14px,1.6vw,18px)}
-.profile-facts{margin:0;border-top:2px solid #85aba9}
-.profile-facts>div{padding:8px 0;border-bottom:var(--hair-soft)}
-.profile-facts dt{font:500 10px/1.35 var(--mono);color:var(--ink2);text-transform:uppercase}
-.profile-facts dd{margin:3px 0 0;font-size:13px}
+#patient-profile{display:grid;grid-template-rows:minmax(0,1fr);padding:0;overflow:hidden;scroll-margin-top:0}
+.profile-hero{position:relative;min-height:0;overflow:hidden;isolation:isolate;background:#29262c;color:#fff}
+.profile-hero,.model-stage{touch-action:pan-x}
+.profile-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:57% 42%;z-index:-2}
+.profile-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#101415d9,transparent 40%)}
+ .profile-name{position:absolute;left:clamp(20px,5vw,76px);bottom:clamp(20px,4vw,62px);max-width:min(590px,calc(100% - 40px))}
+#patient-profile .profile-name h2{margin:0;font:500 clamp(38px,5.5vw,84px)/.98 var(--serif);letter-spacing:-.04em;color:#fff}
+.profile-name p{margin:10px 0 0;font-size:clamp(13px,1.5vw,17px);color:#e7eeec}
+.profile-hero::after{background:linear-gradient(0deg,#101415f2,transparent 57%),radial-gradient(ellipse at 96% 0%,#101415d9 0%,#10141565 31%,transparent 66%)}
+.profile-goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;margin:22px 0 0;padding:0;list-style:none}
+.profile-goals li{padding-top:7px;border-top:1px solid #f8f6ee65;font-size:clamp(12px,1.4vw,16px)}
+.profile-vitals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 13px;margin:0;padding:0}
+.profile-vitals dt{font-size:11px;color:#fff}
+.profile-vitals dd{margin:2px 0 0;font:600 clamp(15px,1.6vw,22px) var(--serif);color:#fff}
+.profile-strip{position:absolute;top:clamp(14px,3vw,46px);right:clamp(14px,4vw,58px);width:min(290px,44%);color:#fff;text-shadow:0 1px 5px #000}
+.profile-bio{margin:0 0 13px;color:#fff;font-size:clamp(11px,1.15vw,15px);line-height:1.45}
+.profile-vitals>div{border-top:1px solid #ffffff62;padding-top:4px}
+.profile-vitals>div:last-child{grid-column:1/-1}
+
+@media(max-width:620px){
+  .profile-hero>img{object-position:61% center}
+  .profile-goals{column-gap:12px}
+  .profile-vitals{gap:6px 8px}
+  .profile-vitals dt{font-size:9px}
+  .profile-vitals dd{font-size:14px}
+}
 .profile-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#d6e1da;
   border:1px solid #d6e1da;border-radius:9px;overflow:hidden}
 .profile-summary article{display:flex;flex-direction:column;padding:clamp(14px,2vw,24px);background:var(--paper)}
@@ -211,7 +230,7 @@ body[data-example="jy"] .examples-cover{display:none}
 .profile-detail{margin-top:13px}
 .profile-detail summary{cursor:pointer}
 .profile-detail p{max-width:75ch;margin:8px 0 0}
-@media(max-width:760px){.profile-lead,.profile-summary{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.profile-summary{grid-template-columns:minmax(0,1fr)}}
 .clinical-intro,.clinical-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .clinical-intro{align-items:start}
 .clinical-columns.clinical-impression{grid-template-columns:minmax(0,1fr)}
@@ -548,7 +567,57 @@ select,.sel{font:14px var(--sans);text-transform:none;letter-spacing:0;color:var
 .rp b{position:absolute;top:2px;width:10px;height:10px;border-radius:50%;margin-left:-5px}
 .dlb{font:12px var(--mono);border:0;background:var(--ink);color:var(--bg);border-radius:99px;padding:6px 12px;cursor:pointer}
 .dlb.ghost{background:transparent;color:var(--ink);border:var(--hair)}
-#rawtbl td{vertical-align:middle}
+/* Platform data views */
+.platform-view{background:#f3f6f5;color:#192423;overflow:auto}
+.platform-content{width:100%;max-width:none;padding:clamp(16px,3vw,42px)}
+.platform-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.platform-heading h2{margin:0;font:700 25px/1.2 var(--sans)}
+.platform-count{margin-left:10px;padding:3px 8px;border-radius:12px;background:#e5edeb;color:#405c57;font-size:12px;font-weight:500;vertical-align:middle}
+.platform-toolbar,.platform-pager{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.platform-toolbar{margin-bottom:14px}
+.platform-toolbar input[type="search"]{width:min(250px,100%)}
+.platform-view :is(input,select,.platform-pager button,.platform-export){height:34px;padding:5px 9px;border:1px solid #cbd8d6;border-radius:6px;background:#fff;color:#233b37;font:500 12px var(--sans)}
+.platform-export{display:inline-flex;align-items:center;text-decoration:none}
+.platform-table{overflow:auto;border:1px solid #cbd8d6;border-radius:8px;background:#fff}
+.platform-table table{width:100%;min-width:650px;border-collapse:collapse;text-align:left;font:500 13px var(--sans)}
+.platform-table :is(th,td){padding:9px 13px;border-bottom:1px solid #dce6e4}
+.platform-table th{background:#fbfdfc;font-weight:600;white-space:nowrap}
+.platform-sort{border:0;background:transparent;color:inherit;padding:0;font:inherit;cursor:pointer}
+.platform-sort span{margin-left:4px;color:#627b75}
+.platform-pager{justify-content:space-between;padding:10px 12px;color:#526a65;font:12px var(--sans)}
+.platform-pager>div{display:flex;align-items:center;gap:8px}
+.platform-pager button{cursor:pointer}
+.platform-pager button:disabled{opacity:.45;cursor:default}
+.platform-record-name{color:#1c5556;text-align:left;background:none;border:0;padding:0;font:600 13px var(--sans);cursor:pointer;text-decoration:none}
+.platform-record-name:hover{text-decoration:underline}
+.platform-subtitle{display:block;color:#526a65;font-size:11px;margin-top:3px}
+.platform-badge{display:inline-block;border-radius:12px;background:#e2f0e9;color:#305e4e;padding:3px 8px;font-size:11px;white-space:nowrap}
+.platform-badge[data-flag]{background:#f9e9e7;color:#9e392c}
+.platform-table svg{display:block;width:85px;height:24px}
+.patient-note-card{padding:16px;border:1px solid #cbd8d6;border-radius:8px;background:#fff}
+.patient-note-card h3{margin:0;font:600 15px var(--sans)}
+.patient-note-subtitle{margin:4px 0 0;color:#526a65;font:13px var(--sans)}
+.patient-note-text{margin:14px 0;font:14px/1.55 var(--sans);white-space:pre-wrap;overflow-wrap:anywhere}
+#patient-note-source[hidden]{display:none}
+.platform-empty{padding:32px 18px;text-align:center;color:#526a65}
+.platform-empty h3{margin:0 0 5px;color:#192423;font:700 17px var(--sans)}
+.platform-empty p{margin:0;font-size:13px}
+@media(max-width:480px){.workspace-view-tabs{overflow-x:auto;justify-content:safe center;gap:3px}.workspace-view-tabs a{flex:none}}
+#raw .platform-heading p{margin:5px 0 0;color:#526a65;font-size:13px}
+.data-actions,.data-records>div{display:flex;flex-wrap:wrap;gap:8px}
+#raw .platform-export{cursor:pointer;white-space:nowrap}
+#raw .platform-export[hidden]{display:none}
+.data-records[hidden]{display:none}
+.data-records{margin:0 0 14px}
+.data-records h3{margin:0 0 8px;font:600 13px var(--sans)}
+#rawtbl :is(td,th){vertical-align:top}
+#rawtbl .raw-number{text-align:right;font-variant-numeric:tabular-nums}
+#rawtbl .raw-row-actions{white-space:nowrap;text-align:right}
+#rawtbl .raw-fields{min-width:110px;max-width:360px;color:#526a65;font-size:12px}
+#rawtbl .raw-fields summary{cursor:pointer}
+#rawtbl .raw-fields p{margin:5px 0 0;overflow-wrap:anywhere}
+#rawtbl .platform-export{height:auto}
+
 @media(max-width:1000px){.exgrid,.tsgrid{grid-template-columns:1fr}.gfood{grid-template-columns:1fr}.xstats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:800px){
   .card,.spotc,.sechead > *{min-width:0}
@@ -574,20 +643,18 @@ body{overflow-x:clip}
 body[data-example="jy"] .jy-tools{display:block}
 body[data-example="jy"] .jasper-tools{display:none}
 .examples-main > section.sec{padding-block:clamp(28px,5vw,70px)}
-.examples-main .examples-cover{height:min(560px,78cqw);margin:12px 0 26px}
 .workspace-bar [hidden],.examples-main > [hidden],.example-tools[hidden]{display:none!important}
 
 .example-choice{position:relative;z-index:2}
-.example-name{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:9px 14px 8px;border:0;border-bottom:var(--hair-soft);border-radius:9px 9px 0 0;background:transparent;color:var(--ink);font:600 15px/1.1 var(--sans);text-align:left;cursor:pointer}
-.example-profile{display:flex;align-items:center;gap:10px;min-width:0}
-.example-avatar{width:34px;height:34px;flex:none;object-fit:cover;object-position:center;border-radius:50%;display:block;border:1px solid var(--line)}
-body[data-example="jy"] .example-avatar{display:none}
+.example-name{display:flex;align-items:center;gap:6px;min-height:36px;padding:0;border:0;background:transparent;color:var(--ink);font:500 15px var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .example-name:hover,.example-name[aria-expanded="true"]{color:var(--action)}
+.example-choice svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .example-name svg{color:var(--action);transition:transform .2s}
 .example-name[aria-expanded="true"] svg{transform:rotate(180deg)}
-.example-options{position:absolute;top:calc(100% + 5px);inset-inline:6px;max-width:260px;padding:4px;border:var(--hair);border-radius:8px;background:var(--paper);box-shadow:0 8px 22px #1c1b1726}
-.example-option{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:42px;padding:8px 10px;border:0;border-radius:5px;background:none;color:var(--ink);font:500 15px var(--sans);text-align:left;cursor:pointer}
-.example-option:hover{color:var(--action)}
+.example-options{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);width:220px;max-width:calc(100vw - 24px);padding:4px;border:var(--hair);border-radius:8px;background:var(--paper);box-shadow:0 8px 22px #1c1b1726}
+.example-option{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:42px;padding:8px 10px;border:0;border-radius:5px;background:none;color:var(--ink);font:500 15px var(--sans);text-align:left;white-space:nowrap;cursor:pointer}
+@media(max-width:760px){.example-options{left:auto;right:0;transform:none}}
+.example-option:is(:hover,:focus-visible){background:#e4eeeb;color:var(--action)}
 .example-option[aria-pressed="true"]{color:#005d7d;font-weight:600}
 .example-option:not([aria-pressed="true"]) svg{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.example-name svg{transition:none}}
@@ -638,7 +705,6 @@ body[data-example="jy"] .example-avatar{display:none}
   .examples-main{display:contents}
   .workspace-bar{grid-row:1}
   .example-tools{position:static;border-right:0;border-bottom:var(--hair-soft)}
-  .examples-main .examples-cover{height:min(420px,88vw)}
 }
 #day{width:min(1220px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:26px 0;border:var(--hair);border-radius:12px;background:var(--paper);color:var(--ink)}
 #day::backdrop{background:#14232b70}
@@ -693,7 +759,104 @@ button.report-source{background:none;border:0;padding:0;text-decoration:underlin
 @media(max-width:940px){.report-method ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.report-method ol{grid-template-columns:minmax(0,1fr)}}
 
+
+/* One-screen record workspace */
+body{height:100dvh;overflow:hidden}
+.examples-layout{width:100%;height:calc(100dvh - var(--bar));min-height:0;align-items:stretch;grid-template-columns:clamp(180px,17vw,248px) minmax(0,1fr);grid-template-rows:34px minmax(0,1fr)}
+.examples-layout>.example-tools{grid-row:2;grid-column:1;top:0;height:100%;min-height:0;overflow:auto}
+.examples-layout>.examples-main{grid-row:2;grid-column:-2/-1;display:grid;grid-template-rows:48px minmax(0,1fr);height:100%;min-height:0;overflow:hidden}
+body:is([data-timeline-workspace],[data-anatomy-workspace],[data-summary-workspace]) .examples-main{grid-template-rows:minmax(0,1fr)}
+body:is([data-goals-workspace],[data-stats-workspace]) .examples-main{grid-template-rows:minmax(0,1fr)}
+body:is([data-goals-workspace],[data-stats-workspace]) .workspace-bar,
+body:is([data-goals-workspace],[data-stats-workspace]) :is(#jasper-section-index,.jasper-tools>.example-tools-actions){display:none}
+body[data-goals-workspace] .examples-main>#goals,body[data-stats-workspace] .examples-main>#stats{grid-row:1}
+.goal-rail,.stats-rail,.data-rail{display:none}
+body[data-data-workspace] .data-rail{display:grid;gap:4px}
+.data-rail a{display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;border-left:2px solid transparent;border-radius:0;background:transparent}
+.data-rail a[aria-current]{border-left-color:var(--action);box-shadow:none}
+.data-rail-count{font-variant-numeric:tabular-nums;color:var(--ink2);font-size:11px}
+body[data-data-workspace] :is(#jasper-section-index,.jasper-tools>.example-tools-actions){display:none}
+@media(min-width:761px){
+ body[data-data-workspace] .workspace-bar{display:none}
+ body[data-data-workspace] .examples-main{grid-template-rows:minmax(0,1fr)}
+ body[data-data-workspace] .examples-main>section{grid-row:1}
+}
+body[data-goals-workspace] .goal-rail,body[data-stats-workspace] .stats-rail{display:block}
+:is(.goal-rail,.stats-rail) h2{margin:5px 7px 12px;font-size:22px}
+:is(.goal-rail,.stats-rail) button{display:block;width:100%;padding:10px 8px;text-align:left;border:0;border-radius:5px;background:none;color:var(--ink);font:500 13px var(--sans);cursor:pointer}
+:is(.goal-rail,.stats-rail) button:is(:hover,[aria-pressed="true"],[aria-current]){background:#e4eeeb;color:var(--action)}
+#goal-evidence .digest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#goal-evidence .goal-chart svg{height:clamp(126px,21dvh,228px)}
+.goal-chart .digest-value{font-size:25px}
+.goal-context{margin:0 0 14px;color:var(--ink2);font-size:14px}
+@media(max-width:760px){
+ body:is([data-goals-workspace],[data-stats-workspace]) .workspace-bar{display:block;position:absolute;top:calc(var(--bar) + 39px);left:15px;min-height:0;padding:0;border:0;background:transparent}
+ body:is([data-goals-workspace],[data-stats-workspace]) .workspace-bar>span{display:none}
+ .examples-main>:is(#goals,#stats){padding-top:43px}
+ #goal-evidence .digest-grid{grid-template-columns:minmax(0,1fr)}
+}
+body[data-summary-workspace] .examples-layout{grid-template-columns:minmax(0,1fr)}
+body[data-summary-workspace] :is(.examples-layout>.example-tools,.workspace-bar){display:none}
+.workspace-digest .wrap{width:100%;max-width:none;padding-inline:clamp(12px,3vw,40px)}
+.examples-main>#stats{overflow:hidden;padding-block:14px}
+#stats>.wrap{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px}
+#stats-title{font-size:clamp(26px,3vw,43px);margin:0}
+#stats-gallery{min-height:0;overflow:hidden}
+#stats-gallery [hidden]{display:none!important}
+.stats-group{height:100%;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+.stats-group>.wgrid{display:block;overflow:hidden;min-height:0}
+.stats-view-slot{max-width:100%;transform-origin:top center}
+.stats-pager,.stats-row-pager{display:flex;align-items:center;justify-content:center;gap:12px;font-size:12px;color:var(--ink2)}
+.stats-pager button,.stats-row-pager button{font:600 12px var(--sans);color:var(--action);border:var(--hair-soft);background:var(--paper);border-radius:6px;padding:6px 10px;cursor:pointer}
+.stats-pager button:disabled,.stats-row-pager button:disabled{opacity:.42;cursor:default}
+.stats-row-pager{margin-top:8px}
+.stats-row-hidden{display:none!important}
+@media(max-width:760px){.examples-main>#stats{padding-top:43px}}
+.stats-group h3{margin:0 0 8px;font-size:24px}
+.stats-group .stats-source{margin:0 0 12px;font-size:12px;color:var(--ink2)}
+.stats-group .wgrid{margin:0}
+.stats-group .stats-wide{grid-column:1/-1;min-width:0}
+.stats-group .stats-chart-controls{margin:8px 0}
+.stats-group .card{min-width:0}
+.stats-group .reveal{opacity:1;transform:none;transition:none}
+.stats-group .stats-chart-title{margin:0 0 10px;font-size:19px}
+.stats-group .stats-chart-frame svg{display:block;width:100%;max-height:55dvh}
+.stats-group .stats-day-button{margin-top:10px}
+.examples-main>.workspace-digest{padding-block:clamp(18px,4vw,48px)}
+.workspace-digest h2{font-size:clamp(33px,5vw,58px);margin:0 0 8px}
+.digest-lede{margin:0 0 20px;color:var(--ink2)}
+.digest-heading{margin:24px 0 9px;font-size:21px}
+.digest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.digest-item{min-width:0;padding:14px 16px;border:var(--hair-soft);border-radius:9px;background:var(--paper)}
+.digest-item h3{font:600 13px var(--sans);margin:0 0 6px}
+.digest-value{display:block;font:500 clamp(19px,2.8vw,29px)/1.14 var(--serif);color:var(--action);margin-bottom:6px}
+.digest-item p{font-size:12px;color:var(--ink2);margin:4px 0}
+.digest-item svg{display:block;width:100%;height:35px;margin:4px 0}
+.digest-item a{color:var(--action);font-size:12px}
+@media(max-width:760px){.digest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.workspace-view-tabs{gap:6px}.workspace-view-tabs a{padding-inline:4px}}
+.workspace-view-tabs{display:flex;grid-row:1;grid-column:1/-1;align-items:center;justify-content:center;gap:clamp(3px,1vw,16px);border-bottom:var(--hair-soft);font:600 clamp(10px,1vw,12px) var(--sans)}
+.workspace-view-tabs a{display:grid;place-items:center;height:100%;padding:0 clamp(2px,.45vw,7px);color:var(--ink2);text-decoration:none;border-bottom:2px solid transparent}
+.workspace-view-tabs a[aria-current]{color:var(--action);border-color:var(--action)}
+body[data-anatomy-workspace] .workspace-bar{display:none}
+body[data-timeline-workspace] .workspace-bar{display:none}
+@media(max-width:760px){
+  body:is([data-timeline-workspace],[data-anatomy-workspace]) .workspace-bar{display:block;position:absolute;top:calc(var(--bar) + 39px);left:15px;min-height:0;padding:0;border:0;background:transparent}
+  body:is([data-timeline-workspace],[data-anatomy-workspace]) .workspace-bar>span{display:none}
+}
+.examples-main>.workspace-bar{top:0}
+.examples-main>section{grid-row:2;overflow:auto;min-height:0}
+body:is([data-timeline-workspace],[data-anatomy-workspace],[data-summary-workspace]) .examples-main>section{grid-row:1}
+body[data-example="jy"] .examples-layout{grid-template-rows:0 minmax(0,1fr)}
+body[data-example="jy"] .workspace-view-tabs{display:none}
+.examples-main>section:not([data-workspace-active]){display:none!important}
+body>.page-note,body>.endcta,body>footer{display:none}
+@media(max-width:760px){
+ .examples-layout,.examples-layout:has(.example-tools[hidden]){display:grid;grid-template-columns:minmax(0,1fr)}
+ .examples-layout>.example-tools{position:absolute;top:calc(var(--bar) + 34px);left:0;width:min(86vw,310px);height:calc(100dvh - var(--bar) - 34px);z-index:20;box-shadow:0 6px 20px #1c1b1730}
+}
 </style>
+<link rel="stylesheet" href="examples-studio/heartbeat-timeline.css">
 </head>
 <body data-cover-visible>
 
@@ -702,7 +865,15 @@ button.report-source{background:none;border:0;padding:0;text-decoration:underlin
   <button class="primary-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation">Menu</button>
   <ul class="primary-links" id="primary-menu">
     <li><a href="product.html">Product</a></li>
-    <li><a href="examples.html" aria-current="page">Examples</a></li>
+    <li class="example-choice">
+      <button class="example-name" id="examplePicker" type="button" aria-label="Examples, Jasper Middendorp selected" aria-expanded="false" aria-controls="exampleOptions">
+        Examples <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="example-options" id="exampleOptions" role="group" aria-label="Example patients" hidden>
+        <button class="example-option" type="button" data-twin="jasper" aria-pressed="true">Jasper Middendorp <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button>
+        <button class="example-option" type="button" data-twin="jy" aria-pressed="false">Jean-Yves Sireau <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button>
+      </div>
+    </li>
     <li><a href="pricing.html">Pricing</a></li>
     <li><a href="about.html">About</a></li>
     <li><a href="privacy.html">Privacy</a></li>
@@ -711,65 +882,95 @@ button.report-source{background:none;border:0;padding:0;text-decoration:underlin
 </nav>
 
 <div class="examples-layout">
+<nav class="workspace-view-tabs" aria-label="Main views">
+  <a href="#patient-profile">Profile</a>
+  <a href="#record-timeline">Timeline</a>
+  <a href="#model">Anatomy</a>
+  <a href="#goals">Goals</a>
+  <a href="#stats">Stats</a>
+  <a href="#records">Data</a>
+</nav>
 <aside id="workspace-sidebar" class="example-tools" aria-label="Example navigation">
-  <div class="example-choice">
-    <button class="example-name" id="examplePicker" type="button" aria-label="Example twin: Jasper" aria-expanded="false" aria-controls="exampleOptions">
-      <span class="example-profile">
-        <img class="example-avatar" src="about/team/jasper-middendorp.webp" width="34" height="34" alt="">
-        <span id="currentExample">Jasper</span>
-      </span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-    </button>
-    <div class="example-options" id="exampleOptions" role="group" aria-label="Example twins" hidden>
-      <button class="example-option" type="button" data-twin="jasper" aria-pressed="true">Jasper <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button>
-      <button class="example-option" type="button" data-twin="jy" aria-pressed="false">JY <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button>
-    </div>
-  </div>
   <div class="example-tools-panel">
     <div class="jy-tools"><nav class="example-tools-sections" aria-label="JY’s health"><a href="#jyPreview" aria-current="page">Overview</a></nav></div>
     <div class="jasper-tools">
-    <nav class="example-tools-sections" aria-label="Explore Jasper’s health">
+    <div class="timeline-rail">
+      <h2 class="timeline-person-name">Jasper Middendorp</h2>
+      <p class="rail-heading" id="timeline-topics">Data types</p>
+      <div class="timeline-filters" id="timeline-filters" role="group" aria-labelledby="timeline-topics"></div>
+      <button type="button" id="timeline-source-button" class="timeline-source-button" hidden>Open source records</button>
+    </div>
+    <div class="anatomy-rail">
+      <div class="model-picker">
+        <span class="model-picker-label" id="organ-picker-label">Organs</span>
+        <div class="organ-dropdown">
+          <button class="organ-trigger" id="organ-trigger" type="button" aria-labelledby="organ-picker-label organ-trigger" aria-expanded="false" aria-controls="organ-options">Full body</button>
+          <div class="organ-options" id="organ-options" role="group" aria-labelledby="organ-picker-label" hidden></div>
+        </div>
+      </div>
+    </div>
+    <div class="goal-rail" id="goal-rail" role="group" aria-labelledby="goal-rail-title">
+      <h2 id="goal-rail-title">Goals</h2>
+    </div>
+    <nav class="stats-rail" id="stats-rail" aria-labelledby="stats-rail-title">
+      <h2 id="stats-rail-title">Stats</h2>
+    </nav>
+    <nav class="example-tools-sections data-rail" aria-label="Data views">
+      <a href="#records">Records<span class="data-rail-count"></span></a>
+      <a href="#reports">Reports<span class="data-rail-count"></span></a>
+      <a href="#patient-notes">Patient Notes<span class="data-rail-count"></span></a>
+      <a href="#biomarkers">Biomarkers<span class="data-rail-count"></span></a>
+      <a href="#diagnosis">Diagnosis<span class="data-rail-count"></span></a>
+      <a href="#procedures">Procedures<span class="data-rail-count"></span></a>
+      <a href="#genetics">Genetics<span class="data-rail-count"></span></a>
+      <a href="#medications">Medications<span class="data-rail-count"></span></a>
+      <a href="#supplements">Supplements<span class="data-rail-count"></span></a>
+      <a href="#meal-records">Meals<span class="data-rail-count"></span></a>
+      <a href="#exercise-records">Exercise<span class="data-rail-count"></span></a>
+      <a href="#wearable-records">Wearables<span class="data-rail-count"></span></a>
+      <a href="#sleep-records">Sleep &amp; recovery<span class="data-rail-count"></span></a>
+      <a href="#glucose-records">Glucose monitoring<span class="data-rail-count"></span></a>
+      <a href="#home-records">Home measurements<span class="data-rail-count"></span></a>
+      <a href="#raw">Raw datasets<span class="data-rail-count"></span></a>
+    </nav>
+    <nav class="example-tools-sections" id="jasper-section-index" aria-label="Explore Jasper’s health">
       <div class="example-index-group" role="group" aria-labelledby="exampleGroup0">
         <p class="example-tools-label" id="exampleGroup0">Overview</p>
         <ul>
+          <li><a href="#model">Anatomy explorer</a></li>
+          <li><a href="#health-summary">Health record overview</a></li>
+          <li><a href="#record-timeline">Health timeline</a></li>
           <li><a href="#patient-profile">Patient profile</a></li>
-          <li><a href="#health-summary">Health at a glance</a></li>
-          <li><a href="#model">Explore the twin</a></li>
-          <li><a href="#health-review">Comprehensive health review</a></li>
-          <li><a href="#medical-analysis">Medical analysis</a></li>
-          <li><a href="#labs">Lab markers</a></li>
-          <li><a href="#today">Daily overview</a></li>
         </ul>
       </div>
       <div class="example-index-group" role="group" aria-labelledby="exampleGroup1">
-        <p class="example-tools-label" id="exampleGroup1">Daily health</p>
+        <p class="example-tools-label" id="exampleGroup1">Measurements</p>
         <ul>
-          <li><a href="#food">Meals</a></li>
-          <li><a href="#wear">Sleep & recovery</a></li>
-          <li><a href="#train">Exercise</a></li>
-          <li><a href="#stress">Mindfulness & stress</a></li>
-        </ul>
-      </div>
-      <div class="example-index-group" role="group" aria-labelledby="exampleGroup2">
-        <p class="example-tools-label" id="exampleGroup2">Measurements</p>
-        <ul>
-          <li><a href="#body">Vitals & body composition</a></li>
+          <li><a href="#body">Vitals &amp; body composition</a></li>
+          <li><a href="#labs">Lab results</a></li>
           <li><a href="#cgm">Glucose monitoring</a></li>
         </ul>
       </div>
-      <div class="example-index-group" role="group" aria-labelledby="exampleGroup3">
-        <p class="example-tools-label" id="exampleGroup3">Health record</p>
+      <div class="example-index-group" role="group" aria-labelledby="exampleGroup2">
+        <p class="example-tools-label" id="exampleGroup2">Daily records</p>
         <ul>
+          <li><a href="#today">Daily overview</a></li>
+          <li><a href="#food">Meals</a></li>
           <li><a href="#supp">Supplements</a></li>
-          <li><a href="#dna">Genetics</a></li>
+          <li><a href="#train">Exercise</a></li>
+          <li><a href="#wear">Sleep &amp; recovery</a></li>
+          <li><a href="#stress">Mindfulness &amp; stress</a></li>
         </ul>
       </div>
-      <div class="example-index-group" role="group" aria-labelledby="exampleGroup4">
-        <p class="example-tools-label" id="exampleGroup4">Explore the data</p>
+      <div class="example-index-group" role="group" aria-labelledby="exampleGroup3">
+        <p class="example-tools-label" id="exampleGroup3">Assessment & evidence</p>
         <ul>
-          <li><a href="#corrsec">Patterns & connections</a></li>
+          <li><a href="#medical-analysis">Clinical summary</a></li>
+          <li><a href="#health-review">Comprehensive review</a></li>
+          <li><a href="#dna">Genetics</a></li>
+          <li><a href="#corrsec">Patterns &amp; connections</a></li>
           <li><a href="#lab">Data lab</a></li>
-          <li><a href="#raw">Raw data & downloads</a></li>
+          <li><a href="#raw">Raw data &amp; downloads</a></li>
           <li><a href="#sources">Data sources</a></li>
         </ul>
       </div>
@@ -792,31 +993,96 @@ button.report-source{background:none;border:0;padding:0;text-decoration:underlin
 </div>
 <section id="jyPreview" aria-labelledby="jyPreviewTitle">
   <div class="wrap">
-    <h2 id="jyPreviewTitle" tabindex="-1">Work in progress</h2>
+    <h2 id="jyPreviewTitle" tabindex="-1">Jean-Yves Sireau</h2>
+    <p>Profile in preparation.</p>
   </div>
 </section>
 
-<div class="examples-cover" id="examples-cover">
-      <img class="hero-portrait" src="jasper-portrait-original.webp" width="720" height="720" alt="Jasper smiling in a burgundy sweater" fetchpriority="high" decoding="async">
+<section id="model" class="sec" aria-label="Anatomy explorer">
+  <div class="wrap anatomy-canvas">
+    <div class="model-stage" id="organ-stage">
+      <img class="model-placeholder" src="examples-studio/twin-neutral.png" alt="" loading="lazy">
+      <p class="model-status" role="status">Loading reference anatomy…</p>
+      <button class="model-spin" type="button" hidden>Pause rotation</button>
     </div>
+    <p class="model-credit">Reference anatomy · <a href="https://jasper-n1.github.io/n1website-pages/heartbeat/models/ATTRIBUTION.md">BodyParts3D, © DBCLS · CC BY 4.0</a></p>
+    <aside class="model-evidence" aria-label="Jasper’s organ data">
+      <div class="model-results" id="organ-readings" aria-live="polite"></div>
+      <div class="model-summary" id="organ-summary" aria-live="polite"></div>
+    </aside>
+  </div>
+</section>
 
-<section id="patient-profile" aria-labelledby="patient-profile-title">
+<section id="goals" class="workspace-digest" aria-labelledby="goals-title">
   <div class="wrap">
-    <div class="profile-lead">
-      <div>
-        <p class="k">Patient profile</p>
-        <h2 id="patient-profile-title">Jasper Middendorp</h2>
-        <p class="profile-deck">At 39, Jasper returned to regular training after a year of travel and weight gain. He’s using weigh-ins, lab results and training logs to build a routine that supports strength, mobility and healthy ageing.</p>
-      </div>
-      <dl class="profile-facts">
-        <div><dt>At assessment</dt><dd>39 years · Male · 190 cm</dd></div>
-        <div><dt>Localisation</dt><dd>Kuala Lumpur area, Malaysia · Malaysia Time (UTC+8)</dd></div>
-        <div><dt>Background</dt><dd>Dutch · Engineering management · Mostly seated work</dd></div>
-        <div><dt>Typical sleep</dt><dd>6–7 hours per night · Self-reported</dd></div>
-        <div><dt>Health history</dt><dd>Never smoked or drank alcohol · no regular medication</dd></div>
-      </dl>
-    </div>
+    <h2 id="goals-title">Goals</h2>
+    <div id="goal-evidence" aria-live="polite"></div>
+  </div>
+</section>
 
+<section id="stats" class="workspace-digest" aria-labelledby="stats-title">
+  <div class="wrap">
+    <h2 id="stats-title">Stats</h2>
+    <div id="stats-gallery"></div>
+    <div class="stats-pager" role="group" aria-label="Charts in this group">
+      <button type="button" id="stats-prev">Previous chart</button>
+      <span id="stats-position" aria-live="polite"></span>
+      <button type="button" id="stats-next">Next chart</button>
+    </div>
+  </div>
+</section>
+
+<section id="health-summary" class="sec" aria-labelledby="record-overview-title">
+  <div class="wrap">
+    <div class="sechead">
+      <div>
+        <h2 id="record-overview-title">Health record <em>overview</em></h2>
+        <p class="lede">Jasper Middendorp · Age 39 at assessment · May 2025 to November 2026</p>
+      </div>
+    </div>
+    <div class="record-overview">
+      <article class="card">
+        <h3>Patient profile</h3>
+        <p>Height 190 cm. Returned to regular training in late 2026. Goals include weight management, strength, and mobility.</p>
+        <a href="#patient-profile">Patient history</a>
+      </article>
+      <article class="card">
+        <h3>Vitals and body composition</h3>
+        <p>Logged weight decreased from 88.1 to 81.9 kg. Latest home blood pressure was 132/62 mmHg on 26 November 2026. Body-fat values are device estimates.</p>
+        <a href="#body">Home measurements</a>
+      </article>
+      <article class="card">
+        <h3>Blood tests</h3>
+        <p>Three draws on 22 May 2025, 11 May 2026, and 18 November 2026. Latest LDL was 2.98 mmol/L, above the lab limit. Creatinine and uric acid were above range on two draws. November fasting glucose was below range at 3.77 mmol/L, with HbA1c within range at 35.63 mmol/mol.</p>
+        <p>The record also covers liver markers, electrolytes, blood count, inflammation, vitamins and iron, thyroid, immunity, and other tested markers.</p>
+        <a href="#labs" data-lab-category="Blood tests">Blood test results</a>
+      </article>
+      <article class="card" id="urine-overview">
+        <h3>Urine tests</h3>
+        <p>Dipstick protein was trace, negative, then trace. Ketones were negative on the first two draws and +++ in November. Microscopy recorded zero red and white blood cells across all three draws. The record contains no urine albumin-to-creatinine ratio.</p>
+        <a href="#labs" data-lab-category="Urine">Urinalysis results</a>
+      </article>
+      <article class="card">
+        <h3>Nutrition and supplements</h3>
+        <p>Reports a plant-forward, lower-carbohydrate diet. Creatine was logged at approximately 3 g/day from 31 August to 10 October 2026 and resumed on 17 October.</p>
+        <div class="record-links"><a href="#food">Meal entries</a><a href="#supp">Supplement log</a></div>
+      </article>
+      <article class="card">
+        <h3>Activity, sleep, and recovery</h3>
+        <p>Reports Brazilian jiu-jitsu, Pilates, and strength training, with 6–7 hours of sleep per night. Device, recovery, and stress previews are labeled where simulated.</p>
+        <div class="record-links"><a href="#train">Exercise</a><a href="#wear">Sleep &amp; recovery</a><a href="#stress">Stress</a></div>
+      </article>
+      <article class="card">
+        <h3>Glucose monitoring and genetics</h3>
+        <p>The continuous glucose monitoring and genetics previews are simulated. Measured fasting glucose and HbA1c are available in the blood test record.</p>
+        <div class="record-links"><a href="#cgm">Glucose monitoring</a><a href="#dna">Genetics</a></div>
+      </article>
+      <article class="card">
+        <h3>Sources and downloads</h3>
+        <p>Laboratory reports, home measurements, health notes, and supplement logs. Source labels identify measured, calculated, self-reported, and simulated data.</p>
+        <div class="record-links"><a href="#sources">Source records</a><a href="#raw">Downloads</a><a href="#medical-analysis">Clinical summary</a></div>
+      </article>
+    </div>
     <div class="profile-summary">
       <article>
         <h3>What he’s working toward</h3>
@@ -844,48 +1110,47 @@ button.report-source{background:none;border:0;padding:0;text-decoration:underlin
   </div>
 </section>
 
-<section id="health-summary" class="sec" aria-label="Health at a glance">
-  <div class="wrap">
-    <div class="health-snapshot" aria-labelledby="snapshot-title">
-      <h2 id="snapshot-title">Health at a glance</h2>
-      <div class="snapshot-grid">
-        <div class="snapshot-panel">
-          <div class="snapshot-panel-head"><h3>Lab results &amp; weight</h3><a href="#medical-analysis">Medical analysis ↓</a></div>
-          <div id="snapshot-recorded"></div>
-        </div>
-        <div class="snapshot-panel">
-          <div class="snapshot-panel-head"><h3>Wearable signals</h3><a href="#wear">Sleep &amp; recovery ↓</a></div>
-          <div id="snapshot-wearables"></div>
-        </div>
-      </div>
+<section id="record-timeline" aria-label="Jasper’s timeline">
+  <div class="tl-stage">
+    <div class="tl-layout-switch" role="group" aria-label="Timeline orientation">
+      <button type="button" data-tl-layout="vertical" aria-pressed="true" aria-controls="timeline-overview">Vertical</button>
+      <button type="button" data-tl-layout="horizontal" aria-pressed="false" aria-controls="timeline-overview">Horizontal</button>
     </div>
+    <div id="timeline-overview" class="tl-overview" data-layout="vertical" aria-label="Timeline overview" tabindex="0"></div>
+    <div class="timeline-detail" id="record-timeline-events" aria-label="Selected entry" hidden></div>
+    <dialog id="timeline-lab-dialog" class="tl-lab-dialog" aria-labelledby="timeline-lab-title">
+      <header>
+        <h3 id="timeline-lab-title">Laboratory report</h3>
+        <a id="timeline-lab-link" target="_blank" rel="noopener noreferrer">Open PDF in new tab</a>
+        <form method="dialog"><button type="submit">Close</button></form>
+      </header>
+      <iframe id="timeline-lab-frame" title="Original laboratory report PDF"></iframe>
+    </dialog>
+
   </div>
 </section>
 
-<section id="model" class="sec" aria-label="Explore the twin">
-  <div class="wrap">
-    <div class="sechead"><div><h2>Explore Jasper’s <em>twin.</em></h2></div></div>
-    <div class="model-layout">
-      <div class="model-card model-picker">
-        <span class="model-picker-label" id="organ-picker-label">Choose an organ</span>
-        <div class="organ-dropdown">
-          <button class="organ-trigger" id="organ-trigger" type="button" aria-labelledby="organ-picker-label organ-trigger" aria-expanded="false" aria-controls="organ-options">Full body</button>
-          <div class="organ-options" id="organ-options" role="group" aria-labelledby="organ-picker-label" hidden></div>
-        </div>
-      </div>
-      <div class="model-visual">
-        <div class="model-stage" id="organ-stage">
-          <img class="model-placeholder" src="examples-studio/twin-neutral.png" alt="" loading="lazy">
-          <p class="model-status" role="status">Loading reference anatomy…</p>
-          <button class="model-spin" type="button" hidden>Pause rotation</button>
-        </div>
-        <p class="model-credit">Reference anatomy · <a href="https://jasper-n1.github.io/n1website-pages/heartbeat/models/ATTRIBUTION.md">BodyParts3D, © DBCLS · CC BY 4.0</a></p>
-        <div class="model-card model-summary" id="organ-summary" aria-live="polite"></div>
-      </div>
-      <div class="model-card model-results" id="organ-readings" aria-live="polite"></div>
+<section id="patient-profile" aria-labelledby="patient-profile-title">
+  <div class="profile-hero">
+    <img src="examples-studio/profile-bjj-jasper.jpg" width="1536" height="1024" alt="Edited black-and-white jiu-jitsu image featuring Jasper Middendorp" fetchpriority="high">
+    <div class="profile-name">
+      <h2 id="patient-profile-title">Jasper Middendorp</h2>
+      <p>Brazilian jiu-jitsu · Kuala Lumpur</p>
+      <ul class="profile-goals" aria-label="Key goals">
+        <li>Lose weight</li>
+        <li>Get back to fitness</li>
+        <li>Support longevity and long-term fitness</li>
+        <li>Get rid of lower back pain</li>
+      </ul>
     </div>
+    <aside class="profile-strip" aria-label="Profile and key stats">
+      <p class="profile-bio">Software developer · Two kids<br>Kuala Lumpur, Malaysia</p>
+      <dl class="profile-vitals" id="profile-hero-stats" aria-label="Jasper’s key stats"></dl>
+    </aside>
   </div>
 </section>
+
+
 
 <section id="health-review" class="sec" aria-labelledby="health-review-title">
   <div class="wrap">
@@ -947,7 +1212,7 @@ button.report-source{background:none;border:0;padding:0;text-decoration:underlin
     <div class="clinical-columns clinical-impression">
       <article class="card clinical-brief">
         <h3>Overall impression</h3>
-        <p>Most November lab results were reassuring. Liver markers, blood counts, inflammation, thyroid, electrolytes and urine were within range. Vitamin D recovered, HbA1c improved and logged weight declined.</p>
+        <p>Most November lab results were reassuring. Liver markers, blood counts, inflammation, thyroid and electrolytes were within range. The November urine dipstick showed trace protein and +++ ketones. Vitamin D recovered, HbA1c improved and logged weight declined.</p>
         <p>The report prioritises persistent LDL elevation, recurring increases in creatinine and uric acid, and gaps in the home blood-pressure record. It also calls out sleep duration and baseline measures of strength and aerobic capacity.</p>
       </article>
     </div>
@@ -1140,7 +1405,7 @@ button.report-source{background:none;border:0;padding:0;text-decoration:underlin
       <div class="card c4"><div class="lab"><div><div class="k">Body fat · Omron estimate</div><h4>Toward 15%</h4></div></div><svg id="bf" viewBox="0 0 400 220" role="group" aria-label="Body fat readings, select a point to see its details"></svg>
         <div id="bodyDetail" class="body-detail" aria-live="polite" aria-atomic="true"></div></div>
       <div class="card c6"><div class="lab"><div><div class="k">Blood pressure · N1</div><h4>This week</h4></div><div style="text-align:right"><div class="stat">132/62<small>mmHg</small></div><div class="k">26 Nov</div></div></div><svg id="bp" viewBox="0 0 600 220"></svg></div>
-      <div class="card c6"><div class="lab"><div><div class="k">Goal tracker</div><h4>Distance to target</h4></div></div><div id="goals"></div></div>
+      <div class="card c6"><div class="lab"><div><div class="k">Goal tracker</div><h4>Distance to target</h4></div></div><div id="body-goal-tracker"></div></div>
     </div>
   </div>
 </section>
@@ -1232,15 +1497,198 @@ button.report-source{background:none;border:0;padding:0;text-decoration:underlin
   </div>
 </section>
 
-<section id="raw" class="sec">
-  <div class="wrap">
-    <div class="sechead">
-      <div><div class="num"><b>00</b> Raw data</div><h2>Everything.<br><em>Yours to take.</em></h2>
-      <p class="lede">Every dataset behind this page, with its source and size. Preview any of them, download it as CSV, or take the whole twin as one JSON file. The long-form report puts all of it in one 116-page PDF with every chart.</p></div>
-      <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end"><a class="cta" id="dlpdf" href="Digital Twin Care Health Assessment - 2026 - Updated.pdf" download style="border:0;cursor:pointer">Download the full report · PDF, 179 pages</a><button class="cta" id="dlall" style="border:0;cursor:pointer;background:var(--ink)">Download everything · JSON</button></div>
+<section id="records" class="platform-view" aria-labelledby="records-title">
+  <div class="wrap platform-content">
+    <div class="platform-heading">
+      <h2 id="records-title">Medical Records<span class="platform-count"></span></h2>
+      <a class="platform-export" href="#raw">Data exports</a>
     </div>
-    <div class="k" id="rawtotal" style="margin-bottom:10px"></div>
-    <div class="card" style="overflow-x:auto"><table class="gtbl" id="rawtbl"></table></div>
+    <div class="platform-toolbar"></div>
+    <div class="platform-table"></div>
+  </div>
+</section>
+
+<section id="biomarkers" class="platform-view" aria-labelledby="biomarkers-title">
+  <div class="wrap platform-content">
+    <div class="platform-heading">
+      <h2 id="biomarkers-title">Biomarkers<span class="platform-count"></span></h2>
+    </div>
+    <div class="platform-toolbar"></div>
+    <div class="platform-table"></div>
+  </div>
+</section>
+
+<section id="diagnosis" class="platform-view" aria-labelledby="diagnosis-title">
+  <div class="wrap platform-content">
+    <div class="platform-heading">
+      <h2 id="diagnosis-title">Diagnoses<span class="platform-count"></span></h2>
+    </div>
+    <div class="platform-toolbar"></div>
+    <div class="platform-table"></div>
+  </div>
+</section>
+
+<section id="procedures" class="platform-view" aria-labelledby="procedures-title">
+  <div class="wrap platform-content">
+    <div class="platform-heading">
+      <h2 id="procedures-title">Procedures<span class="platform-count"></span></h2>
+    </div>
+    <div class="platform-toolbar"></div>
+    <div class="platform-table"></div>
+  </div>
+</section>
+
+<section id="reports" class="platform-view" aria-labelledby="reports-title">
+  <div class="wrap platform-content">
+    <div class="platform-heading">
+      <h2 id="reports-title">Reports<span class="platform-count"></span></h2>
+    </div>
+    <div class="platform-toolbar"></div>
+    <div class="platform-table"></div>
+  </div>
+</section>
+
+<section id="patient-notes" class="platform-view" aria-labelledby="patient-notes-title">
+  <div class="wrap platform-content">
+    <div class="platform-heading">
+      <div>
+        <h2 id="patient-notes-title">Patient Notes</h2>
+        <p class="patient-note-subtitle">Note about Jasper Middendorp</p>
+      </div>
+    </div>
+    <article class="patient-note-card" aria-labelledby="patient-note-card-title">
+      <header>
+        <h3 id="patient-note-card-title">Patient note</h3>
+        <p class="patient-note-subtitle">Self-reported health background and daily routine</p>
+      </header>
+      <div id="patient-note-text" class="patient-note-text"></div>
+      <a id="patient-note-source" class="platform-export" target="_blank" rel="noopener noreferrer" hidden>Open original note</a>
+    </article>
+  </div>
+</section>
+
+<section id="genetics" class="platform-view" aria-labelledby="genetics-title">
+  <div class="wrap platform-content">
+    <div class="platform-heading">
+      <h2 id="genetics-title">Genetics<span class="platform-count"></span></h2>
+    </div>
+    <div class="platform-toolbar"></div>
+    <div class="platform-table"></div>
+  </div>
+</section>
+
+<section id="medications" class="platform-view" aria-labelledby="medications-title">
+  <div class="wrap platform-content">
+    <div class="platform-heading">
+      <h2 id="medications-title">Medications<span class="platform-count"></span></h2>
+    </div>
+    <div class="platform-toolbar"></div>
+    <div class="platform-table"></div>
+  </div>
+</section>
+
+<section id="supplements" class="platform-view" aria-labelledby="supplements-title">
+  <div class="wrap platform-content">
+    <div class="platform-heading">
+      <h2 id="supplements-title">Supplements<span class="platform-count"></span></h2>
+    </div>
+    <div class="platform-toolbar"></div>
+    <div class="platform-table"></div>
+  </div>
+</section>
+
+<section id="meal-records" class="platform-view" aria-labelledby="meal-records-title">
+  <div class="wrap platform-content">
+    <div class="platform-heading">
+      <h2 id="meal-records-title">Meals<span class="platform-count"></span></h2>
+      <a class="platform-export" href="#raw">Raw datasets</a>
+    </div>
+    <div class="platform-toolbar"></div>
+    <div class="platform-table"></div>
+  </div>
+</section>
+
+<section id="exercise-records" class="platform-view" aria-labelledby="exercise-records-title">
+  <div class="wrap platform-content">
+    <div class="platform-heading">
+      <h2 id="exercise-records-title">Exercise<span class="platform-count"></span></h2>
+      <a class="platform-export" href="#raw">Raw datasets</a>
+    </div>
+    <div class="platform-toolbar"></div>
+    <div class="platform-table"></div>
+  </div>
+</section>
+
+<section id="wearable-records" class="platform-view" aria-labelledby="wearable-records-title">
+  <div class="wrap platform-content">
+    <div class="platform-heading">
+      <h2 id="wearable-records-title">Wearables<span class="platform-count"></span></h2>
+      <a class="platform-export" href="#raw">Raw datasets</a>
+    </div>
+    <div class="platform-toolbar"></div>
+    <div class="platform-table"></div>
+  </div>
+</section>
+
+<section id="sleep-records" class="platform-view" aria-labelledby="sleep-records-title">
+  <div class="wrap platform-content">
+    <div class="platform-heading">
+      <h2 id="sleep-records-title">Sleep &amp; recovery<span class="platform-count"></span></h2>
+      <a class="platform-export" href="#raw">Raw datasets</a>
+    </div>
+    <div class="platform-toolbar"></div>
+    <div class="platform-table"></div>
+  </div>
+</section>
+
+<section id="glucose-records" class="platform-view" aria-labelledby="glucose-records-title">
+  <div class="wrap platform-content">
+    <div class="platform-heading">
+      <h2 id="glucose-records-title">Glucose monitoring<span class="platform-count"></span></h2>
+      <a class="platform-export" href="#raw">Raw datasets</a>
+    </div>
+    <div class="platform-toolbar"></div>
+    <div class="platform-table"></div>
+  </div>
+</section>
+
+<section id="home-records" class="platform-view" aria-labelledby="home-records-title">
+  <div class="wrap platform-content">
+    <div class="platform-heading">
+      <h2 id="home-records-title">Home measurements<span class="platform-count"></span></h2>
+      <a class="platform-export" href="#raw">Raw datasets</a>
+    </div>
+    <div class="platform-toolbar"></div>
+    <div class="platform-table"></div>
+  </div>
+</section>
+
+<section id="raw" class="platform-view" aria-labelledby="data-title">
+  <div class="wrap platform-content">
+    <div class="platform-heading">
+      <div>
+        <h2 id="data-title">Raw datasets<span class="platform-count" id="raw-count"></span></h2>
+        <p id="rawtotal"></p>
+      </div>
+      <div class="data-actions">
+        <a class="platform-export" id="dlpdf" href="Digital Twin Care Health Assessment - 2026 - Updated.pdf" download>Assessment PDF</a>
+        <button class="platform-export" id="dlall" type="button">Download all · JSON</button>
+      </div>
+    </div>
+    <div class="platform-toolbar">
+      <label for="measurement-csv">Import measurements</label>
+      <input type="file" accept=".csv,text/csv" id="measurement-csv">
+      <a class="platform-export" download="measurement-template.csv" href="data:text/csv,dataset%2Cdate%2Cmarker%2Cunit%2Cvalue%2Ckg%2Cpercent%2Csystolic%2Cdiastolic%2Cbpm%2Cglucose%2Ctime%0A">Download CSV template</a>
+      <button class="platform-export" id="measurement-csv-reset" type="button" hidden>Reset imported values</button>
+      <span id="measurement-csv-status" role="status"></span>
+    </div>
+    <div class="data-records" id="data-records" hidden>
+      <h3>Original records</h3>
+      <div id="data-record-links"></div>
+    </div>
+    <div class="platform-table" role="region" aria-label="Datasets" tabindex="0">
+      <table id="rawtbl"></table>
+    </div>
   </div>
 </section>
 
@@ -1278,7 +1726,7 @@ button.report-source{background:none;border:0;padding:0;text-decoration:underlin
 
 <script>
 // All values exactly as held in N1 (read 2026-11-26). [name, unit, low, high, group, [[date,value],...]]
-const LABS = [
+let LABS = [
 ["Total Cholesterol","mmol/L",null,5.2,"Lipids",[["2025-05-22",5.06],["2026-05-11",5.41],["2026-11-18",4.74]]],
 ["LDL Cholesterol","mmol/L",null,2.58,"Lipids",[["2025-05-22",3.34],["2026-05-11",3.61],["2026-11-18",2.98]]],
 ["HDL Cholesterol","mmol/L",1.03,null,"Lipids",[["2025-05-22",1.29],["2026-05-11",1.41],["2026-11-18",1.22]]],
@@ -1352,9 +1800,11 @@ const QUAL = [
 ["Urine casts","normal"],["Urine epithelial cells","normal"],["Urine bacteria","normal"],["Other findings (blood, urine)","normal"],
 ["ABO and Rh blood group","on file"]
 ].filter(q=>q[1]);
-const WEIGHT = [["2026-09-01",88.1],["2026-09-03",86.5],["2026-09-03",87.8],["2026-09-03",87.4],["2026-09-08",87.6],["2026-09-10",87.4],["2026-09-10",85.7],["2026-09-11",87.2],["2026-09-11",86.4],["2026-09-14",86.8],["2026-09-15",85.2],["2026-09-15",86.8],["2026-09-17",86.0],["2026-09-17",87.0],["2026-09-18",86.0],["2026-09-18",85.9],["2026-09-21",85.8],["2026-09-24",86.0],["2026-09-24",85.4],["2026-09-24",86.1],["2026-09-27",84.9],["2026-09-27",85.1],["2026-09-29",85.2],["2026-10-01",85.7],["2026-10-01",85.6],["2026-10-13",87.5],["2026-10-15",85.8],["2026-10-20",84.5],["2026-10-20",85.4],["2026-10-22",84.5],["2026-11-04",84.0],["2026-11-05",84.4],["2026-11-10",83.1],["2026-11-11",84.8],["2026-11-11",83.2],["2026-11-12",82.9],["2026-11-12",82.6],["2026-11-13",84.4],["2026-11-13",82.8],["2026-11-14",83.0],["2026-11-14",84.6],["2026-11-15",83.6],["2026-11-15",82.7],["2026-11-16",82.7],["2026-11-16",84.4],["2026-11-17",82.6],["2026-11-18",82.0],["2026-11-19",82.1],["2026-11-20",82.2],["2026-11-21",81.5],["2026-11-22",82.3],["2026-11-26",81.9]];
-const FAT = [["2026-11-10",16.0],["2026-11-11",17.9],["2026-11-11",17.8],["2026-11-12",15.9],["2026-11-12",17.8],["2026-11-13",17.4],["2026-11-13",17.6],["2026-11-21",15.6],["2026-11-22",16.6]];
-const BP = [["2026-11-23",127,74],["2026-11-23",122,65],["2026-11-25",116,69],["2026-11-26",132,62]];
+let WEIGHT = [["2026-09-01",88.1],["2026-09-03",86.5],["2026-09-03",87.8],["2026-09-03",87.4],["2026-09-08",87.6],["2026-09-10",87.4],["2026-09-10",85.7],["2026-09-11",87.2],["2026-09-11",86.4],["2026-09-14",86.8],["2026-09-15",85.2],["2026-09-15",86.8],["2026-09-17",86.0],["2026-09-17",87.0],["2026-09-18",86.0],["2026-09-18",85.9],["2026-09-21",85.8],["2026-09-24",86.0],["2026-09-24",85.4],["2026-09-24",86.1],["2026-09-27",84.9],["2026-09-27",85.1],["2026-09-29",85.2],["2026-10-01",85.7],["2026-10-01",85.6],["2026-10-13",87.5],["2026-10-15",85.8],["2026-10-20",84.5],["2026-10-20",85.4],["2026-10-22",84.5],["2026-11-04",84.0],["2026-11-05",84.4],["2026-11-10",83.1],["2026-11-11",84.8],["2026-11-11",83.2],["2026-11-12",82.9],["2026-11-12",82.6],["2026-11-13",84.4],["2026-11-13",82.8],["2026-11-14",83.0],["2026-11-14",84.6],["2026-11-15",83.6],["2026-11-15",82.7],["2026-11-16",82.7],["2026-11-16",84.4],["2026-11-17",82.6],["2026-11-18",82.0],["2026-11-19",82.1],["2026-11-20",82.2],["2026-11-21",81.5],["2026-11-22",82.3],["2026-11-26",81.9]];
+let FAT = [["2026-11-10",16.0],["2026-11-11",17.9],["2026-11-11",17.8],["2026-11-12",15.9],["2026-11-12",17.8],["2026-11-13",17.4],["2026-11-13",17.6],["2026-11-21",15.6],["2026-11-22",16.6]];
+let BP = [["2026-11-23",127,74],["2026-11-23",122,65],["2026-11-25",116,69],["2026-11-26",132,62]];
+({labs:LABS,weight:WEIGHT,fat:FAT,bp:BP} = measurementCSV.load({labs:LABS,weight:WEIGHT,fat:FAT,bp:BP}));
+measurementCSV.mount(LABS);
 const SUPPS = [
 ["Vitamin D3","1000 IU daily","2026-08-31","2026-11-01"],
 ["Vitamin D3","2000 IU daily","2026-11-01",null],
@@ -1754,12 +2204,656 @@ const L = LABS.map(([name, unit, lo, hi, group, pts]) => {
 });
 const byName = n => L.find(x => x.name === n);
 
-import("./examples-studio/organ-explorer.js?v=picker-pointer")
+import("./examples-studio/organ-explorer.js?v=organ-selection")
   .then(({ mountOrganExplorer }) => mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }))
   .catch(error => {
     $("organ-stage").querySelector(".model-status").textContent = "The organ explorer could not load.";
     console.error(error);
   });
+
+/* Health timeline */
+{
+  const events = new Map();
+  const add = (date, title, description, source, highlight = false, detail = []) => {
+    if (!events.has(date)) events.set(date, []);
+    events.get(date).push({title, description, source, highlight, detail});
+  };
+  add("1986-12-29", "Birth", "Vaginal birth after more than 30 hours of labor, per family report. The family described a chin-up head position called sterrenkijker, associated with the sunny-side-up or occiput posterior (OP) position.", "Family-reported birth history", true);
+  add("1986-12-29", "Three days in an incubator", "Jasper was reportedly blue at birth and spent the first three days in a neonatal incubator (couveuse). No known lasting effects were reported.", "Family-reported birth history", true);
+  add("1994-12", "Childhood", "Generally healthy in childhood. At around age eight, Jasper fell and needed stitches in his chin. The date is approximate.", "Self-reported", true);
+  add("2006", "Moved to Amsterdam", "Jasper moved out of his family home and moved to Amsterdam at age 19. He lived there until early 2023. The start year is approximate.", "Self-reported · Approximate year", true);
+  add("2006-06", "Wisdom tooth removed at 19", "Jasper recalls a wisdom tooth extraction at age 19. June and the lower-left wisdom tooth (38) are placeholders.", "Self-reported age · Placeholder month and tooth", true);
+  add("2011-10", "Wisdom tooth removed at 24", "Jasper recalls a second wisdom tooth extraction at age 24. October and the upper-right wisdom tooth (18) are placeholders.", "Self-reported age · Placeholder month and tooth", true);
+  add("2013-10", "First child born", "Around the first pregnancy and in the months after the birth, Jasper’s weight rose from 82.1 kg to a peak of 87 kg. He later lost the weight.", "Self-reported", true);
+  add("2017-10", "Second child born", "Around the second pregnancy and in the months after the birth, Jasper’s weight rose from 83.4 kg to a peak of 89 kg.", "Self-reported", true);
+  add("2012-02", "Graduated from the University of Amsterdam", "Jasper graduated from the University of Amsterdam in February 2012.", "Self-reported", true);
+  add("2017-03", "Started meditating", "Approximate timing based on Jasper’s recollection of starting in March, about two years after Reflow began. The month and year are provisional.", "Self-reported · Estimated date", true);
+  add("2026-02", "Moved to Vanuatu", "Jasper lived in Vanuatu for three months, from February through April 2026.", "Self-reported", true);
+  add("2023-01", "Moved to Mallorca, Spain", "Jasper moved from Amsterdam to Mallorca in January 2023, where he lived before moving to Vanuatu.", "Self-reported", true);
+  add("2024-07-18", "Psilocybin retreat", "Jasper attended a psilocybin retreat on 18 July 2024.", "Self-reported", true);
+  add("2024-12", "Leg skin infection", "Around Christmas 2024, Jasper recalls a leg infection after squeezing an inflamed hair follicle. He reports taking antibiotics, being unable to walk for about two hours, and still having a visible mark.", "Self-reported · Approximate date", true);
+  add("2026-05", "Moved to Valencia, Spain", "Moved to Valencia directly after Vanuatu. May is an estimate based on Vanuatu ending in April.", "Self-reported · Estimated month", true);
+  add("2026-07", "Travelled after Valencia", "Travelled before settling in Kuala Lumpur on 1 September. July is a provisional start month.", "Self-reported · Estimated month", true);
+  add("2026-09-01", "Moved to Kuala Lumpur, Malaysia", "Settled in Kuala Lumpur on 1 September 2026 after travelling.", "Self-reported", true);
+  add("2026-08", "Return to training and slow-carb diet", "Restarted Brazilian jiu-jitsu and Pilates in late August and adopted a plant-forward slow-carb diet. Exact start dates were unrecorded.", "Self-reported", true);
+  add("2026-08", "Started the Slow Carb Diet", "Started a plant-forward Slow Carb Diet in late August 2026. Meal notes include tofu, vegetables, beans, eggs, and protein shakes.", "Self-reported diet notes", true);
+  add(NOTE.lift.start, "Started strength training", "Added resistance training. The recorded plan aimed for about 30 minutes per session, with a warm-up and two working sets per lift.", "Self-reported training plan", true);
+  add("2026-10-02", "Paused the Slow Carb Diet", "Took a short break from 2–4 October. The meal notes mention bread, grains, and fruit.", "Self-reported meal notes", true);
+  add("2026-10-12", "Restarted the Slow Carb Diet", "Back to slow-carb meals by 12 October. The first available meal note after the break lists a shake, chicken-mushroom soup, bean salad, dhal, eggs, and vegetables. The exact restart date is unknown.", "Self-reported meal notes", true);
+
+  add("2026-12-03", "Low back discomfort", "Reports mild, bothersome low back discomfort beginning roughly two to three years before intake and becoming more noticeable about a year before intake. Reports improvement with stretching, exercise, and weight loss.", "Self-reported intake · Onset approximate", true);
+  add("2026-12-03", "Cholesterol follow-up", "Recalls first being told his cholesterol was elevated after his second blood test. Reports no other abnormal routine screening results that required follow-up.", "Self-reported intake", true);
+  add("2026-12-03", "Family health history", "An uncle with diabetes since childhood died of a heart attack at about 55. Both paternal grandparents died of heart-related problems at around 70. His other grandmother died of brain cancer at around 76. His other grandfather is alive at about 100, and both parents are alive.", "Self-reported intake", true);
+  add("2026-12-03", "Allergies and injury history", "No known medication, food, or insect-sting allergies. Reports no concussion, significant fracture, dislocation or sports injury. Reported procedures include childhood chin stitches and two wisdom tooth extractions.", "Self-reported intake", true);
+
+  const urinalysis = [
+    ["Trace", "Negative", "Turbid", "+", "+"],
+    ["Negative", "Negative", "Clear", "Not detected", "Not detected"],
+    ["Trace", "+++", "Clear", "Not detected", "Normal"]
+  ];
+  const documents = new Map();
+  RECORDS.filter(([type]) => type === "Laboratory report").forEach(([, date, , , reference], index) => {
+    const results = L.flatMap(marker => {
+      const point = marker.pts.find(([day]) => day === date);
+      if (!point) return [];
+      const value = point[1];
+      const status = marker.hi != null && value > marker.hi ? " · Above range"
+        : marker.lo != null && value < marker.lo ? " · Below range" : "";
+      return [[marker.name, [value, marker.unit].filter(text => text !== "").join(" ") + status]];
+    });
+    const result = name => results.find(([label]) => label === name)?.[1] ?? "—";
+    const [protein, ketones, appearance, bilirubin, urobilinogen] = urinalysis[index];
+    results.push(["Urine protein · dipstick", protein], ["Urine ketones · dipstick", ketones],
+      ["Urine appearance", appearance], ["Urine bilirubin", bilirubin], ["Urine urobilinogen", urobilinogen],
+      ["Urine nitrite", "Not detected"], ["Urine leukocyte esterase", "Not detected"]);
+    documents.set(date, {label:"Original laboratory report · " + reference.split("_").at(-1), path:"/lab-" + date});
+    add(date, "Laboratory report", "Original report containing the complete draw and urinalysis.", "Source document");
+    const blood = results.filter(([name]) => !name.startsWith("Urine "));
+    const urine = results.filter(([name]) => name.startsWith("Urine "));
+    add(date, "Blood tests", "LDL " + result("LDL Cholesterol") + " · Creatinine " + result("Creatinine") + ".", "Laboratory record", true, blood);
+    add(date, "Urine tests", "Protein " + protein + " · Ketones " + ketones + ".", "Laboratory record", true, urine);
+  });
+
+  const importedLabDates = [...new Set(L.flatMap(marker => marker.pts.map(([date]) => date)))].filter(date => !documents.has(date));
+  for (const date of importedLabDates) {
+    const readings = L.flatMap(marker => marker.pts.filter(([day]) => day === date).map(([,value]) => [marker.name, value + " " + marker.unit]));
+    add(date, "Blood tests", readings.length + " imported results", "Imported CSV", true, readings);
+  }
+  for (const [name, dose, start, end] of SUPPS) {
+    if (start) {
+      const previous = SUPPS.find(([item, , , stop]) => item === name && stop && stop <= start);
+      const title = previous ? name + (previous[3] === start ? " dose changed" : " resumed") : name + " started";
+      add(start, title, previous && previous[3] === start ? previous[1] + " → " + dose : dose, "Supplement log", true);
+    }
+    if (end && !SUPPS.some(([next, , date]) => next === name && date === end)) {
+      add(end, name + " paused", "Previous intake: " + dose, "Supplement log", true);
+    }
+  }
+  for (const [index, [date, weight]] of WEIGHT.entries()) add(date, "Weight", weight + " kg", measurementCSV.source("weight",date,"Weight log"), index === 0 || index === WEIGHT.length - 1);
+  for (const [date, fat] of FAT) add(date, "Body fat", fat + "%", measurementCSV.source("fat",date,"Home device estimate"));
+  for (const [date, systolic, diastolic] of BP) add(date, "Home blood pressure", systolic + "/" + diastolic + " mmHg", measurementCSV.source("bp",date,"Home measurement"), date === BP.at(-1)[0]);
+  for (const [date, entry] of NOTE.meals) add(date, "Meal note", entry, "Self-reported");
+
+  for (const [index, day] of DAY.entries()) {
+    add(day.d, "Wearable readings", day.sleep + " h sleep · " + day.rhr + " bpm resting heart rate · " + day.hrv + " ms HRV", "Simulated wearable");
+    if (day.bjj || day.pil || day.lift) {
+      const activities = [day.bjj && "Brazilian jiu-jitsu", day.pil && "Pilates", day.lift && "Strength training"].filter(Boolean);
+      add(day.d, "Exercise activity", activities.join(" · "), "Simulated exercise");
+    }
+    const glucose = window.SIM.CGM[index]?.filter(Number.isFinite);
+    if (glucose?.length) {
+      add(day.d, "Glucose monitoring", "Daily mean " + avg(glucose).toFixed(1) + " mmol/L · " + glucose.length + " readings", "Simulated glucose monitor");
+    }
+  }
+
+  const detailPanel = $("record-timeline-events");
+  const scene = $("record-timeline");
+  const stamp = date => date === "undated" ? Infinity : Date.parse(date.length === 7 ? date + "-01" : date);
+  const label = date => date === "undated" ? "Date unconfirmed" : date.length === 4 ? (date === "2006" ? "Around " + date : date) : date.length === 7 ? MON[Number(date.slice(5)) - 1] + " " + date.slice(0, 4) : fd(date, true);
+  const chronological = (a,b) => stamp(a.date) - stamp(b.date);
+  const entryDateLabel = (date,event) => event.title === "Moved to Vanuatu" ? "February–April 2026" : (event.title === "Restarted the Slow Carb Diet" ? "By " : event.source.includes("Estimated month") || event.title === "Started meditating" ? "Around " : "") + label(date);
+  const categoryFor = {
+    Birth:"Life events", "Three days in an incubator":"Life events", Childhood:"Life events", "Wisdom tooth removed at 19":"Life events", "Wisdom tooth removed at 24":"Life events", "Graduated from the University of Amsterdam":"Life events", "Started meditating":"Life events", "Psilocybin retreat":"Life events", "Moved to Amsterdam":"Life events", "Moved to Mallorca, Spain":"Life events", "Moved to Vanuatu":"Life events", "Moved to Valencia, Spain":"Life events", "Travelled after Valencia":"Life events", "Moved to Kuala Lumpur, Malaysia":"Life events", "First child born":"Life events", "Second child born":"Life events",
+    "Laboratory report":"Records", "Blood tests":"Blood tests", "Urine tests":"Urine tests",
+    Weight:"Home measurements", "Body fat":"Home measurements", "Home blood pressure":"Home measurements",
+    "Meal note":"Meals", "Wearable readings":"Wearables", "Exercise activity":"Exercise", "Glucose monitoring":"Glucose monitoring"
+  };
+  const laneFor = event => event.category ?? categoryFor[event.title] ?? (event.source === "Supplement log" ? "Supplements" : "Health notes");
+  const recorded = ["Life events", "Recorded monitoring", "Blood tests", "Urine tests", "Home measurements", "Supplements", "Meals", "Health notes", "Records"];
+  const simulated = ["Wearables", "Exercise", "Glucose monitoring"];
+  const categories = [...recorded, ...simulated];
+  const enabled = new Set(recorded);
+  const entries = [...events].flatMap(([date, items]) => items.map(event => ({date, event, category:laneFor(event)})));
+  const counts = new Map(categories.map(category => [category, entries.filter(entry => entry.category === category).length]));
+  for (const category of categories) {
+    const label = H("label");
+    if (category === simulated[0]) $("timeline-filters").append(H("p", {class:"rail-heading"}, "Simulated"));
+    const input = H("input", enabled.has(category) ? {type:"checkbox", checked:""} : {type:"checkbox"});
+    label.append(input, H("span", {class:"rail-dot","aria-hidden":"true"}), H("span", {}, category), H("small", {}, counts.get(category)));
+    input.dataset.timelineCategory = category;
+    input.onchange = () => {
+      if (input.checked) enabled.add(category);
+      else enabled.delete(category);
+      renderOverview();
+    };
+    $("timeline-filters").append(label);
+  }
+
+  const localRecords = location.protocol === "http:" && ["127.0.0.1", "localhost"].includes(location.hostname);
+  const sourceButton = $("timeline-source-button");
+  const sourceLink = ({label, path}) => H("a", {
+    href:"http://127.0.0.1:8895" + path,
+    target:"_blank", rel:"noopener noreferrer"
+  }, label);
+
+  const labDialog = $("timeline-lab-dialog");
+  const labFrame = $("timeline-lab-frame");
+  labDialog.addEventListener("close", () => {
+    if (!labDialog.open) labFrame.removeAttribute("src");
+  });
+
+  function openLabRecord(date) {
+    const record = documents.get(date);
+    if (!localRecords || !record) return false;
+    detailPanel.hidden = true;
+    $("timeline-lab-title").textContent = "Laboratory report · " + label(date);
+    $("timeline-lab-link").href = sourceLink(record).href;
+    labFrame.src = $("timeline-lab-link").href;
+    if (!labDialog.open) labDialog.showModal();
+    return true;
+  }
+
+  function openPanel(button) {
+    const close = H("button", {type:"button", class:"timeline-close", "aria-label":"Close selected entry"}, "Close");
+    close.onclick = () => {
+      detailPanel.hidden = true;
+      button.focus();
+    };
+    detailPanel.replaceChildren(close);
+    detailPanel.hidden = false;
+    detailPanel.scrollTop = 0;
+    close.focus({preventScroll:true});
+  }
+
+  function selectPoint(button, {date, event, category, name, value}) {
+    if (category === "Records" && openLabRecord(date)) return;
+    openPanel(button);
+    const item = H("article");
+    item.append(H("time", {datetime:date}, entryDateLabel(date,event)), H("h3", {}, name), H("p", {}, value), H("p", {class:"k"}, event.source));
+    const original = documents.get(date);
+    if (localRecords) {
+      const source = original && ["Records", "Blood tests", "Urine tests"].includes(category) ? original
+        : category === "Supplements" ? {label:"Supplement background notes", path:"/supplements"}
+        : ["Health notes", "Meals", "Home measurements"].includes(category) && event.source !== "N1 production meal log" ? {label:"Patient background notes", path:"/health-notes"} : null;
+      if (source) {
+        const links = H("div", {class:"timeline-document-list"});
+        links.append(sourceLink(source));
+        item.append(links);
+      }
+    }
+    if (event.title === "Started the Slow Carb Diet") {
+      item.append(H("p",{},NOTE.meals.length + " dated meal notes are available in the example."), H("a",{href:"#meal-records"},"Browse meal data"));
+    }
+    if (event.title === "Started strength training") {
+      item.append(H("p",{},NOTE.lift.rule));
+      if (localRecords) item.append(H("a",{href:"https://app.n1.care/workouts",target:"_blank",rel:"noopener noreferrer"},"Open the production workout log"));
+    }
+    if (["Moved to Valencia, Spain","Travelled after Valencia"].includes(event.title)) {
+      item.append(H("p",{},"Jasper recalls roughly three months in Valencia and roughly three months travelling. The April and September anchors leave about four months total, so the start months shown are provisional."));
+    }
+    if (event.title === "Wisdom tooth removed at 19") {
+      item.append(H("a",{href:"https://commons.wikimedia.org/wiki/File:Impacted_Wisdom_Tooth_aka_Lower_Left_Third_Molar_38_RVG_IOPA_Xray.jpg",target:"_blank",rel:"noopener noreferrer"},"Example X-ray · Nizil Shah"),
+        " · ", H("a",{href:"https://creativecommons.org/licenses/by-sa/4.0/",target:"_blank",rel:"noopener noreferrer"},"CC BY-SA 4.0"));
+    }
+    if (event.title === "Wisdom tooth removed at 24") {
+      item.append(H("a",{href:"https://commons.wikimedia.org/wiki/File:Impacted_wisdom_teeth.jpg",target:"_blank",rel:"noopener noreferrer"},"Example panoramic X-ray · Ka-ho Chu, public domain"));
+    }
+    if (event.title === "Moved to Vanuatu") {
+      item.append(H("a",{href:"https://ratua.com/gallery",target:"_blank",rel:"noopener noreferrer"},"Ratua Island Resort photo gallery"));
+    }
+    if (event.title === "Graduated from the University of Amsterdam") {
+      item.append(H("a",{href:"https://nl.linkedin.com/in/jaspermiddendorp",target:"_blank",rel:"noopener noreferrer"},"Education on LinkedIn"));
+    }
+    if (event.title === "Started meditating") {
+      item.append(H("a",{href:"https://app.dealroom.co/companies/reflow",target:"_blank",rel:"noopener noreferrer"},"Reflow’s listed launch date"));
+    }
+    if (event.title === "Three days in an incubator") {
+      item.append(H("a",{href:"https://commons.wikimedia.org/wiki/File:Infant-Incubator-wBaby-1978-USA.jpg",target:"_blank",rel:"noopener noreferrer"},"Incubator photo · Evan-Amos"));
+    }
+    if (event.title === "Birth") {
+      item.append(H("p", {}, "The family described the position as sterrenkijker, a deflexed or extended fetal head position associated with occiput posterior (OP)."),
+        H("a",{href:"https://www.isuog.org/static/436eb9d8-6a5f-4df1-bcd3cd58a388e7f4/ISUOG-Practice-Guidelines-intrapartum-ultrasound.pdf#page=3",target:"_blank",rel:"noopener noreferrer"},"Example ultrasound · ISUOG Figure 2"));
+    }
+    if (event.photo) item.append(H("img",{class:"tl-detail-image",src:event.photo,alt:"Photo uploaded to Jasper’s meal log",loading:"lazy"}));
+    detailPanel.append(item);
+    if (event.records?.length) {
+      const cluster = H("div",{class:"timeline-cluster"});
+      cluster.append(H("strong",{},"Entries in this summary"));
+      for (const entry of event.records) {
+        const link = H("button",{type:"button"},label(entry.date) + " · " + overviewTitle(entry));
+        link.onclick = () => selectPoint(button,{...entry,name:entry.event.title,value:entry.event.description});
+        cluster.append(link);
+      }
+      detailPanel.append(cluster);
+    }
+    const related = (event.records || date.length === 4 || date === "undated" ? [] : events.get(date) ?? []).filter(entry => entry !== event && enabled.has(laneFor(entry)));
+    if (related.length) {
+      const cluster = H("div", {class:"timeline-cluster"});
+      cluster.append(H("strong", {}, "Also on this date"));
+      for (const entry of related) {
+        const link = H("button", {type:"button"}, entry.title);
+        link.onclick = () => selectPoint(button, {date,event:entry,category:laneFor(entry),name:entry.title,value:entry.description});
+        cluster.append(link);
+      }
+      detailPanel.append(cluster);
+    }
+    if (category === "Records" || (event.detail.length && name === event.title)) {
+      const results = category === "Records" ? events.get(date).flatMap(entry => entry.detail) : event.detail;
+      const list = H("dl");
+      for (const [marker, reading] of results) list.append(H("dt",{},marker), H("dd",{},reading));
+      detailPanel.append(list);
+    }
+  }
+
+  if (localRecords) {
+    const records = [...documents].map(([date, record]) => ({...record, label:label(date) + " · Laboratory report"}));
+    records.push({label:"Patient health notes", path:"/health-notes"}, {label:"Supplement notes", path:"/supplements"});
+    $("data-record-links").append(...records.map(record => {
+      const link = sourceLink(record);
+      link.className = "platform-export";
+      return link;
+    }));
+    $("data-records").hidden = false;
+    sourceButton.hidden = false;
+    sourceButton.onclick = () => {
+      openPanel(sourceButton);
+      const links = H("div", {class:"timeline-document-list"});
+      links.append(...records.map(sourceLink), H("a", {href:"#raw"}, "Browse and download the example datasets"));
+      detailPanel.append(H("h3", {}, "Original source records"), links);
+    };
+  }
+
+  const featured = [
+    {date:"2026-08", category:"Health notes", event:events.get("2026-08")[0], title:"Back on the mat"},
+    ...[...documents.keys()].flatMap(date => ["LDL Cholesterol","Creatinine","Uric Acid"].flatMap(name => {
+      const marker = byName(name);
+      const current = marker?.pts.find(([day]) => day === date);
+      if (!current) return [];
+      const value = current[1];
+      const status = marker.hi != null && value > marker.hi ? "Above the reported range"
+        : marker.lo != null && value < marker.lo ? "Below the reported range" : "Within the reported range";
+      if (name === "Uric Acid" && status === "Within the reported range") return [];
+      const title = (name === "LDL Cholesterol" ? "LDL cholesterol" : name === "Uric Acid" ? "Uric acid" : name) + " · " + value + " " + marker.unit;
+      const description = status + (marker.hi != null ? " · upper limit " + marker.hi + " " + marker.unit : "") + ".";
+      const series = marker.pts.filter(([day]) => day <= date);
+      const category = "Blood tests";
+      const event = {title,description,category,source:"Laboratory record",detail:series.map(([day,reading]) => [label(day),reading + " " + marker.unit])};
+      return [{date,category,event,title,description,series,reference:marker.hi ?? marker.lo,chartLabel:name + " · " + marker.unit,measurementName:name === "LDL Cholesterol" ? "LDL cholesterol" : name === "Uric Acid" ? "Uric acid" : name,measurementUnit:marker.unit,labFlag:status !== "Within the reported range"}];
+    })),
+    {date:WEIGHT.at(-1)[0], category:"Home measurements", event:events.get(WEIGHT.at(-1)[0]).filter(event => event.title === "Weight").at(-1),
+      title:WEIGHT[0][1] + " → " + WEIGHT.at(-1)[1] + " kg", description:WEIGHT.length + " weigh-ins from " + label(WEIGHT[0][0]) + " to " + label(WEIGHT.at(-1)[0]) + ". Dashed line shows the 80 kg goal.", series:WEIGHT, reference:80}
+  ];
+  const overview = $("timeline-overview");
+  const overviewItems = entries.concat(featured).sort(chronological);
+  const layoutButtons = [...scene.querySelectorAll("[data-tl-layout]")];
+  for (const button of layoutButtons) {
+    button.onclick = () => {
+      const layout = button.dataset.tlLayout;
+      if (layout === overview.dataset.layout) return;
+      const box = overview.getBoundingClientRect();
+      const horizontal = overview.dataset.layout === "horizontal";
+      const month = [...overview.querySelectorAll(".tl-overview-month")].find(item => {
+        const rect = item.getBoundingClientRect();
+        return horizontal ? rect.right > box.left + 12 : rect.bottom > box.top + 12;
+      });
+      const previousVerticalScroll = overview.scrollTop;
+      overview.dataset.layout = layout;
+      for (const option of layoutButtons) option.setAttribute("aria-pressed",String(option === button));
+      const target = month?.getBoundingClientRect();
+      if (target) overview.scrollTo(layout === "horizontal"
+        ? {left:overview.scrollLeft + target.left - box.left - 16,top:previousVerticalScroll > 0 ? 0 : overview.scrollTop}
+        : {left:0,top:overview.scrollTop + target.top - box.top - 12});
+    };
+  }
+  const overviewTitles = {
+    Birth:"Natural birth after prolonged labor",
+    Childhood:"Chin injury required stitches",
+    "Moved to Amsterdam":"Moved out at 19 and settled in Amsterdam",
+    "First child born":"First child born · 82.1 → 87 kg",
+    "Second child born":"Second child born · 83.4 → 89 kg",
+    "Leg skin infection":"Leg infection treated with antibiotics",
+    "Low back discomfort":"Low back discomfort improved with exercise",
+    "Cholesterol follow-up":"Elevated cholesterol prompted follow-up",
+    "Family health history":"Family health history",
+    "Allergies and injury history":"Allergies, injuries, and procedures reviewed",
+    "Laboratory report":"Blood draw and lab results",
+    "Return to training and slow-carb diet":"Returned to jiu-jitsu and Pilates"
+  };
+  const overviewImages = {
+    "Back on the mat":["profile-bjj-jasper.jpg","Edited jiu-jitsu image featuring Jasper"],
+    "Return to training and slow-carb diet":["profile-bjj-jasper.jpg","Edited jiu-jitsu image featuring Jasper"],
+    "Started the Slow Carb Diet":["stock-meals.jpg","Photo of a vegetable bowl"],
+    "Paused the Slow Carb Diet":["stock-bread.jpg","Photograph of bread"],
+    "Restarted the Slow Carb Diet":["stock-restart-meal.jpg","Photograph of a plate of vegetables and grains"],
+    "Started supplement intake":["stock-grain-bowl.jpg","Food image for fibre intake"],
+    "Added Vitamin D3, Creatine, Magnesium bisglycinate":["stock-supplement-stack.jpg","Photograph of capsules"],
+    "Added Wheatgrass powder, Ground flaxseed":["wheatgrass-ground-flaxseed.jpg","Green wheatgrass powder beside ground flaxseed"],
+    "Soy protein isolate started":["soy-protein-isolate.jpg","Soy protein isolate powder and whole soybeans"],
+    "PHGG started":["stock-fibre.jpg","Photograph of a fibre-rich meal"],
+    "Creatine paused":["stock-creatine.jpg","Photograph of creatine powder"],
+    "Creatine resumed":["stock-supplements.jpg","Photograph of a supplement bottle"],
+    "Vitamin D3 dose changed":["stock-vitamin-d.jpg","Photograph of vitamin D capsules"],
+    "Started strength training":["stock-exercise.jpg","Photo of gym weights"],
+    Birth:["birth-occiput-posterior.jpg","Ultrasound of a fetus in the occiput posterior position"],
+    "Three days in an incubator":["stock-incubator.jpg","Archival photograph of a neonatal incubator"],
+    "Moved to Amsterdam":["stock-amsterdam.jpg","Photograph of an Amsterdam canal"],
+    "Moved to Mallorca, Spain":["stock-mallorca.jpg","Photograph of the Mallorca coast"],
+    "Moved to Vanuatu":["ratua-island.jpg","Ratua Island, Vanuatu"],
+    "Moved to Valencia, Spain":["stock-valencia.jpg","Street photograph from Valencia"],
+    "Travelled after Valencia":["stock-travel.jpg","Photograph of a view from an airplane"],
+    "Moved to Kuala Lumpur, Malaysia":["stock-malaysia.jpg","Photograph of the Kuala Lumpur skyline"],
+    "First child born":["stock-newborn.jpg","Newborn photograph"],
+    "Second child born":["stock-second-child.jpg","Photograph of a baby"],
+    "Started meditating":["stock-meditation.jpg","Photograph of someone meditating at sunrise"],
+    "Psilocybin retreat":["stock-retreat.jpg","Photograph of a quiet forest trail"],
+    "Graduated from the University of Amsterdam":["stock-graduation.jpg","Photograph of a graduation cap toss"],
+    Childhood:["stock-childhood.jpg","Photograph of a child outdoors"],
+    "Wisdom tooth removed at 19":["wisdom-tooth-lower-left.jpg","Example dental X-ray of a lower-left wisdom tooth"],
+    "Wisdom tooth removed at 24":["wisdom-tooth-panoramic.jpg","Example panoramic dental X-ray showing the upper wisdom teeth"],
+    "Low back discomfort":["stock-stretching.jpg","Photograph of a person stretching"],
+    "Family health history":["stock-pressure.jpg","Photograph of a blood pressure measurement"]
+  };
+  const timelineCategoryImages = {
+    "Life events":["stock-notes.jpg","Photograph of handwritten notes"],
+    "Health notes":["stock-notes.jpg","Photograph of handwritten notes"],
+    "Blood tests":["stock-lab.jpg","Laboratory photograph"],
+    "Urine tests":["stock-lab.jpg","Laboratory photograph"],
+    Records:["stock-lab.jpg","Laboratory photograph"],
+    "Home measurements":["stock-pressure.jpg","Photograph of a blood pressure measurement"],
+    Supplements:["stock-supplements.jpg","Photograph of supplement capsules and a bottle"],
+    Meals:["stock-meals.jpg","Food photograph"],
+    Wearables:["stock-watch.jpg","Photograph of a fitness watch"],
+    Exercise:["stock-exercise.jpg","Photograph of gym weights"],
+    "Glucose monitoring":["stock-lab.jpg","Laboratory photograph"],
+    "Recorded monitoring":["stock-watch.jpg","Photograph of a fitness watch"]
+  };
+  const timelineImage = ({title,event,category}) => event.photo
+    ? [event.photo,"Photo uploaded to Jasper’s N1 meal log"]
+    : overviewImages[title] || overviewImages[event.title] || timelineCategoryImages[category];
+  const timelineImageSrc = image => image[0].startsWith("http://127.0.0.1:8896/")
+    ? image[0] : "examples-studio/" + image[0];
+  const overviewColors = {
+    "Life events":"plum", "Health notes":"plum", "Blood tests":"blue", "Urine tests":"blue",
+    Records:"blue", "Home measurements":"green", Supplements:"gold", Meals:"gold",
+    Wearables:"teal", Exercise:"teal", "Glucose monitoring":"teal", "Recorded monitoring":"teal"
+  };
+  function overviewTitle({event,title}) {
+    if (title || overviewTitles[event.title]) return title || overviewTitles[event.title];
+    if (["Weight","Body fat","Home blood pressure","Exercise activity"].includes(event.title)) {
+      return event.title + " · " + event.description;
+    }
+    if (event.title === "Blood tests") {
+      const marker = event.detail.find(([name]) => name === "LDL Cholesterol");
+      return marker ? "Blood tests · LDL " + marker[1].split(" · ")[0] : "Blood tests · " + event.detail.length + " results";
+    }
+    if (event.title === "Urine tests") return "Urinalysis · " + event.description.replace(/\.$/,"");
+    if (event.title === "Meal note") return "Meal log · " + event.description.split(" · ")[0];
+    return event.title;
+  }
+  function timelineSelection() {
+    const visible = overviewItems.filter(({category}) => enabled.has(category));
+
+    const summaryCategories = new Set(["Meals","Wearables","Exercise","Glucose monitoring"]);
+    const summaries = new Map();
+    const supplementsByDate = new Map();
+    const home = [];
+    const highlights = visible.filter(entry => {
+      const {date,category,event,title} = entry;
+      if (title) return true;
+      if (category === "Supplements") {
+        if (!supplementsByDate.has(date)) supplementsByDate.set(date,[]);
+        supplementsByDate.get(date).push(entry);
+        return false;
+      }
+      if (summaryCategories.has(category)) {
+        const key = category + "|" + date.slice(0,7) + "|" + (category === "Meals" ? event.source : "");
+        if (!summaries.has(key)) summaries.set(key,[]);
+        summaries.get(key).push(entry);
+        return false;
+      }
+      if (category === "Home measurements") {
+        home.push(entry);
+        return false;
+      }
+      if (category === "Blood tests" || category === "Urine tests") return !enabled.has("Records") || !documents.has(date);
+      return event.title !== "Return to training and slow-carb diet";
+    });
+
+    for (const records of summaries.values()) {
+      const {date,category,event} = records.at(-1);
+      const days = new Set(records.map(entry => entry.date)).size;
+      const productionMeals = category === "Meals" && event.source === "N1 production meal log";
+      const title = category === "Meals"
+        ? records.length + (productionMeals ? " logged meal entries" : " meals described in notes")
+        : category + " · " + days + " days";
+      const description = productionMeals
+        ? "Available production entries cover " + days + (days === 1 ? " day." : " days.") + " Open to see the meals and their photos."
+        : records.length + " entries across " + days + (days === 1 ? " day." : " days.");
+      const photo = records.find(entry => entry.event.photo)?.event.photo;
+      highlights.push({date:date.slice(0,7),category,title,event:{title,description,source:event.source,photo,records,detail:[]}});
+    }
+    const firstSupplementDate = SUPPS.map(([, , start]) => start).filter(Boolean).sort()[0];
+    for (const [date,records] of supplementsByDate) {
+      const title = date === firstSupplementDate ? "Started supplement intake"
+        : records.length === 1 ? records[0].event.title
+        : "Added " + records.map(({event}) => event.title.replace(/ started$/,"")).join(", ");
+      const description = records.map(({event}) => {
+        const name = event.title.replace(/ (started|resumed|paused|dose changed)$/,"");
+        return records.length > 1 || date === firstSupplementDate ? name + " · " + event.description : event.description;
+      }).join(" · ");
+      highlights.push({date,category:"Supplements",title,event:{title,description,source:"Supplement log",records,detail:[]}});
+    }
+    if (home.length) {
+      const {date} = home.at(-1);
+      const pressure = home.filter(entry => entry.event.title === "Home blood pressure");
+      const fat = home.filter(entry => entry.event.title === "Body fat");
+      const description = [
+        pressure.length ? "Latest home blood pressure " + pressure.at(-1).event.description : "",
+        fat.length ? "latest body fat estimate " + fat.at(-1).event.description : ""
+      ].filter(Boolean).join(" · ");
+      const title = "Home measurements · " + home.length + " readings";
+      highlights.push({date,category:"Home measurements",title,event:{
+        title,description,source:"Home measurement log",records:home,detail:[]
+      }});
+    }
+    return highlights.sort(chronological);
+  }
+  function addTimelineChart(host,series,reference) {
+    const values = series.map(([,value]) => value);
+    const start = stamp(series[0][0]), end = stamp(series.at(-1)[0]);
+    const x = start === end ? () => 100 : lin(start,end,5,195);
+    const extent = reference == null ? values : [...values,reference];
+    const lo = Math.min(...extent), hi = Math.max(...extent);
+    const y = lin(lo === hi ? lo - 1 : lo, hi === lo ? hi + 1 : hi, 44,6);
+    const svg = S("svg",{viewBox:"0 0 200 50","aria-hidden":"true"},host);
+    if (reference != null) S("line",{x1:5,x2:195,y1:y(reference),y2:y(reference),stroke:"#9db5c8","stroke-dasharray":"4 4"},svg);
+    if (series.length > 1) S("polyline",{points:series.map(([day,value]) => [x(stamp(day)),y(value)].join(",")).join(" "),fill:"none",stroke:"#005f7d","stroke-width":2},svg);
+    const [lastDay,lastValue] = series.at(-1);
+    S("circle",{cx:x(stamp(lastDay)),cy:y(lastValue),r:3,fill:"#005f7d"},svg);
+  }
+
+  function renderOverview() {
+    const content = document.createDocumentFragment();
+    const groups = new Map();
+    detailPanel.hidden = true;
+    const selected = timelineSelection();
+    const isPrimary = entry => (["Life events","Records","Supplements","Recorded monitoring"].includes(entry.category) ||
+      featured.includes(entry) ||
+      ["Started the Slow Carb Diet","Paused the Slow Carb Diet","Restarted the Slow Carb Diet","Started strength training","Low back discomfort"].includes(entry.event.title));
+    const primaryImages = new Set(selected.filter(entry => isPrimary(entry) && entry.category !== "Records" && !entry.series)
+      .map(entry => timelineImage(entry)?.[0]).filter(Boolean));
+    const usedImages = new Set();
+    for (const entry of selected) {
+      const year = entry.date === "undated" ? "Undated" : entry.date.slice(0,4);
+      if (!groups.has(year)) groups.set(year,[]);
+      groups.get(year).push(entry);
+    }
+    function makeEntry(entry, primary) {
+      const {date,event,category,title,description} = entry;
+      const card = H("button",{type:"button",class:primary ? "tl-overview-card" : "tl-overview-row","data-color":overviewColors[category] ?? "blue"});
+      const dateTag = H("time",{datetime:date},entryDateLabel(date,event));
+      const categoryTag = H("span",{class:"tl-overview-category"},category);
+      const heading = H("strong",{},primary && entry.series?.length === 1 && entry.measurementName ? entry.measurementName : overviewTitle(entry));
+      if (primary) {
+        const meta = H("span",{class:"tl-overview-meta"});
+        meta.append(dateTag,categoryTag);
+        card.append(meta,heading);
+      } else card.append(dateTag,heading,categoryTag);
+      const narrative = description || (category === "Supplements" || event.title.startsWith("Wisdom tooth removed") || ["Birth","Three days in an incubator","Moved to Vanuatu","Moved to Mallorca, Spain","Moved to Valencia, Spain","Travelled after Valencia","Moved to Kuala Lumpur, Malaysia","Started the Slow Carb Diet","Paused the Slow Carb Diet","Restarted the Slow Carb Diet","Started strength training","Low back discomfort"].includes(event.title) ? event.description : "");
+      if (primary && narrative) card.append(H("span",{class:"tl-overview-summary"},narrative));
+
+      if (primary && event.title === "Started the Slow Carb Diet") {
+        card.append(H("span",{class:"tl-overview-summary"},NOTE.meals.length + " dated meal notes"));
+      }
+      if (primary && event.title === "Started strength training" && localRecords) {
+        card.append(H("span",{class:"tl-overview-summary"},"The production workout log shows dumbbell sessions from 23 November."));
+      }
+      const visual = H("span",{class:"tl-entry-visual"});
+      let series = entry.series;
+      let reference = entry.reference;
+      let chartLabel = entry.chartLabel || (series === WEIGHT ? "Logged weight · kg" : "");
+      if (!series && event.records && category === "Home measurements" && BP.length > 1) {
+        series = BP.map(([day,systolic]) => [day,systolic]);
+        chartLabel = "Home systolic pressure · mmHg";
+      }
+      if (series?.length === 1) {
+        visual.classList.add("tl-single-reading");
+        visual.append(H("b",{},series[0][1]));
+        if (entry.measurementUnit) visual.append(H("span",{},entry.measurementUnit));
+        else if (chartLabel) visual.append(H("span",{},chartLabel));
+      } else if (series?.length > 1) {
+        addTimelineChart(visual,series,reference);
+        visual.append(H("span",{class:"tl-visual-caption"},chartLabel));
+      } else if (category === "Records") {
+        visual.classList.add("tl-pdf-visual");
+        if (localRecords && documents.has(date)) {
+          const thumbnail = H("img",{
+            src:"http://127.0.0.1:8896/lab-header-" + date + ".jpg",
+            alt:"Header of the original laboratory report",loading:"lazy"
+          });
+          thumbnail.onerror = () => thumbnail.remove();
+          visual.append(thumbnail);
+        }
+        const action = H("span",{class:"tl-pdf-action"});
+        action.append(H("b",{},"PDF"),H("span",{},localRecords ? "Open original laboratory report" : "See laboratory results"));
+        visual.append(action);
+      } else {
+        const image = timelineImage(entry);
+        if (image && !usedImages.has(image[0]) && (primary || !primaryImages.has(image[0]))) {
+          usedImages.add(image[0]);
+          visual.append(H("img",{src:timelineImageSrc(image),alt:image[1],loading:"lazy"}));
+
+        }
+      }
+      if (visual.childElementCount) card.append(visual);
+      else if (!primary) card.setAttribute("data-no-visual","");
+      card.onclick = () => selectPoint(card,{date,event,category,name:event.title,value:description || event.description});
+      return card;
+    }
+    for (const [year,items] of groups) {
+      const group = H("section",{class:"tl-overview-year","aria-label":year});
+      const yearBody = H("div",{class:"tl-overview-year-body"});
+      group.append(H("h3",{},year),yearBody);
+      const months = new Map();
+      for (const entry of items) {
+        const month = entry.date.length <= 4 || entry.date === "undated" ? "" : entry.date.slice(0,7);
+        if (!months.has(month)) months.set(month,[]);
+        months.get(month).push(entry);
+      }
+      for (const [month,monthEntries] of months) {
+        const monthGroup = H("section",{class:"tl-overview-month"});
+        const title = month ? new Intl.DateTimeFormat("en",{month:"long",timeZone:"UTC"}).format(stamp(month)) : year === "2026" ? "Later in 2026 · exact months unconfirmed" : "Month unspecified";
+        if (year !== "Undated") monthGroup.append(H("h4",{},title));
+        const primary = monthEntries.filter(isPrimary);
+        const supporting = monthEntries.filter(entry => !primary.includes(entry));
+        if (primary.length) {
+          const grid = H("div",{class:"tl-overview-grid"});
+          grid.append(...primary.map(entry => makeEntry(entry,true)));
+          monthGroup.append(grid);
+        }
+        if (supporting.length) {
+          const list = H("div",{class:"tl-overview-rows"});
+          list.append(...supporting.map(entry => makeEntry(entry,false)));
+          const details = H("details",{class:"tl-overview-support"});
+          details.append(H("summary",{},supporting.length + " supporting " + (supporting.length === 1 ? "entry" : "entries")),list);
+          monthGroup.append(details);
+        }
+        yearBody.append(monthGroup);
+      }
+      content.append(group);
+    }
+    if (!groups.size) content.append(H("p",{},"No entries match the selected data types."));
+    overview.replaceChildren(content);
+  }
+  const importedMonitoring = measurementCSV.monitoring();
+  function addMonitoringHighlights(rows) {
+    const category = "Recorded monitoring";
+    for (const kind of ["heart","glucose"]) {
+      const readings = rows.filter(row => row.kind === kind).sort((a,b) => a.timestamp.localeCompare(b.timestamp));
+      if (!readings.length) continue;
+      const first = readings[0], last = readings.at(-1);
+      const glucose = kind === "glucose";
+      const title = glucose ? "Started glucose monitoring" : "First logged heart-rate readings";
+      const description = glucose
+        ? readings.length + " available CGM readings from " + label(first.date) + " to " + label(last.date) + ". The first available reading dates the card."
+        : "First available reading: " + first.reading + ". " + readings.length + " pulse or heart-rate readings through " + label(last.date) + ".";
+      const event = {title,description,category,source:[...new Set(readings.map(row => row.source || "N1 production biomarkers"))].join(" · "),
+        detail:readings.map(row => [label(row.date) + (row.time ? " · " + row.time : ""),row.reading])};
+      const series = readings.map(row => [row.timestamp,row.value]);
+      const chartLabel = glucose ? "Recorded CGM values · includes estimates where marked" : "Recorded pulse and heart rate · bpm";
+      overviewItems.push({date:first.date,category,event,title,series,chartLabel});
+    }
+    overviewItems.sort(chronological);
+    document.querySelector('[data-timeline-category="Recorded monitoring"]').parentElement.querySelector("small").textContent =
+      overviewItems.filter(entry => entry.category === category).length;
+    renderOverview();
+  }
+  if (localRecords) {
+    fetch("http://127.0.0.1:8896/monitoring.json")
+      .then(response => response.ok ? response.json() : [])
+      .catch(() => [])
+      .then(rows => addMonitoringHighlights([...rows,...importedMonitoring]));
+  } else if (importedMonitoring.length) addMonitoringHighlights(importedMonitoring);
+  renderOverview();
+  if (localRecords) {
+    const mealHost = "http://127.0.0.1:8896/";
+    const escapeText = value => String(value).replace(/[&<>"']/g,char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
+    fetch(mealHost + "meals.json").then(response => {
+      if (!response.ok) return [];
+      return response.json();
+    }).then(meals => {
+      if (!meals.length) return;
+      const productionEntries = meals.map(row => ({
+        date:row.date,category:"Meals",
+        event:{
+          title:escapeText(row.title),
+          description:escapeText(row.text.split("\n").filter(Boolean).slice(1).join(" · ")),
+          source:"N1 production meal log",
+          detail:[],
+          photo:/^meal-\d+\.(jpg|png|webp|heic)$/.test(row.file) ? mealHost + row.file : null
+        }
+      }));
+      for (const {date,event} of productionEntries) {
+        if (!events.has(date)) events.set(date,[]);
+        events.get(date).push(event);
+      }
+      overviewItems.push(...productionEntries);
+      overviewItems.sort(chronological);
+      document.querySelector('[data-timeline-category="Meals"]').parentElement.querySelector("small").textContent = counts.get("Meals") + productionEntries.length;
+      renderOverview();
+    }).catch(() => {});
+  }
+}
 
 /* mini range bar */
 function rangeBar(svg, lo, hi, v, w = 200, h = 14, dark) {
@@ -1813,8 +2907,136 @@ function spark(svg, m) {
   labTrend(svg, m, area, labScales(m, area), 3.3);
 }
 
+{
+  const makeCard = (name, value, note) => {
+    const item = H("article", {class:"digest-item"});
+    item.append(H("h3", {}, name), H("strong", {class:"digest-value"}, value));
+    if (note) item.append(H("p", {}, note));
+    return item;
+  };
+  const chart = (card, marker) => {
+    const svg = S("svg", {}, card);
+    spark(svg, marker);
+  };
+  const [weightDate, weight] = WEIGHT.at(-1);
+  const [fatDate, fat] = FAT.at(-1);
+  const [pressureDate, systolic, diastolic] = BP.at(-1);
+  const heroStats = [
+    ["Age at assessment", NOTE.profile.find(([name]) => name === "Age")[1] + " years"],
+    ["Height", NOTE.profile.find(([name]) => name === "Height")[1]],
+    ["Latest weight", weight + " kg"],
+    ["Weight change from first log", fmt(weight - WEIGHT[0][1]) + " kg"],
+    ["Typical sleep, self-reported", NOTE.profile.find(([name]) => name === "Sleep")[1]],
+    ["Body fat estimate", fat + "%"],
+    ["Home blood pressure", systolic + "/" + diastolic + " mmHg"]
+  ];
+  for (const [name, value] of heroStats) {
+    const row = H("div");
+    row.append(H("dt", {}, name), H("dd", {}, value));
+    $("profile-hero-stats").append(row);
+  }
+  const target = label => NOTE.goals.find(([name]) => name === label)[1];
+  const weightChange = fmt(weight - WEIGHT[0][1]);
+  const recentDays = DAY.slice(-30);
+  const goalSeries = [
+    {
+      name:"Lose weight",
+      note:"Weight target: " + target("Weight") + ". Body-fat target: " + target("Body fat") + ".",
+      charts:[
+        ["Weight", weight + " kg", weightChange + " kg since the first recorded weigh-in · " + fd(weightDate, true), {pts:WEIGHT, unit:"kg"}, 80, "80 kg target"],
+        ["Body fat", fat + "%", "Home device estimate · " + fd(fatDate, true), {pts:FAT, unit:"%"}, 15, "≈15% target"]
+      ],
+      link:["Full measurement record", "#body"]
+    },
+    {
+      name:"Get back to fitness",
+      note:"Jasper reported returning to Brazilian jiu-jitsu and Pilates in late August. His strength plan was recorded on " + fd(NOTE.lift.start, true) + ". The available fitness trends below are simulations.",
+      charts:[
+        ["Aerobic fitness", DAY.at(-1).vo2 + " mL/kg/min", "Simulated VO₂ max · weekly trend", {pts:DAY.filter((_, i) => i % 7 === 0 || i === DAY.length - 1).map(d => [d.d, d.vo2]), unit:"mL/kg/min"}],
+        ["Resting heart rate", DAY.at(-1).rhr + " bpm", "Simulated wearable · last 30 days", {pts:recentDays.map(d => [d.d, d.rhr]), unit:"bpm"}]
+      ],
+      link:["Exercise and training plan", "#train"]
+    },
+    {
+      name:"Longevity and long-term fitness",
+      note:"Recorded cardiovascular and metabolic markers. The latest home blood pressure was " + systolic + "/" + diastolic + " mmHg on " + fd(pressureDate, true) + ".",
+      charts:["LDL Cholesterol", "HbA1c"].map(name => {
+        const m = byName(name);
+        return [name, m.v + " " + m.unit, fd(m.date, true) + (m.flag === "high" ? " · Above lab range" : " · Within lab range"), m];
+      }),
+      link:["Full clinical summary", "#medical-analysis"]
+    },
+    {
+      name:"Get rid of lower back pain",
+      note:"Jasper reports recurring lower back discomfort after prolonged sitting and during the half-split. No dated pain scores are available in this record.",
+      observations:[
+        ["Reported baseline", "Recurring lower back discomfort", "Patient health notes"],
+        ["Recorded triggers", "Prolonged sitting and half-split", "Self-reported"]
+      ],
+      link:["Health background and daily routine", "#health-summary"]
+    }
+  ];
+
+  function drawGoalChart(svg, marker, goal, goalLabel) {
+    const area = {left:47,right:580,top:16,bottom:139,datePad:.045};
+    const scale = labScales(goal == null ? marker : {...marker, lo:goal}, area);
+    const labelStyle = {"font-size":11, fill:"#456068"};
+    svg.setAttribute("viewBox", "0 0 600 169");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", marker.pts.length + " dated readings in " + marker.unit + (goalLabel ? ", " + goalLabel : ""));
+    for (let i = 0; i <= 3; i++) {
+      const value = scale.min + (scale.max - scale.min) * i / 3;
+      const y = scale.y(value);
+      S("line", {x1:area.left,x2:area.right,y1:y,y2:y,stroke:"#e2e8e3"}, svg);
+      S("text", {x:area.left-6,y:y+4,"text-anchor":"end",...labelStyle}, svg).textContent = fmt(value);
+    }
+    labTrend(svg, marker, area, scale, 4);
+    if (goal != null) {
+      const y = scale.y(goal);
+      S("line", {x1:area.left,x2:area.right,y1:y,y2:y,stroke:"#56877e","stroke-dasharray":"4 4"}, svg);
+      S("text", {x:area.right-3,y:y-5,"text-anchor":"end",...labelStyle}, svg).textContent = goalLabel;
+    }
+    const anchors = [marker.pts[0][0], marker.pts.at(-1)[0]];
+    for (const date of anchors) {
+      S("text", {x:scale.x(pd(date)),y:158,"text-anchor":date === anchors[0] ? "start" : "end",...labelStyle}, svg).textContent = fd(date, true);
+    }
+  }
+
+  const goalRail = $("goal-rail");
+  const goalButtons = [];
+  function showGoal(index) {
+    const {name, note, charts = [], observations = [], link} = goalSeries[index];
+    $("goals-title").textContent = name;
+    const grid = H("div", {class:"digest-grid"});
+    for (const [title, value, description, marker, goal, goalLabel] of charts) {
+      const item = makeCard(title, value, description);
+      item.classList.add("goal-chart");
+      drawGoalChart(S("svg", {}, item), marker, goal, goalLabel);
+      grid.append(item);
+    }
+    for (const observation of observations) grid.append(makeCard(...observation));
+    const reference = H("p", {class:"goal-context"});
+    reference.append(H("a", {href:link[1]}, link[0]));
+    $("goal-evidence").replaceChildren(H("p", {class:"goal-context"}, note), grid, reference);
+    for (const [position, button] of goalButtons.entries()) button.setAttribute("aria-pressed", String(position === index));
+  }
+  for (const [index, goal] of goalSeries.entries()) {
+    const button = H("button", {type:"button", "aria-pressed":"false", "aria-controls":"goal-evidence"}, goal.name);
+    button.onclick = () => showGoal(index);
+    goalButtons.push(button);
+    goalRail.append(button);
+  }
+  showGoal(0);
+
+}
+
 document.querySelectorAll("[data-clinical-marker]").forEach(card => {
-  spark(card.querySelector("svg"), byName(card.dataset.clinicalMarker));
+  const marker = byName(card.dataset.clinicalMarker);
+  spark(card.querySelector("svg"), marker);
+  card.querySelector(".clinical-value").replaceChildren(marker.v + " ",H("small",{},marker.unit));
+  card.querySelector(".clinical-draws").textContent = marker.pts.map(([,value]) => value).join(" → ");
+  card.querySelector("p:last-child").textContent = (marker.flag === "high" ? "Above range" : marker.flag === "low" ? "Below range" : "Within range") + " on the latest reading.";
+
 });
 
 /* Body-system charts use the same data as the detailed views. */
@@ -1881,41 +3103,7 @@ document.querySelectorAll(".reveal,.sechead,.card,.tile,.spotc,.gene,.meal,.log,
 /* ---------- counters ---------- */
 
 /* Profile summary */
-const hrv7 = Math.round(avg(DAY.slice(-7).map(d => d.hrv))), rhr7 = Math.round(avg(DAY.slice(-7).map(d => d.rhr)));
-function snapshotReading(group, label, value, series, context, destination, outside = false) {
-  const item = H(destination.startsWith("#") ? "a" : "button", {class:"snapshot-reading"});
-  if (item.tagName === "A") item.href = destination;
-  else {
-    item.type = "button";
-    item.onclick = () => window.openLab(destination);
-  }
-  item.innerHTML = `<span><strong>${label}</strong><span class="snapshot-context${outside ? " outside" : ""}">${context}</span></span>
-    <svg></svg><span class="snapshot-value">${value}<small>${series.unit}</small></span>`;
-  spark(item.querySelector("svg"),series);
-  $(group).appendChild(item);
-}
-for (const [marker,label] of [["LDL Cholesterol","LDL cholesterol"],["Creatinine","Creatinine"],["Uric Acid","Uric acid"]]) {
-  const m = byName(marker);
-  const status = m.flag === "high" ? "Above " + m.hi : m.flag === "low" ? "Below " + m.lo : "Within lab range";
-  snapshotReading("snapshot-recorded",label,m.v,m,status + " · " + fd(m.date),marker,Boolean(m.flag));
-}
-const [snapshotWeightDate,snapshotWeight] = WEIGHT.at(-1);
-const weightChange = snapshotWeight - WEIGHT[0][1];
-snapshotReading("snapshot-recorded","Weight",snapshotWeight,{unit:"kg",pts:WEIGHT},
-  (weightChange < 0 ? "−" : "+") + fmt(Math.abs(weightChange)) + " kg since " + fd(WEIGHT[0][0]) + " · " + fd(snapshotWeightDate),"#body");
-function wearableSnapshot(label, unit, field, endpoint, link, rolling = false) {
-  const pts = DAY.slice(-14).map((day,index) => {
-    const end = DAY.length - 14 + index;
-    const value = rolling ? Math.round(avg(DAY.slice(end-6,end+1).map(d => d[field]))) : day[field];
-    return [day.d,value];
-  }).filter(([,value]) => Number.isFinite(value));
-  snapshotReading("snapshot-wearables",label,endpoint,{unit,pts},(rolling ? "7-day avg · " : "") + fd(T.d) + " · Simulated",link);
-}
-wearableSnapshot("Sleep · last night","h","sleep",T.sleep,"#wear");
-wearableSnapshot("Resting heart rate","bpm","rhr",rhr7,"#wear",true);
-wearableSnapshot("Heart rate variability","ms","hrv",hrv7,"#wear",true);
-wearableSnapshot("VO₂ max","ml/kg/min","vo2",T.vo2,"#vo2");
-
+const hrv7 = Math.round(avg(DAY.slice(-7).map(d => d.hrv)));
 const examplePicker = $("examplePicker");
 const exampleOptions = $("exampleOptions");
 const exampleChoices = [...exampleOptions.querySelectorAll("[data-twin]")];
@@ -1938,8 +3126,7 @@ exampleChoices.forEach(choice => {
     const changed = choice.getAttribute("aria-pressed") !== "true";
     document.body.dataset.example = choice.dataset.twin;
     const label = choice.textContent.trim();
-    $("currentExample").textContent = label;
-    examplePicker.setAttribute("aria-label", "Example twin: " + label);
+    examplePicker.setAttribute("aria-label", "Examples, " + label + " selected");
     exampleChoices.forEach(option => option.setAttribute("aria-pressed", String(option === choice)));
     setExamplePicker(false, true);
     if (!changed) return;
@@ -2034,14 +3221,24 @@ ring(0, 0, 1, "", "Activity · so far", "", "", `Move 312 / 700 kcal · Exercise
 const GROUPS = ["Lipids","Glucose control","Kidney","Liver & protein","Electrolytes & minerals","Blood count","Inflammation","Vitamins & iron","Thyroid","Tumour markers","Infection & immunity","Urine"];
 const category = $("labCategory"), labSearch = $("labSearch");
 const flaggedCount = L.filter(m => m.flag).length;
-["All markers", "Outside lab range", ...GROUPS].forEach(g => {
+["All markers", "Blood tests", "Outside lab range", ...GROUPS].forEach(g => {
   category.appendChild(H("option", {value:g}, g === "Outside lab range" ? `${g} (${flaggedCount})` : g));
 });
 category.onchange = labSearch.oninput = renderMatrix;
+document.querySelectorAll("[data-lab-category]").forEach(link => link.addEventListener("click", event => {
+  category.value = event.currentTarget.dataset.labCategory;
+  labSearch.value = "";
+  renderMatrix();
+}));
 function renderMatrix() {
   const matrix = $("matrix"), group = category.value, query = labSearch.value.trim().toLowerCase();
   matrix.replaceChildren();
-  const list = L.filter(m => (group === "All markers" || (group === "Outside lab range" ? m.flag : m.group === group)) && m.name.toLowerCase().includes(query))
+  const matchesGroup = m => {
+    if (group === "Blood tests") return m.group !== "Urine";
+    if (group === "Outside lab range") return Boolean(m.flag);
+    return group === "All markers" || m.group === group;
+  };
+  const list = L.filter(m => matchesGroup(m) && m.name.toLowerCase().includes(query))
     .sort((a,b) => (!!b.flag - !!a.flag) || GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group));
   if (!list.length) matrix.appendChild(H("p", {role:"status"}, "No matching markers."));
   list.forEach(m => {
@@ -2088,6 +3285,211 @@ function openDrawer(m) {
   $("drawer").classList.add("on");
 }
 window.openLab = n => { const m = byName(n); if (m) openDrawer(m); };
+
+/* Platform-style records and clinical lists use the example’s existing data. */
+{
+  const local = location.protocol === "http:" && ["127.0.0.1","localhost"].includes(location.hostname);
+  const privateURL = path => local ? "http://127.0.0.1:8895" + path : "";
+  const formatDate = date => date ? fd(date, true) : "—";
+  const text = value => document.createTextNode(value ?? "—");
+  const badge = (value, flag) => H("span", flag ? {class:"platform-badge","data-flag":""} : {class:"platform-badge"}, value);
+  const subtitle = value => H("small", {class:"platform-subtitle"}, value);
+  const readingValue = (value, unit) => [value, unit].filter(x => x !== "" && x != null).join(" ");
+  const records = RECORDS.filter(([type]) => type === "Laboratory report").map(([, date, values, pages, reference]) => ({
+    name:"Laboratory report · " + formatDate(date),
+    subtitle:reference.split("_").at(-1),
+    date, pages, values,
+    href:privateURL("/lab-" + date),
+    status:"Available"
+  }));
+  const biomarkers = L.map(m => ({
+    name:m.name, source:m.group === "Urine" ? "Urine" : m.name === "eGFR" ? "Calculated" : "Blood",
+    latest:readingValue(m.v,m.unit), value:m.v, date:m.date, marker:m, status:m.flag === "high" ? "High" : m.flag === "low" ? "Low" : "In range", flagged:Boolean(m.flag)
+  })).concat(QUAL.map(([name, status]) => ({
+    name, source:name.startsWith("Urine ") ? "Urine" : "Lab report", latest:status === "flagged" ? "Flagged" : status === "normal" ? "Normal" : "—",
+    status:status === "flagged" ? "Review" : status === "normal" ? "In range" : "—", flagged:status === "flagged"
+  })));
+  const nameCell = row => {
+    const wrapper = H("div");
+    const value = row.href ? H("a", {class:"platform-record-name",href:row.href}, row.name)
+      : row.marker ? H("button", {type:"button",class:"platform-record-name"}, row.name) : H("strong", {}, row.name);
+    if (row.marker) value.onclick = () => openDrawer(row.marker);
+    wrapper.append(value);
+    if (row.subtitle || row.marker) wrapper.append(subtitle(row.subtitle || row.marker.group));
+    return wrapper;
+  };
+  const trendCell = row => {
+    if (!row.marker || row.marker.pts.length < 2) return text("—");
+    const chart = S("svg", {});
+    spark(chart, row.marker);
+    return chart;
+  };
+  const recordColumns = [
+    ["Record Name","name",nameCell], ["Uploaded","uploaded"], ["Test Date","date",row => text(formatDate(row.date))],
+    ["Pages","pages"], ["Status","status",row => badge(row.status)], ["Insights","values",row => text(row.values ? row.values + " entries" : "—")]
+  ];
+  const biomarkerColumns = [
+    ["Name","name",nameCell], ["Source","source"], ["Latest","value",row => text(row.latest)],
+    ["Latest Date","date",row => text(formatDate(row.date))], ["Trend",null,trendCell],
+    ["Insights","status",row => row.status === "—" ? text("—") : badge(row.status,row.flagged)]
+  ];
+
+  function mountList(id, rows, columns, options) {
+    const view = $(id);
+    const toolbar = view.querySelector(".platform-toolbar");
+    const target = view.querySelector(".platform-table");
+    const count = view.querySelector(".platform-count");
+    count.textContent = rows.length.toLocaleString("en-GB");
+    document.querySelector(`.data-rail a[href="#${id}"] .data-rail-count`).textContent = count.textContent;
+    const search = H("input", {type:"search",placeholder:options.search,"aria-label":options.search});
+    const filters = [];
+    let sortKey = options.defaultKey, direction = options.descending ? -1 : 1, page = 0, size = 12;
+    if (rows.length) toolbar.append(search);
+    for (const [label, values, matches] of options.filters ?? []) {
+      const dropdown = H("select", {"aria-label":label});
+      dropdown.append(new Option(label,""), ...values.map(value => new Option(value)));
+      dropdown.onchange = () => { page = 0; render(); };
+      toolbar.append(dropdown);
+      filters.push([dropdown, matches]);
+    }
+    search.oninput = () => { page = 0; render(); };
+
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      const found = rows.filter(row => [row.name, row.subtitle, row.source, row.date].some(v => v?.toLowerCase().includes(query)) &&
+        filters.every(([select, matches]) => !select.value || matches(row, select.value)));
+      found.sort((a,b) => {
+        const x = a[sortKey], y = b[sortKey];
+        if (x == null || y == null) return x == null && y == null ? a.name.localeCompare(b.name) : x == null ? 1 : -1;
+        return direction * (typeof x === "number" && typeof y === "number" ? x-y : String(x).localeCompare(String(y))) || a.name.localeCompare(b.name);
+      });
+      const pages = Math.max(1, Math.ceil(found.length / size));
+      page = Math.min(page, pages - 1);
+      if (!found.length) {
+        const empty = H("div", {class:"platform-empty"});
+        empty.append(H("h3", {}, rows.length ? "No matching entries" : options.emptyTitle), H("p", {}, rows.length ? "Try another search or clear the filters." : options.empty));
+        target.replaceChildren(empty);
+        return;
+      }
+      const table = H("table");
+      const head = H("thead"), header = H("tr");
+      for (const [label, key] of columns) {
+        const th = H("th", {scope:"col"});
+        if (key) {
+          if (key === sortKey) th.setAttribute("aria-sort", direction === 1 ? "ascending" : "descending");
+          const sort = H("button", {type:"button",class:"platform-sort"}, label);
+          sort.append(H("span", {"aria-hidden":"true"}, key === sortKey ? direction === 1 ? "↑" : "↓" : "↕"));
+          sort.onclick = () => {
+            direction = key === sortKey ? -direction : 1;
+            sortKey = key;
+            page = 0;
+            render();
+            target.querySelectorAll(".platform-sort")[columns.filter(([ , id]) => id).findIndex(([ , id]) => id === key)]?.focus();
+          };
+          th.append(sort);
+        } else th.textContent = label;
+        header.append(th);
+      }
+      head.append(header);
+      const body = H("tbody");
+      const from = page * size, to = Math.min(found.length, from + size);
+      for (const row of found.slice(from, to)) {
+        const tr = H("tr");
+        for (const [, key, cell] of columns) {
+          const td = H("td");
+          td.append(cell ? cell(row) : text(row[key]));
+          tr.append(td);
+        }
+        body.append(tr);
+      }
+      table.append(head,body);
+      const footer = H("div", {class:"platform-pager"});
+      const controls = H("div");
+      const choose = H("select", {"aria-label":"Items per page"});
+      choose.append(...[12,25,50].map(n => new Option(n + " per page",n)));
+      choose.value = size;
+      choose.onchange = () => { size = +choose.value; page = 0; render(); };
+      const prev = H("button",{type:"button","aria-label":"Previous page"},"‹");
+      const next = H("button",{type:"button","aria-label":"Next page"},"›");
+      prev.disabled = page === 0;
+      next.disabled = page + 1 === pages;
+      prev.onclick = () => { page--; render(); };
+      next.onclick = () => { page++; render(); };
+      controls.append(choose,prev,H("span",{},(page+1) + " / " + pages),next);
+      footer.append(H("span",{},"Showing " + (from+1) + "–" + to + " of " + found.length),controls);
+      target.replaceChildren(table,footer);
+    }
+    render();
+  }
+
+  mountList("records", records, recordColumns, {search:"Search records…",defaultKey:"date",descending:true});
+  mountList("biomarkers", biomarkers, biomarkerColumns, {
+    search:"Search by name…",defaultKey:"name",
+    filters:[
+      ["All sources", ["Blood","Urine","Calculated","Lab report"], (row,value) => row.source === value],
+      ["All ranges", ["Out of range","In range"], (row,value) => value === "Out of range" ? row.flagged : row.status === "In range"]
+    ]
+  });
+  const reports = [
+    {name:"Health Assessment", href:"Digital Twin Care Health Assessment - 2026 - Updated.pdf", subtitle:"2026 · PDF"},
+    {name:"Digital Twin Summary", href:"Jasper Digital Twin Summary - 2026.pdf", subtitle:"2026 · PDF"}
+  ];
+  const supplements = SUPPS.map(([name, dosage, date, stopped]) => ({
+    name, dosage, date, stopped, status:stopped ? "Stopped" : date ? "No stop date recorded" : "Unknown"
+  }));
+  const sourceColumns = [["Name","name",nameCell]];
+  mountList("reports", reports, sourceColumns, {search:"Search reports…",defaultKey:"name"});
+  document.querySelector('.data-rail a[href="#patient-notes"] .data-rail-count').textContent = "1";
+  $("patient-note-text").textContent = [
+    "Background\n" + NOTE.profile.map(([name,value]) => name + " · " + value).join("\n"),
+    "Goals\n" + NOTE.goals.map(([name,value,context]) => [name,value,context].filter(Boolean).join(" · ")).join("\n"),
+    "Daily routine\n" + NOTE.diet.approach + "\n" + NOTE.diet.day.map(([time,meal]) => time + " · " + meal).join("\n"),
+    "Training plan\n" + NOTE.lift.rule
+  ].join("\n\n");
+  if (local) {
+    const source = $("patient-note-source");
+    source.href = privateURL("/health-notes");
+    source.hidden = false;
+  }
+  mountList("genetics", [], [], {emptyTitle:"No genetic results yet",empty:"There are no measured genetic results in Jasper’s available records."});
+  mountList("medications", [], [], {emptyTitle:"No medications yet",empty:"There are no structured medication entries in Jasper’s available records."});
+  mountList("supplements", supplements, [
+    ["Name","name",nameCell], ["Dosage and frequency","dosage"], ["Started","date",row => text(formatDate(row.date))],
+    ["Stopped On","stopped",row => text(formatDate(row.stopped))], ["Status","status",row => badge(row.status)]
+  ], {search:"Search supplements…",defaultKey:"name"});
+  const dateColumn = ["Date","date",row => text(formatDate(row.date))];
+  const sourceColumn = ["Source","source"];
+  const nameColumn = ["Name","name",nameCell];
+  const {MEALS, SESS, DAY: dailyMetrics, CGM} = window.SIM;
+  const dailyViews = [
+    ["meal-records", MEALS.map(m => ({
+      name:m.name, date:m.d, slot:m.slot, energy:m.kcal, protein:m.p,
+      source:m.logged ? "Patient note + simulated estimates" : "Simulated"
+    })), [nameColumn,dateColumn,["Meal","slot"],["Energy (kcal)","energy"],["Protein (g)","protein"],sourceColumn]],
+    ["exercise-records", SESS.map(s => ({
+      name:s.type, date:s.d, minutes:s.min, heartRate:s.avg, source:"Simulated session"
+    })), [nameColumn,dateColumn,["Duration (min)","minutes"],["Average heart rate (bpm)","heartRate"],sourceColumn]],
+    ["wearable-records", dailyMetrics.map(d => ({
+      name:"Daily wearable summary", date:d.d, steps:d.steps, hrv:d.hrv, rhr:d.rhr, source:"Simulated"
+    })), [dateColumn,["Steps","steps"],["HRV (ms)","hrv"],["Resting heart rate (bpm)","rhr"],sourceColumn]],
+    ["sleep-records", dailyMetrics.map(d => ({
+      name:"Nightly summary", date:d.d, hours:d.sleep, recovery:d.rec, source:"Simulated"
+    })), [dateColumn,["Sleep (hours)","hours"],["Recovery (%)","recovery"],sourceColumn]],
+    ["glucose-records", Object.entries(CGM).flatMap(([i, values]) => values.flatMap((value,k) => value == null ? [] : [{
+      name:"Sensor glucose", date:dailyMetrics[i].d, time:String(Math.floor(k/12)).padStart(2,"0") + ":" + String(k%12*5).padStart(2,"0"), value, source:"Simulated"
+    }])), [dateColumn,["Time","time"],["Glucose (mmol/L)","value"],sourceColumn]],
+    ["home-records", [
+      ...WEIGHT.map(([date, value]) => ({name:"Weight",date,reading:value + " kg",source:measurementCSV.source("weight",date)})),
+      ...FAT.map(([date, value]) => ({name:"Body fat",date,reading:value + "%",source:measurementCSV.source("fat",date)})),
+      ...BP.map(([date, systolic, diastolic]) => ({name:"Blood pressure",date,reading:systolic + "/" + diastolic + " mmHg",source:measurementCSV.source("bp",date)}))
+    ], [nameColumn,dateColumn,["Reading","reading"],sourceColumn]]
+  ];
+  for (const [id, rows, columns] of dailyViews) {
+    mountList(id, rows, columns, {search:"Search entries…",defaultKey:"date",descending:true});
+  }
+  mountList("diagnosis", [], [], {emptyTitle:"No diagnoses yet",empty:"There are no diagnosis entries in Jasper’s available records."});
+  mountList("procedures", [], [], {emptyTitle:"No procedures yet",empty:"There are no procedure entries in Jasper’s available records."});
+}
 (() => {
   const review = $("health-review");
   const categories = review.querySelector(".review-nav");
@@ -2254,6 +3656,14 @@ const WT = WEIGHT.map(([d, v]) => ({ d, v, c: ctxMap[d + "|" + v] || "o" }));
 const show = { m: 1, e: 1, p: 1, o: 1 };
 const bodyWeight = WT.map((p,i)=>({...p,key:"w"+i,type:"Weight",unit:"kg",context:CTX[p.c].n}));
 const bodyFat = FAT.map(([d,v],i)=>({d,v,key:"f"+i,type:"Body fat",unit:"%",context:"Omron estimate"}));
+const weightHeader = $("wt").previousElementSibling;
+weightHeader.querySelector("h4").textContent = fd(WEIGHT[0][0]) + " → " + fd(WEIGHT.at(-1)[0]);
+weightHeader.querySelector(".stat").replaceChildren(String(WEIGHT.at(-1)[1]),H("small",{},"kg"));
+weightHeader.querySelector(".stat + .k").textContent = fd(WEIGHT.at(-1)[0],true);
+const pressureHeader = $("bp").previousElementSibling;
+pressureHeader.querySelector("h4").textContent = "Home readings";
+pressureHeader.querySelector(".stat").replaceChildren(BP.at(-1).slice(1).join("/"),H("small",{},"mmHg"));
+pressureHeader.querySelector(".stat + .k").textContent = fd(BP.at(-1)[0],true);
 const bodyStart = {d:"2026-08-29",v:89,key:"start",type:"Starting weight",unit:"kg",context:"Approximate, from the health note"};
 const bodyGoal = {d:"2026-12-12",v:80,key:"goal",type:"Weight goal",unit:"kg",context:"Target date"};
 let bodySelected = bodyWeight.reduce((latest,p)=>p.d>=latest.d?p:latest);
@@ -2335,7 +3745,7 @@ pointGroups.forEach(svg=>{
 });
 
 function drawWeight() {
-  const svg = $("wt"); svg.innerHTML = ""; const w = 800, h = 380, x = lin(pd("2026-08-27"), pd("2026-12-14"), 40, w - 14), y = lin(79, 89.5, h - 30, 14);
+  const svg = $("wt"); svg.innerHTML = ""; const w = 800, h = 380, x = lin(Math.min(pd("2026-08-27"),pd(WEIGHT[0][0])), Math.max(pd("2026-12-14"),pd(WEIGHT.at(-1)[0])), 40, w - 14), y = lin(Math.min(79,...WEIGHT.map(row=>row[1]))-0.5, Math.max(89.5,...WEIGHT.map(row=>row[1]))+0.5, h - 30, 14);
   [80, 82, 84, 86, 88].forEach(v => { S("line", { x1: 40, x2: w - 14, y1: y(v), y2: y(v), stroke: "#ECE9DC" }, svg); S("text", { x: 0, y: y(v) + 4, "font-size": 11, fill: "#8F8C7F", "font-family": "DM Mono" }, svg).textContent = v; });
   S("rect", { x: x(pd("2026-10-02")), width: x(pd("2026-10-07")) - x(pd("2026-10-02")), y: 14, height: h - 44, fill: "rgba(217,154,32,.1)" }, svg);
   S("text", { x: x(pd("2026-10-04")), y: 28, "text-anchor": "middle", "font-size": 10, fill: "#B37A10", "font-family": "DM Mono" }, svg).textContent = "DIET BREAK";
@@ -2348,7 +3758,7 @@ function drawWeight() {
   addBodyPoint(svg,bodyStart,{cx:x(pd(bodyStart.d)),cy:y(bodyStart.v),r:4,fill:"var(--paper)",stroke:"#8F8C7F"});
   S("text", { x: x(pd("2026-08-29")) - 4, y: y(89) + 18, "font-size": 10, fill: "#8F8C7F", "font-family": "DM Mono" }, svg).textContent = "≈89 START (NOTE)";
   // rolling 7-day trend over all points
-  const days = []; for (let t = pd("2026-09-01"); t <= pd("2026-11-26"); t += 864e5) { const pts = WT.filter(p => Math.abs(pd(p.d) - t) <= 5 * 864e5); if (pts.length > 2) days.push([t, avg(pts.map(p => p.v))]); }
+  const days = []; for (const t of [...new Set(WT.map(point => pd(point.d)))]) { const pts = WT.filter(p => Math.abs(pd(p.d) - t) <= 5 * 864e5); if (pts.length > 2) days.push([t, avg(pts.map(p => p.v))]); }
   S("path", { d: days.map((p, i) => (i ? "L" : "M") + x(p[0]) + "," + y(p[1])).join(""), fill: "none", stroke: "#1C1B17", "stroke-width": 2.5, opacity: .8 }, svg);
   bodyWeight.forEach(p=>{if(show[p.c])addBodyPoint(svg,p,{cx:x(pd(p.d)),cy:y(p.v),r:5,fill:CTX[p.c].c,stroke:"#fff","stroke-width":1.5});});
   axisDates(svg, x, h, false, ["2026-09-01", "2026-10-01", "2026-11-01", "2026-12-01"]);
@@ -2358,7 +3768,7 @@ const wc = $("wctrl"); Object.entries(CTX).forEach(([k, o]) => { const l = H("la
 wc.appendChild(H("span", {}, "— 7-day trend"));
 drawWeight();
 (function bf() {
-  const svg = $("bf"), w = 400, h = 220, x = lin(pd("2026-11-09"), pd("2026-12-13"), 30, w - 10), y = lin(14, 19, h - 26, 10);
+  const svg = $("bf"), w = 400, h = 220, x = lin(Math.min(pd("2026-11-09"),pd(FAT[0][0])), Math.max(pd("2026-12-13"),pd(FAT.at(-1)[0])), 30, w - 10), y = lin(Math.min(14,...FAT.map(row=>row[1]))-.5, Math.max(19,...FAT.map(row=>row[1]))+.5, h - 26, 10);
   [15, 16, 17, 18].forEach(v => { S("line", { x1: 30, x2: w - 10, y1: y(v), y2: y(v), stroke: "#ECE9DC" }, svg); S("text", { x: 0, y: y(v) + 4, "font-size": 11, fill: "#8F8C7F", "font-family": "DM Mono" }, svg).textContent = v + "%"; });
   S("line", { x1: 30, x2: w - 10, y1: y(15), y2: y(15), stroke: "#E0573C", "stroke-dasharray": "4 4" }, svg);
   S("text", { x: w - 10, y: y(15) + 16, "text-anchor": "end", "font-size": 10, fill: "#E0573C", "font-family": "DM Mono" }, svg).textContent = "GOAL 15% · 12 DEC";
@@ -2367,14 +3777,14 @@ drawWeight();
   markBodyPoints(); paintReading(false);
 })();
 (function bp() {
-  const svg = $("bp"), w = 600, h = 220, y = lin(50, 145, h - 26, 10), bw = (w - 60) / BP.length;
+  const svg = $("bp"), w = 600, h = 220, y = lin(Math.min(50,...BP.map(row=>row[2]))-5, Math.max(145,...BP.map(row=>row[1]))+5, h - 26, 10), bw = (w - 60) / BP.length;
   [60, 80, 100, 120, 140].forEach(v => { S("line", { x1: 40, x2: w, y1: y(v), y2: y(v), stroke: "#ECE9DC" }, svg); S("text", { x: 0, y: y(v) + 4, "font-size": 11, fill: "#8F8C7F", "font-family": "DM Mono" }, svg).textContent = v; });
   BP.forEach(([d, s, di], i) => { const cx = 60 + i * bw + bw / 2; S("line", { x1: cx, x2: cx, y1: y(s), y2: y(di), stroke: "#1C1B17", "stroke-width": 3, "stroke-linecap": "round", opacity: .25 }, svg); S("circle", { cx, cy: y(s), r: 8, fill: "#E0573C" }, svg); S("circle", { cx, cy: y(di), r: 8, fill: "#0096D6" }, svg); S("text", { x: cx + 14, y: y(s) + 5, "font-size": 15, fill: "#1C1B17", "font-family": "Newsreader" }, svg).textContent = s; S("text", { x: cx + 14, y: y(di) + 5, "font-size": 15, fill: "#1C1B17", "font-family": "Newsreader" }, svg).textContent = di; S("text", { x: cx, y: h - 4, "text-anchor": "middle", "font-size": 11, fill: "#8F8C7F", "font-family": "DM Mono" }, svg).textContent = fd(d) + (i == 1 ? " (2)" : ""); });
 })();
 (function goals() {
   const prot = Math.round(avg(DAY.slice(-14).map(d => d.prot))), sl = avg(DAY.slice(-14).map(d => d.sleep));
-  const G = [["Weight", 88.1, 81.9, 80, "kg", "N1", 1], ["Body fat", 17.9, 16.6, 15, "%", "N1 · Omron", 1], ["Protein · 14-day avg", 0, prot, 150, "g/day", "simulated", 0], ["Strength plan", 0, 1, 12, "of 12 weeks", "health note", 0]];
-  $("goals").innerHTML = G.map(([n, a, v, g, u, s, down]) => { const k = down ? clamp((a - v) / (a - g), 0, 1) : clamp(v / g, 0, 1); return `<div style="padding:14px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:14.5px">${n}</span><span><span style="font-family:var(--serif);font-size:24px">${v}</span> <span class="k">/ ${g} ${u}</span></span></div><div style="height:8px;background:#ECE9DC;border-radius:4px;margin-top:8px;overflow:hidden"><i style="display:block;height:100%;width:${k * 100}%;background:${k > .85 ? "var(--teal)" : "var(--action)"};border-radius:4px"></i></div><div class="k" style="margin-top:5px">${Math.round(k * 100)}% of the way · ${s}</div></div>`; }).join("");
+  const G = [["Weight", WEIGHT[0][1], WEIGHT.at(-1)[1], 80, "kg", "N1", 1], ["Body fat", FAT[0][1], FAT.at(-1)[1], 15, "%", "N1 · Omron", 1], ["Protein · 14-day avg", 0, prot, 150, "g/day", "simulated", 0], ["Strength plan", 0, 1, 12, "of 12 weeks", "health note", 0]];
+  $("body-goal-tracker").innerHTML = G.map(([n, a, v, g, u, s, down]) => { const k = down ? clamp((a - v) / (a - g), 0, 1) : clamp(v / g, 0, 1); return `<div style="padding:14px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:14.5px">${n}</span><span><span style="font-family:var(--serif);font-size:24px">${v}</span> <span class="k">/ ${g} ${u}</span></span></div><div style="height:8px;background:#ECE9DC;border-radius:4px;margin-top:8px;overflow:hidden"><i style="display:block;height:100%;width:${k * 100}%;background:${k > .85 ? "var(--teal)" : "var(--action)"};border-radius:4px"></i></div><div class="k" style="margin-top:5px">${Math.round(k * 100)}% of the way · ${s}</div></div>`; }).join("");
 })();
 
 /* =========================================================
@@ -3147,7 +4557,7 @@ function weekly() {
 
 /* ================= 8. bloodwork range map ================= */
 function labmap() {
-  const draws = ["2025-05-22", "2026-05-11", "2026-11-18"], L = LABS.map(([n, u, lo, hi, g, pts]) => ({ n, u, lo, hi, g, pts }));
+  const draws = [...new Set(LABS.flatMap(marker => marker[5].map(([date]) => date)))].sort(), L = LABS.map(([n, u, lo, hi, g, pts]) => ({ n, u, lo, hi, g, pts }));
   const pos = (m, v) => m.lo != null && m.hi != null ? (v - m.lo) / (m.hi - m.lo) : m.hi != null ? v / m.hi : (v - m.lo) / m.lo;
   const flag = (m, v) => (m.hi != null && v > m.hi) || (m.lo != null && v < m.lo);
   const rows = L.map(m => ({ ...m, last: m.pts.at(-1)[1], p: pos(m, m.pts.at(-1)[1]) })).sort((a, b) => (flag(b, b.last) - flag(a, a.last)) || a.g.localeCompare(b.g));
@@ -3164,6 +4574,9 @@ function raw() {
   const DS = [
     { n: "Lab results", src: "N1", f: "marker, unit, date, value, range_low, range_high, out_of_range", rows: () => [["marker", "unit", "group", "date", "value", "range_low", "range_high", "out_of_range"], ...LABS.flatMap(([n, u, lo, hi, g, pts]) => pts.map(([d, v]) => [n, u, g, d, v, lo, hi, (hi != null && v > hi) || (lo != null && v < lo) ? 1 : 0]))] },
     { n: "Lab results without a number", src: "N1", f: "marker, status", rows: () => [["marker", "status"], ...QUAL] },
+    { n: "Source record index", src: "N1", f: "type, date, reference", rows: () => [["type", "date", "reference"], ...RECORDS.map(([type, date, , , reference]) => [type, date, reference])] },
+    { n: "Patient health notes", src: "Note", f: "topic, recorded detail", rows: () => [["topic", "detail"], ...Object.entries(NOTE).map(([topic, value]) => [topic, typeof value === "string" ? value : JSON.stringify(value)])] },
+    { n: "Reported meal notes", src: "Note", f: "date, entry, diet break", rows: () => [["date", "entry", "diet_break"], ...NOTE.meals.map(([date, entry, offPlan]) => [date, entry, Boolean(offPlan)])] },
     { n: "Weights", src: "N1", f: "date, kg", rows: () => [["date", "kg"], ...WEIGHT] },
     { n: "Body fat", src: "N1", f: "date, percent", rows: () => [["date", "percent"], ...FAT] },
     { n: "Blood pressure", src: "N1", f: "date, systolic, diastolic", rows: () => [["date", "systolic", "diastolic"], ...BP] },
@@ -3182,8 +4595,18 @@ function raw() {
   ];
   const fill = DS.map(d => { const r = d.rows(); return { ...d, count: r.length - 1, cols: r[0].length, r }; });
   const total = fill.reduce((a, d) => a + d.count * d.cols, 0);
+  document.querySelector('.data-rail a[href="#raw"] .data-rail-count').textContent = fill.length;
   $("rawtotal").textContent = total.toLocaleString("en-GB") + " values across " + fill.length + " datasets";
-  $("rawtbl").innerHTML = `<thead><tr><th>Dataset</th><th>Source</th><th>Fields</th><th class="r">Rows</th><th class="r">Values</th><th></th></tr></thead><tbody>${fill.map((d, k) => `<tr><td><b style="font-weight:500">${d.n}</b></td><td><span class="src${d.src.startsWith("Sim") ? " sim" : d.src.startsWith("Note") ? " note" : ""}">${d.src}</span></td><td class="k" style="max-width:420px;white-space:normal">${d.f}</td><td class="r">${d.count.toLocaleString("en-GB")}</td><td class="r">${(d.count * d.cols).toLocaleString("en-GB")}</td><td class="r"><button class="dlb" data-k="${k}">CSV ↓</button> <button class="dlb ghost" data-p="${k}">Preview</button></td></tr>`).join("")}</tbody>`;
+  $("raw-count").textContent = fill.length;
+  $("rawtbl").innerHTML = `<thead><tr><th scope="col">Dataset</th><th scope="col">Source</th><th scope="col">Fields</th><th scope="col" class="raw-number">Rows</th><th scope="col" class="raw-number">Values</th><th scope="col" class="raw-row-actions">Actions</th></tr></thead><tbody>${fill.map((d, k) => `
+    <tr>
+      <td><button type="button" class="platform-record-name" data-p="${k}">${d.n}</button></td>
+      <td><span class="platform-badge">${d.src}</span></td>
+      <td><details class="raw-fields"><summary>${d.cols} fields</summary><p>${d.r[0].join(", ")}</p></details></td>
+      <td class="raw-number">${d.count.toLocaleString("en-GB")}</td>
+      <td class="raw-number">${(d.count * d.cols).toLocaleString("en-GB")}</td>
+      <td class="raw-row-actions"><button type="button" class="platform-export" data-p="${k}">Preview</button> <button type="button" class="platform-export" data-k="${k}">Download CSV</button></td>
+    </tr>`).join("")}</tbody>`;
   $("rawtbl").querySelectorAll("[data-k]").forEach(b => b.onclick = () => { const d = fill[+b.dataset.k]; dl("jasper-" + d.n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "") + ".csv", csv(d.r)); });
   $("rawtbl").querySelectorAll("[data-p]").forEach(b => b.onclick = () => { const d = fill[+b.dataset.p]; const GB = document.getElementById("gdb"); GB.innerHTML = `<div class="k">${d.src} · ${d.count.toLocaleString("en-GB")} rows</div><h3 style="font-size:36px;margin:6px 50px 14px 0">${d.n}</h3><div style="overflow:auto;max-height:60vh"><table class="gtbl"><thead><tr>${d.r[0].map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${d.r.slice(1, 201).map(r => `<tr>${r.map(v => `<td>${v == null ? "" : v}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="k">${d.count > 200 ? "First 200 rows shown · download the CSV for all " + d.count.toLocaleString("en-GB") : "All rows shown"}</p>`; document.getElementById("gd").classList.add("on"); });
   $("dlpdf").onclick = async e => { if (!dlNS) return; e.preventDefault(); try { const blob = await (await fetch("Digital Twin Care Health Assessment - 2026 - Updated.pdf")).blob(); await dlNS.save({ filename: "Digital Twin Care Health Assessment - 2026 - Updated.pdf", data: blob }); } catch (err) { if (err && err.code == "declined") return; window.open("Digital Twin Care Health Assessment - 2026 - Updated.pdf", "_blank"); } };
@@ -3219,12 +4642,14 @@ document.querySelectorAll(".sechead .num b").forEach((b, k) => b.textContent = S
   const main = document.querySelector(".examples-main");
   const sidebar = document.querySelector(".example-tools");
   const toggle = document.querySelector(".workspace-toggle");
-  const links = [...sidebar.querySelectorAll(".jasper-tools nav a")];
+  const links = [...sidebar.querySelectorAll("#jasper-section-index a, .data-rail a")];
+  const tabs = [...document.querySelectorAll(".workspace-view-tabs a")];
+  const dataSections = new Set([...sidebar.querySelectorAll(".data-rail a")].map(link => link.hash.slice(1)));
   const sectionId = item => item.dataset.section || item.hash.slice(1);
   const sections = [...main.querySelectorAll(":scope > section[id]")]
-    .filter(section => links.some(link => sectionId(link) === section.id));
+    .filter(section => [...links, ...tabs].some(link => sectionId(link) === section.id));
   const compact = matchMedia("(max-width:760px)");
-  const bar = document.querySelector(".workspace-bar");
+
 
   const controlsBySection = {
     "health-review": ["Review chapters", [["Category", ".review-nav"], ["Chapter", ".review-chapters"]]],
@@ -3268,6 +4693,201 @@ document.querySelectorAll(".sechead .num b").forEach((b, k) => b.textContent = S
     link.replaceWith(details);
   }
 
+  const statsView = document.getElementById("stats");
+  const gallery = document.getElementById("stats-gallery");
+  const statsRail = document.getElementById("stats-rail");
+  const statsTopics = [];
+  const prevChart = document.getElementById("stats-prev");
+  const nextChart = document.getElementById("stats-next");
+  const chartPosition = document.getElementById("stats-position");
+  let topicIndex = 0, chartIndex = 0;
+  let fitFrame = 0;
+  let fitted;
+  const fitObserver = new ResizeObserver(() => scheduleFit());
+
+  function scheduleFit() {
+    if (fitFrame) return;
+    fitFrame = requestAnimationFrame(() => {
+      fitFrame = 0;
+      if (!fitted || !statsView.hasAttribute("data-workspace-active")) return;
+      const height = fitted.parentElement.clientHeight;
+      if (height && fitted.offsetHeight) {
+        fitted.style.transform = "scale(" + Math.min(1, height / fitted.offsetHeight) + ")";
+      }
+    });
+  }
+
+  function updateStatsTopic() {
+    if (!statsView.hasAttribute("data-workspace-active")) return;
+    for (const [index, topic] of statsTopics.entries()) {
+      topic.group.hidden = index !== topicIndex;
+      if (index !== topicIndex) {
+        topic.button.removeAttribute("aria-current");
+        continue;
+      }
+      topic.button.setAttribute("aria-current", "location");
+      for (const [position, slot] of topic.slots.entries()) slot.hidden = position !== chartIndex;
+      const chart = topic.slots[chartIndex];
+      if (fitted !== chart) {
+        if (fitted) {
+          fitObserver.unobserve(fitted);
+          fitObserver.unobserve(fitted.parentElement);
+        }
+        fitted = chart;
+        fitObserver.observe(chart);
+        fitObserver.observe(chart.parentElement);
+      }
+      prevChart.disabled = chartIndex === 0;
+      nextChart.disabled = chartIndex + 1 === topic.slots.length;
+      chartPosition.textContent = "Chart " + (chartIndex + 1) + " of " + topic.slots.length;
+      scheduleFit();
+    }
+  }
+
+  prevChart.onclick = () => { chartIndex--; updateStatsTopic(); };
+  nextChart.onclick = () => { chartIndex++; updateStatsTopic(); };
+
+  const graphGroups = [
+    ["Lab trends", "Laboratory reports · three draws", [
+      [".clinical-metrics","direct","Key laboratory trends"], ["#matrix","direct","All numeric laboratory markers",["#filters"]], ["#labmap"]
+    ]],
+    ["Vitals and body composition", "Home readings, device estimates and patient notes", [["#wt"],["#bf"],["#bp"]]],
+    ["Daily activity", "Device and meal streams are simulated. Weight and blood pressure use N1 records.", [
+      ["#rings","direct","Daily signals"], ["#clock","direct","Heart rate, sleep, food and training, on one clock"]
+    ]],
+    ["Nutrition", "Patient meal notes and simulated meals and amounts", [
+      ["#macro"],["#mmap",null,null,["#mmetric"]],["#topfoods"],["#shake"]
+    ]],
+    ["Sleep and recovery", "Simulated Whoop and Apple Watch readings", [
+      ["#cal"],["#hrv"],["#vo2"],["#hyp"],["#slstack"],["#strain"],["#minis"],["#workouts"]
+    ]],
+    ["Exercise", "Patient training plan and simulated sessions", [["#plan"],["#sxmap",null,null,["#sxf"]]]],
+    ["Glucose monitoring", "Simulated continuous glucose readings", [["#agp"],["#tir"],["#gdays"],["#gmeals"],["#gslot"]]],
+    ["Supplements", "N1 supplement log", [["#gantt",null,"Supplement timeline"]]],
+    ["Genetics", "Simulated genotype panel", [["#ideo","direct","Chromosome map"]]],
+    ["Patterns and data analysis", "Recorded lab and weight data where indicated. Device, meal and glucose streams are simulated.", [
+      ["#corr",null,"Signal correlations"],["#scatter"],
+      ["#exsvg",null,null,[".exctl","#expre"]],["#tssvg",null,null,["#tsm"]],
+      ["#drv",null,null,["#drvt"]],["#cmx"],["#enb"],["#gdrv"],["#gfood"]
+    ]],
+    ["Data sources", "Recorded and simulated inputs to the twin", [["#sankey","direct","How source data connects to the twin"]]]
+  ];
+  const transfers = [];
+  const register = (node, destination) => {
+    const marker = document.createComment("Original chart location");
+    node.before(marker);
+    transfers.push({node, destination, marker});
+  };
+
+  for (const [name, source, graphs] of graphGroups) {
+    const group = document.createElement("section");
+    group.className = "stats-group";
+    const heading = document.createElement("h3");
+    heading.textContent = name;
+    const provenance = document.createElement("p");
+    provenance.className = "stats-source";
+    provenance.textContent = source;
+    const grid = document.createElement("div");
+    grid.className = "wgrid";
+    group.append(heading, provenance, grid);
+    gallery.append(group);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = name;
+    const order = statsTopics.length;
+    const slots = [];
+    group.hidden = true;
+    button.onclick = () => {
+      topicIndex = order;
+      chartIndex = 0;
+      updateStatsTopic();
+    };
+    statsRail.append(button);
+    statsTopics.push({group, button, slots});
+
+    for (const [selector, direct, title, controls = []] of graphs) {
+      const graph = document.querySelector(selector);
+      const panel = direct ? graph : graph.closest(".card");
+      const slot = document.createElement("div");
+      slot.className = direct ? "stats-view-slot stats-wide stats-chart-frame" : "stats-view-slot stats-chart-slot";
+      slot.hidden = true;
+      slots.push(slot);
+      if (!direct) {
+        for (const span of panel.classList) if (/^c[0-9]+$/.test(span)) slot.classList.add(span);
+      }
+      if (title) {
+        const caption = document.createElement("h4");
+        caption.className = "stats-chart-title";
+        caption.textContent = title;
+        slot.append(caption);
+      }
+      if (controls.length) {
+        const toolbar = document.createElement("div");
+        toolbar.className = "stats-chart-controls";
+        slot.append(toolbar);
+        for (const control of controls) register(document.querySelector(control), toolbar);
+      }
+      grid.append(slot);
+      register(panel, slot);
+      if (selector === "#matrix" || selector === "#labmap") {
+        const rows = selector === "#matrix" ? graph : graph.querySelector("tbody");
+        const rowPager = document.createElement("div");
+        rowPager.className = "stats-row-pager";
+        const back = document.createElement("button");
+        const forward = document.createElement("button");
+        const count = document.createElement("span");
+        back.type = forward.type = "button";
+        back.textContent = "Previous results";
+        forward.textContent = "Next results";
+        rowPager.append(back, count, forward);
+        transfers.at(-1).after = rowPager;
+        slot.append(rowPager);
+        const pageSize = selector === "#matrix" ? 8 : 9;
+        let page = 0;
+        const paginate = () => {
+          const entries = [...rows.children];
+          if (!gallery.contains(graph)) {
+            entries.forEach(row => row.classList.remove("stats-row-hidden"));
+            return;
+          }
+          const pages = Math.max(1, Math.ceil(entries.length / pageSize));
+          page = Math.min(page, pages - 1);
+          entries.forEach((row, index) => row.classList.toggle("stats-row-hidden", Math.floor(index / pageSize) !== page));
+          back.disabled = page === 0;
+          forward.disabled = page + 1 === pages;
+          count.textContent = "Results " + (page + 1) + " of " + pages;
+          scheduleFit();
+        };
+        back.onclick = () => { page--; paginate(); };
+        forward.onclick = () => { page++; paginate(); };
+        new MutationObserver(paginate).observe(rows, {childList:true});
+        transfers.at(-1).refresh = paginate;
+      }
+      if (selector === "#clock") {
+        const day = document.createElement("button");
+        day.type = "button";
+        day.className = "dnav stats-day-button";
+        day.textContent = "Open day detail charts";
+        day.onclick = () => window.openDay(window.SIM.DAY.length - 1);
+        // Keep the button after the chart when the live node is transferred.
+        const chart = transfers.at(-1);
+        chart.after = day;
+        slot.append(day);
+      }
+    }
+  }
+
+  let galleryActive = false;
+  function showStatsGallery(show) {
+    if (galleryActive === show) return;
+    galleryActive = show;
+    for (const {node, destination, marker, after, refresh} of transfers) {
+      if (show) destination.insertBefore(node, after ?? null);
+      else marker.after(node);
+      refresh?.();
+    }
+  }
+
   function setSidebar(open) {
     sidebar.hidden = !open;
     toggle.setAttribute("aria-expanded", String(open));
@@ -3275,9 +4895,28 @@ document.querySelectorAll(".sechead .num b").forEach((b, k) => b.textContent = S
 
   function updateCurrentSection() {
     const jy = document.body.dataset.example === "jy";
-    const threshold = bar.getBoundingClientRect().bottom + 24;
-    const current = sections.findLast(section => section.getBoundingClientRect().top <= threshold) || sections[0];
-    const next = jy ? null : current.id;
+    if (galleryActive && location.hash !== "#stats") showStatsGallery(false);
+    const target = document.getElementById(location.hash.slice(1));
+    const section = sections.find(item => item === target || (target && item.contains(target)));
+    const next = jy ? "jyPreview" : section?.id || "record-timeline";
+    showStatsGallery(next === "stats");
+    document.body.toggleAttribute("data-timeline-workspace", next === "record-timeline");
+    document.body.toggleAttribute("data-anatomy-workspace", next === "model");
+    document.body.toggleAttribute("data-goals-workspace", next === "goals");
+    document.body.toggleAttribute("data-stats-workspace", next === "stats");
+    const dataView = dataSections.has(next);
+    document.body.toggleAttribute("data-data-workspace", dataView);
+    document.body.toggleAttribute("data-summary-workspace", next === "patient-profile");
+    toggle.textContent = next === "model" ? "Organs" : next === "record-timeline" ? "Data types" : next === "goals" ? "Goals" : next === "stats" ? "Charts" : dataView ? "Data views" : "Sections";
+    for (const tab of tabs) {
+      if (tab.hash === (dataView ? "#records" : "#" + next)) tab.setAttribute("aria-current", "page");
+      else tab.removeAttribute("aria-current");
+    }
+    main.querySelectorAll(":scope > section[id]").forEach(item => {
+      item.toggleAttribute("data-workspace-active", item.id === next);
+    });
+    if (next === "stats") updateStatsTopic();
+    if (target && section && target !== section) requestAnimationFrame(() => target.scrollIntoView({block:"start"}));
     if (activeSection !== next) {
       const previous = expandable.get(activeSection);
       if (previous) previous.open = false;
@@ -3291,7 +4930,7 @@ document.querySelectorAll(".sechead .num b").forEach((b, k) => b.textContent = S
       else link.removeAttribute("aria-current");
     }
     document.getElementById("workspace-person").textContent = jy ? "JY" : "Jasper";
-    document.getElementById("workspace-view").textContent = selected?.textContent || "Overview";
+    document.getElementById("workspace-view").textContent = selected?.firstChild.textContent || "Overview";
   }
 
   toggle.hidden = false;
@@ -3299,11 +4938,57 @@ document.querySelectorAll(".sechead .num b").forEach((b, k) => b.textContent = S
   toggle.addEventListener("click", () => setSidebar(sidebar.hidden));
   compact.addEventListener("change", event => setSidebar(!event.matches));
   sidebar.addEventListener("click", event => {
-    if (compact.matches && event.target.closest('a[href^="#"]')) setSidebar(false);
+    if (compact.matches && event.target.closest('a[href^="#"], .organ-option, .goal-rail button, .stats-rail button')) setSidebar(false);
   });
   document.addEventListener("examplechange", updateCurrentSection);
-  window.addEventListener("scroll", updateCurrentSection, {passive:true});
-  window.addEventListener("resize", updateCurrentSection);
+  const tabBar = document.querySelector(".workspace-view-tabs");
+  let tabScroll = 0;
+  let lastTabWheel = 0;
+  let tabMoved = false;
+  const navigateWheel = event => {
+    if (event.currentTarget === main) {
+      const active = main.querySelector("[data-workspace-active]");
+      if (!tabs.some(tab => tab.hash === "#" + active?.id) || event.target.closest(".timeline-detail, .tl-stage, .model-evidence, .data-table, .platform-table, input, select, textarea")) return;
+      const canScroll = active.scrollHeight > active.clientHeight + 1;
+      if (canScroll && (event.deltaY > 0 ? active.scrollTop + active.clientHeight < active.scrollHeight - 1 : active.scrollTop > 0)) return;
+    }
+    if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || !event.deltaY) return;
+    event.preventDefault();
+    const now = performance.now();
+    if (now - lastTabWheel > 280) {
+      tabScroll = 0;
+      tabMoved = false;
+    }
+    lastTabWheel = now;
+    if (tabMoved) return;
+    const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
+    if (Math.sign(tabScroll) !== Math.sign(delta)) tabScroll = 0;
+    tabScroll += delta;
+    if (Math.abs(tabScroll) < 150) return;
+    const current = tabs.findIndex(tab => tab.hasAttribute("aria-current"));
+    const next = tabs[current + Math.sign(tabScroll)];
+    tabMoved = true;
+    if (next) location.hash = next.hash;
+  };
+  tabBar.addEventListener("wheel", navigateWheel, {passive:false});
+  main.addEventListener("wheel", navigateWheel, {passive:false});
+  let touchStart;
+  main.addEventListener("touchstart", event => {
+    const active = main.querySelector("[data-workspace-active]");
+    touchStart = event.touches.length === 1 && tabs.some(tab => tab.hash === "#" + active?.id) &&
+      !event.target.closest(".timeline-detail, .tl-stage, .model-evidence, .data-table, .platform-table, input, select, textarea") &&
+      active.scrollHeight <= active.clientHeight + 1 ? event.touches[0].clientY : undefined;
+  }, {passive:true});
+  main.addEventListener("touchend", event => {
+    if (touchStart == null) return;
+    const distance = touchStart - event.changedTouches[0].clientY;
+    touchStart = undefined;
+    if (Math.abs(distance) < 85) return;
+    const current = tabs.findIndex(tab => tab.hasAttribute("aria-current"));
+    const next = tabs[current + Math.sign(distance)];
+    if (next) location.hash = next.hash;
+  }, {passive:true});
+  window.addEventListener("hashchange", updateCurrentSection);
   updateCurrentSection();
 })();
 </script>
