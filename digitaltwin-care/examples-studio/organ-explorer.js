@@ -20,7 +20,7 @@ const organs = [
   ["Pituitary gland", ["FJ1796"], ["TSH"], "TSH was 1.69, 2.89 and 2.37 mIU/L across the three draws, all within range. TSH is one signal the pituitary sends to the thyroid. The record cannot establish overall pituitary function from that test alone."],
   ["Trachea", ["FJ2541"], [], "The record contains no bronchoscopy or airway imaging. Jasper’s trachea has no direct assessment in this dataset."]
 ];
-export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
+export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer, visualOnly = false }) {
   const trigger = document.querySelector("#organ-trigger");
   const options = document.querySelector("#organ-options");
   const dropdown = trigger.parentElement;
@@ -37,6 +37,7 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
   const [initialKey, initialName] = choices.find(([, name]) => name.toLowerCase() === requested) ?? choices[0];
   let selectedKey = initialKey;
   trigger.textContent = initialName;
+  if (visualOnly) trigger.setAttribute("aria-label", "Choose an organ: " + initialName);
   const buttons = choices.map(([key, name]) => {
     const button = H("button", {type:"button", class:"organ-option", "aria-pressed":String(key === selectedKey)}, name);
     button.onclick = () => {
@@ -46,6 +47,7 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
       button.setAttribute("aria-pressed", "true");
       selectedKey = key;
       trigger.textContent = name;
+      if (visualOnly) trigger.setAttribute("aria-label", "Choose an organ: " + name);
       showReadings();
       updateModel();
     };
@@ -101,6 +103,7 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer }) {
   function showReadings() {
     const organ = organs[selectedKey];
     stage.toggleAttribute("data-organ", Boolean(organ));
+    if (visualOnly) return;
     const [name, , markers, note] = organ ?? ["Full body", [], [], "Select an organ to view it in isolation and see the related entries in Jasper’s record."];
     const list = H("dl");
     const add = (label, value, source, flag, action) => {

@@ -82,7 +82,7 @@ h1 em { color: var(--product-accent); font-style: normal; }
 .follow-up-findings li { padding: .85rem 0; }
 .follow-up-findings li + li { border-top: 1px solid var(--product-line); }
 .follow-up-findings p { margin: .25rem 0 0; color: var(--product-muted); }
-#visualisation, #wearables, #wearable-analysis { --stage: #e1edf1; }
+#visualisation, #wearables { --stage: #e1edf1; }
 #sharing, #notes, #model { --stage: #e7ece0; }
 #meals, #workouts { --stage: #eee7da; }
 :is(#meals, #workouts, #model) .product-window { max-height: none; }
@@ -153,21 +153,7 @@ h1 em { color: var(--product-accent); font-style: normal; }
 .health-sync::after { content: ""; display: block; height: 1px; width: 100%; background: #79a6b6; margin-top: .25rem; }
 .health-readings { min-width: 0; padding: clamp(12px, 2vw, 22px); border-radius: 12px; background: #f9faf4; box-shadow: 0 12px 24px #16374317; }
 .health-readings h4 { margin: 0; }
-.health-readings header > span, .health-chart-dates { color: var(--product-muted); font-size: .78rem; }
-.health-pulse { padding: .7rem; margin-top: .8rem; border-radius: 8px; background: #fff; }
-.health-pulse strong { display: block; font-size: 1.45rem; }
-.health-pulse small, .health-summary-values small { font-size: .75rem; font-weight: 500; color: var(--product-muted); }
-.health-pulse-chart { display: block; width: 100%; height: auto; margin-top: .65rem; }
-.health-grid-lines { fill: none; stroke: #dbe5e5; }
-.health-axis { fill: var(--product-muted); font: 12px var(--sans); }
-.health-trend-line { fill: none; stroke: var(--product-accent); stroke-width: 2.5; }
-.health-trend-points { fill: #fff; stroke: var(--product-accent); stroke-width: 2; }
-.health-trend-gain { display: block; color: var(--product-accent); font-size: .78rem; font-weight: 600; }
-.health-summary-values dd span { display: block; font-size: .75rem; font-weight: 500; color: var(--product-muted); }
-.health-summary-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: .65rem 0 0; }
-.health-summary-values > div { min-width: 0; padding: .55rem; background: #fff; border-radius: 7px; }
-.health-summary-values dt { color: var(--product-muted); font-size: .8rem; }
-.health-summary-values dd { margin: .16rem 0 0; font-weight: 700; }
+.health-readings header > span { color: var(--product-muted); font-size: .78rem; }
 #wearables .feature-detail-list { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
 @media (max-width: 600px) {
   .apple-health-scene { grid-template-columns: minmax(0, 1fr); }
@@ -332,7 +318,6 @@ h1 em { color: var(--product-accent); font-style: normal; }
 .health-connect-steps { margin: .9rem 0 0; padding-left: 1.35rem; color: var(--product-muted); font-size: .9rem; }
 .health-connect-steps li + li { margin-top: .6rem; }
 .health-connect-steps strong { color: var(--ink); }
-#wearable-trends .health-readings { box-shadow: none; padding: 0; background: transparent; }
 .connect-example-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; }
 .record-details .focus-detail { display: block; min-height: 0; }
 .record-icon-list { display: grid; gap: 1rem; padding: 0; margin: 1.25rem 0 0; list-style: none; }
@@ -369,6 +354,76 @@ h1 em { color: var(--product-accent); font-style: normal; }
 .imaging-preview-detail p { margin: .35rem 0; color: var(--product-muted); font-size: .87rem; }
 .imaging-preview-detail .focus-choices, .imaging-preview-detail .focus-result { padding-inline: 0; }
 @media (max-width: 950px) { .imaging-preview-layout { grid-template-columns: 1fr; } }
+.explore-previews .focus-detail { display: block; min-height: 0; min-width: 0; }
+.medication-preview, .product-anatomy { margin: 1.15rem 0 0; }
+.medication-preview { padding: clamp(12px, 2vw, 24px); border-radius: 8px; background: #fff; }
+.medication-preview figcaption { font-weight: 600; }
+.medication-preview small { display: block; color: var(--product-muted); font-size: .77rem; font-weight: 400; }
+.medication-months { display: grid; grid-template-columns: repeat(6,1fr); margin-top: 1rem; color: var(--product-muted); text-align: center; font: .75rem var(--mono); }
+.medication-preview ul { display: grid; gap: .9rem; padding: 0; margin: .65rem 0 0; list-style: none; }
+.medication-preview li strong { font-size: .86rem; }
+.medication-track { display: block; position: relative; height: 12px; margin: .35rem 0; background: repeating-linear-gradient(90deg,#e7edeb 0 1px,transparent 1px calc(100% / 6)),#f4f7f5; border-radius: 3px; }
+.medication-track i { position: absolute; inset: 2px calc(100% - var(--end)) 2px var(--start); border-radius: 4px; background: #007695; }
+.medication-preview li + li .medication-track i { background: #70928b; }
+.product-anatomy { display: grid; gap: .55rem; }
+.product-anatomy .organ-dropdown { position: relative; }
+.product-anatomy :is(.organ-trigger,.organ-option,.model-spin) { font: 500 .86rem var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--product-line); border-radius: 6px; padding: .5rem .7rem; cursor: pointer; }
+.product-anatomy :is(.organ-trigger,.organ-option) { width: 100%; text-align: left; }
+.product-anatomy .organ-trigger::after { content: "⌄"; float: right; }
+.product-anatomy .organ-options { position: absolute; inset: calc(100% + 5px) 0 auto; z-index: 3; max-height: min(280px,var(--organ-menu-space,45vh)); overflow: auto; background: #fff; border: 1px solid var(--product-line); border-radius: 7px; padding: 4px; }
+.product-anatomy .organ-options[data-above] { inset: auto 0 calc(100% + 5px); }
+.product-anatomy .organ-option { border: 0; }
+.product-anatomy .organ-option:hover, .product-anatomy .organ-option[aria-pressed="true"] { background: #e7f0ee; color: var(--product-accent); }
+.product-anatomy .model-stage { position: relative; display: grid; place-items: center; min-height: 300px; overflow: hidden; border-radius: 8px; background: #edf0ed; }
+.product-anatomy :is(canvas,.model-placeholder) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.product-anatomy .model-placeholder { object-fit: contain; padding: 18px; pointer-events: none; }
+.product-anatomy [data-ready] .model-placeholder { display: none; }
+.product-anatomy .model-stage:not([data-ready]) canvas { visibility: hidden; }
+.product-anatomy :is(.model-status,.model-spin) { position: absolute; bottom: 10px; margin: 0; }
+.product-anatomy .model-status { padding: .3rem .55rem; background: #fff; border-radius: 5px; font-size: .75rem; }
+.product-anatomy .model-spin { right: 10px; }
+.product-anatomy a { font-size: .85rem; color: var(--product-accent); }
+.product-anatomy a.model-credit { font-size: .7rem; color: var(--product-muted); }
+#chat .focus-detail { min-height: 0; }
+#chat .focus-detail-visual { grid-row: 3; align-content: start; padding-inline: 0; }
+@media (min-width: 721px) {
+  #chat .focus-detail-row { grid-template-rows: auto auto auto; }
+  #chat .focus-detail { grid-row: span 3; grid-template-rows: subgrid; }
+}
+.chat-support-screen { display: block; width: 100%; height: auto; border-radius: 7px; }
+
+#analyse-improve .focus-detail, #share .focus-detail { min-height: 0; }
+#analyse-improve .focus-detail-visual, #share .focus-detail-visual { align-content: start; padding-inline: 0; }
+.mini-preview { margin: 0; padding: .85rem 1rem; border-radius: 7px; background: #fff; }
+.mini-preview figcaption { font-weight: 600; }
+.mini-preview small { display: block; color: var(--product-muted); font-size: .75rem; font-weight: 400; }
+.mini-trend { display: block; width: 100%; height: auto; }
+.mini-guide { stroke: var(--product-line); }
+.mini-trend-line { fill: none; stroke: var(--product-accent); stroke-width: 2.5; stroke-dasharray: 320; }
+.mini-dot { fill: #fff; stroke: var(--product-accent); stroke-width: 2; }
+.mini-axis { display: flex; justify-content: space-between; color: var(--product-muted); font: .75rem var(--mono); }
+.mini-photo { width: 100%; height: 130px; object-fit: cover; border-radius: 7px; }
+.workout-preview { max-width: 420px; }
+.workout-bars { display: grid; grid-template-columns: repeat(3,1fr); gap: .45rem; margin-top: .6rem; }
+.workout-bars strong { font-size: .82rem; }
+.workout-bars i { display: block; width: var(--level); height: 6px; margin: .3rem 0; border-radius: 6px; background: var(--product-accent); }
+.mini-steps { display: flex; gap: .35rem; flex-wrap: wrap; align-items: center; font-size: .8rem; }
+.mini-steps span:nth-child(odd), .slide-preview span { padding: .35rem .5rem; border-radius: 4px; background: #e9f0ee; color: #155469; }
+.slide-preview > div, .mini-export { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .35rem; margin-top: .65rem; font-size: .73rem; }
+.mini-export { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.mini-file { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.mini-file > span { background: #e4eff0; color: var(--product-accent); padding: .3rem .45rem; border-radius: 5px; font-weight: 700; }
+.mini-export-list { margin: .45rem 0 0; padding-left: 1rem; color: var(--product-muted); font-size: .86rem; }
+.report-preview-body { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1fr); align-items: center; gap: clamp(12px,4vw,48px); padding: clamp(15px,4vw,44px); }
+.report-preview-body img { object-fit: contain; box-shadow: 0 3px 17px #172c2b20; }
+.report-preview-body h4 { margin: 0; font: 600 clamp(1.15rem,2.4vw,2rem)/1.1 var(--sans); }
+.report-preview-body ol { padding-left: 1.1rem; color: var(--product-muted); }
+.report-preview-body a { color: var(--product-accent); }
+@media (max-width: 550px) { .report-preview-body { grid-template-columns: minmax(0,1fr); } .report-preview-body img { max-width: 210px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .is-entering .mini-trend-line { animation: trace-in .85s ease-out both; }
+  @keyframes trace-in { from { stroke-dashoffset: 320; } }
+}
 </style>
 </head>
 <body class="product-structure">
@@ -622,15 +677,36 @@ h1 em { color: var(--product-accent); font-style: normal; }
               <p class="marker-note">Dashed lines mark changes in the record. The readings and events are fictional.</p>
             </figure>
           </div>
-          <div class="focus-detail-row">
-              <article class="focus-detail">
-                <h4>Review all your data.</h4>
-                <p>Browse your lab results and wearable readings in one place. Pick a marker to see how it changed over time.</p>
-              </article>
-              <article class="focus-detail" id="model">
-                <h4>Explore by body system.</h4>
-                <p>See which measurements are linked to the heart, brain, kidneys and other systems.</p>
-              </article>
+          <div class="focus-detail-row explore-previews">
+            <article class="focus-detail">
+              <h4>Medication timeline</h4>
+              <p>See when medications started, changed, or stopped.</p>
+              <figure class="medication-preview">
+                <figcaption>Medication history <small>Illustrative record</small></figcaption>
+                <div class="medication-months" aria-hidden="true"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+                <ul aria-label="Medication history from July through December">
+                  <li><strong>Lipid-lowering medication</strong><span class="medication-track" aria-hidden="true"><i style="--start:16.67%;--end:100%"></i></span><small>Started Aug · Ongoing in Dec</small></li>
+                  <li><strong>Seasonal allergy medication</strong><span class="medication-track" aria-hidden="true"><i style="--start:0%;--end:50%"></i></span><small>Jul–Sep · Stopped</small></li>
+                </ul>
+              </figure>
+            </article>
+            <article class="focus-detail" id="model">
+              <h4>Explore by body system.</h4>
+              <p>Choose an organ to see it in the context of the full body.</p>
+              <div class="product-anatomy">
+                <div class="organ-dropdown">
+                  <button class="organ-trigger" id="organ-trigger" type="button" aria-label="Choose an organ: Full body" aria-expanded="false" aria-controls="organ-options">Full body</button>
+                  <div class="organ-options" id="organ-options" role="group" aria-label="Choose an organ" hidden></div>
+                </div>
+                <div class="model-stage" id="organ-stage">
+                  <img class="model-placeholder" src="examples-studio/twin-neutral.png" alt="" loading="lazy">
+                  <p class="model-status" role="status">Loading reference anatomy…</p>
+                  <button class="model-spin" type="button" hidden>Pause rotation</button>
+                </div>
+                <a class="model-credit" href="https://jasper-n1.github.io/n1website-pages/heartbeat/models/ATTRIBUTION.md">BodyParts3D, © DBCLS · CC BY 4.0</a>
+                <a href="examples.html#model">Explore the model with Jasper’s readings</a>
+              </div>
+            </article>
           </div>
           <div class="focus-detail-row">
               <article class="focus-detail" id="genetic-analysis">
@@ -685,51 +761,17 @@ h1 em { color: var(--product-accent); font-style: normal; }
             <article class="focus-detail">
               <h4>Follow the answer back to the record.</h4>
               <p>Open a cited source to see the original result and when it was collected.</p>
+              <div class="focus-detail-visual">
+                <img class="chat-support-screen" src="product-previews/app-source-readings.webp" width="1088" height="570" loading="lazy" decoding="async" alt="The actual n1.care reading table with collection dates, results, and a source document icon beside each reading.">
+              </div>
             </article>
             <article class="focus-detail" id="notes">
               <h4>Keep track of what you notice.</h4>
               <p>Save symptoms, routines, and questions in Notes so you can refer back to them the next time you review your health.</p>
+              <div class="focus-detail-visual">
+                <img class="chat-support-screen" src="product-previews/app-notes-panel.webp" width="1088" height="570" loading="lazy" decoding="async" alt="The actual n1.care Notes screen showing dated notes in the demo workspace.">
+              </div>
             </article>
-          </div>
-        </section>
-        <section class="feature" id="wearable-trends" aria-labelledby="wearable-trends-title">
-          <div class="feature-copy">
-            <h3 id="wearable-trends-title">Compare wearable readings over time.</h3>
-            <p>Review longer-term changes in fitness, resting heart rate, and recovery.</p>
-          </div>
-          <div class="focus-detail-row">
-              <article class="focus-detail">
-                <div class="health-readings">
-                  <header><h4>Fitness over six months</h4><span>Simulated Apple Health readings · Jun–Nov</span></header>
-                  <div class="health-pulse">
-                    <div>
-                      <span>Cardio fitness · Estimated VO₂ max</span>
-                      <strong>45.3 <small>mL/kg/min</small></strong>
-                      <span class="health-trend-gain">↑ 6.7 mL/kg/min since June · +17%</span>
-                    </div>
-                    <svg class="health-pulse-chart" viewBox="0 0 340 133" role="img" aria-label="Simulated monthly estimated VO₂ max from June through November: 38.6, 39.8, 41.4, 41.1, 43.7 and 45.3 millilitres per kilogram per minute.">
-                      <path class="health-grid-lines" d="M28 14H328 M28 42H328 M28 70H328 M28 98H328"/>
-                      <g class="health-axis" aria-hidden="true">
-                        <text x="0" y="18">48</text><text x="0" y="46">44</text><text x="0" y="74">40</text><text x="0" y="102">36</text>
-                        <g text-anchor="middle"><text x="34" y="122">Jun</text><text x="91" y="122">Jul</text><text x="149" y="122">Aug</text><text x="207" y="122">Sep</text><text x="265" y="122">Oct</text><text x="322" y="122">Nov</text></g>
-                      </g>
-                      <path class="health-trend-line" d="M34 79.8 L91 71.4 L149 60.2 L207 62.3 L265 44.1 L322 32.9"/>
-                      <g class="health-trend-points">
-                        <circle cx="34" cy="79.8" r="3"/><circle cx="91" cy="71.4" r="3"/><circle cx="149" cy="60.2" r="3"/>
-                        <circle cx="207" cy="62.3" r="3"/><circle cx="265" cy="44.1" r="3"/><circle cx="322" cy="32.9" r="4"/>
-                      </g>
-                    </svg>
-                  </div>
-                  <dl class="health-summary-values">
-                    <div><dt>Resting heart rate</dt><dd>56 <small>bpm</small><span>Down from 63 bpm in June</span></dd></div>
-                    <div><dt>1-minute heart rate recovery</dt><dd>32 <small>bpm</small><span>Up from 22 bpm in June</span></dd></div>
-                  </dl>
-                </div>
-              </article>
-              <article class="focus-detail" id="wearable-analysis">
-                <h4>See how your readings change.</h4>
-                <p>Look at sleep, recovery and activity patterns in this simulated example.</p>
-              </article>
           </div>
         </section>
         </section>
@@ -740,26 +782,33 @@ h1 em { color: var(--product-accent); font-style: normal; }
             <p>Bring together findings, trends, and source records in a report you can use to prepare for a follow-up.</p>
           </div>
           <div class="feature-stage">
-            <figure class="product-window">
-              <figcaption class="window-bar">Reports · Live app demo</figcaption>
-              <img src="product-previews/app-reports.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Reports library in the live read-only demo.">
+            <figure class="product-window report-preview">
+              <figcaption class="window-bar">Health assessment · Sample report</figcaption>
+              <div class="report-preview-body">
+                <img src="product-previews/health-report-cover.webp" width="595" height="842" loading="lazy" decoding="async" alt="Cover of the published Digital Twin Care health assessment example.">
+                <div><h4>One report, from overview to evidence</h4>
+                  <ol><li>Health overview and key findings</li><li>Marker trends and lab comparisons</li><li>Questions and findings for follow-up</li></ol>
+                  <a href="Digital%20Twin%20Care%20Health%20Assessment%20-%202026%20-%20Updated.pdf">Open the sample report</a></div>
+              </div>
             </figure>
           </div>
           <div class="focus-detail-row">
               <article class="focus-detail" id="follow-up">
                 <h4>Start with the findings.</h4>
                 <p>See what the assessment flagged and prepare questions for a follow-up visit.</p>
-                <div class="focus-detail-visual"><div class="focus-widget" data-focus-widget><div class="focus-choices" role="group" aria-label="Example assessment findings"><button type="button" aria-pressed="true" data-focus-choice="0">Cholesterol</button><button type="button" aria-pressed="false" data-focus-choice="1">Blood pressure</button></div><div aria-live="polite"><div class="focus-result" data-focus-result="0"><strong>Review the LDL trend</strong><small>Example assessment · Three lab draws</small></div><div class="focus-result" data-focus-result="1" hidden><strong>Check the home readings</strong><small>Example assessment · Limited measurement series</small></div></div></div></div>
+                <div class="focus-detail-visual"><img class="mini-photo" src="report-art/05-ldl-and-arteries.webp" loading="lazy" decoding="async" alt="Illustration of LDL particles and an artery from the health assessment."><div class="focus-widget" data-focus-widget><div class="focus-choices" role="group" aria-label="Example assessment findings"><button type="button" aria-pressed="true" data-focus-choice="0">Cholesterol</button><button type="button" aria-pressed="false" data-focus-choice="1">Blood pressure</button></div><div aria-live="polite"><div class="focus-result" data-focus-result="0"><strong>Review the LDL trend</strong><small>Example assessment · Three lab draws</small></div><div class="focus-result" data-focus-result="1" hidden><strong>Check the home readings</strong><small>Example assessment · Limited measurement series</small></div></div></div></div>
               </article>
               <article class="focus-detail" id="marker-progress">
                 <h4>Track progress on specific markers.</h4>
                 <p>Choose a marker and compare readings across visits to see what changed.</p>
+                <div class="focus-detail-visual"><figure class="mini-preview"><figcaption>LDL cholesterol <small>Example · mmol/L</small></figcaption><svg class="mini-trend" viewBox="0 0 286 90" role="img" aria-label="LDL example readings: 3.34, 3.61, then 2.98 millimoles per litre."><path class="mini-guide" d="M10 74H276"/><path class="mini-trend-line" d="M18 42L146 20L268 71"/><g class="mini-dot"><circle cx="18" cy="42" r="4"/><circle cx="146" cy="20" r="4"/><circle cx="268" cy="71" r="4"/></g></svg><div class="mini-axis"><span>3.34</span><span>3.61</span><span>2.98</span></div></figure></div>
               </article>
           </div>
           <div class="focus-detail-row">
               <article class="focus-detail" id="exercise-progress">
                 <h4>Track exercise progress.</h4>
                 <p>Review logged workouts across sessions, including exercises, sets, reps, and weights.</p>
+                <div class="focus-detail-visual"><figure class="mini-preview workout-preview"><figcaption>Dumbbell press <small>Illustrative top set</small></figcaption><div class="workout-bars"><div><strong>7.5 kg</strong><i style="--level:54%"></i><small>Week 1</small></div><div><strong>10 kg</strong><i style="--level:72%"></i><small>Week 2</small></div><div><strong>12.5 kg</strong><i style="--level:90%"></i><small>Week 3</small></div></div></figure></div>
               </article>
           </div>
         </section>
@@ -797,6 +846,7 @@ h1 em { color: var(--product-accent); font-style: normal; }
             <article class="focus-detail">
               <h4>From scan folder to study.</h4>
               <p>Upload a scan folder or imaging disc in Records and process it. Open the resulting study to see its date, modality, series, image count, and available findings.</p>
+              <div class="focus-detail-visual"><div class="mini-preview mini-steps" aria-label="Scan processing steps"><span>Scan folder</span><span aria-hidden="true">→</span><span>Process</span><span aria-hidden="true">→</span><span>Study</span></div></div>
             </article>
             <article class="focus-detail">
               <h4>Explore the images and the read together.</h4>
@@ -829,21 +879,24 @@ h1 em { color: var(--product-accent); font-style: normal; }
               <article class="focus-detail" id="slide-decks">
                 <h4>Create slide decks in Chat.</h4>
                 <p>Ask Chat to turn your findings into a presentation you can walk through.</p>
+                <div class="focus-detail-visual"><figure class="mini-preview slide-preview"><figcaption>Health review <small>Illustrative deck</small></figcaption><div><span>Overview</span><span>What changed</span><span>Questions for follow-up</span></div></figure></div>
               </article>
               <article class="focus-detail" id="sharing">
                 <h4>Share a report with anyone you choose.</h4>
                 <p>Take a PDF to an appointment or create a share link with an expiry date and optional password.</p>
-                <div class="focus-detail-visual"><div class="focus-widget" data-focus-widget><div class="focus-choices" role="group" aria-label="Ways to share a report"><button type="button" aria-pressed="true" data-focus-choice="0">PDF</button><button type="button" aria-pressed="false" data-focus-choice="1">Share link</button></div><div aria-live="polite"><div class="focus-result" data-focus-result="0"><strong>Download a copy</strong><small>Bring it to an appointment or keep it for your records</small></div><div class="focus-result" data-focus-result="1" hidden><strong>Set link access</strong><small>Choose an expiry or revoke access later</small></div></div></div></div>
+                <div class="focus-detail-visual"><div class="mini-preview mini-file"><span aria-hidden="true">↗</span><div><strong>Health assessment</strong><small>Example shared report</small></div></div><div class="focus-widget" data-focus-widget><div class="focus-choices" role="group" aria-label="Ways to share a report"><button type="button" aria-pressed="true" data-focus-choice="0">PDF</button><button type="button" aria-pressed="false" data-focus-choice="1">Share link</button></div><div aria-live="polite"><div class="focus-result" data-focus-result="0"><strong>Download a copy</strong><small>Bring it to an appointment or keep it for your records</small></div><div class="focus-result" data-focus-result="1" hidden><strong>Set link access</strong><small>Choose an expiry or revoke access later</small></div></div></div></div>
               </article>
           </div>
           <div class="focus-detail-row">
               <article class="focus-detail" id="document-export">
                 <h4>Export reports as DOCX or PDF.</h4>
                 <p>Download an editable Word document or a PDF ready to share.</p>
+                <div class="focus-detail-visual"><div class="mini-export" aria-label="Available document formats"><div class="mini-preview mini-file"><span>DOCX</span><small>Editable document</small></div><div class="mini-preview mini-file"><span>PDF</span><small>Ready to share</small></div></div></div>
               </article>
               <article class="focus-detail" id="data-export">
                 <h4>Export all your data in one go.</h4>
                 <p>Your data is yours. Download a full copy in a single export.</p>
+                <div class="focus-detail-visual"><figure class="mini-preview"><figcaption>Full data export <small>Example contents</small></figcaption><ul class="mini-export-list"><li>Source records</li><li>Structured readings</li><li>Personal logs</li></ul></figure></div>
               </article>
           </div>
         </section>
@@ -921,13 +974,7 @@ h1 em { color: var(--product-accent); font-style: normal; }
   for (const view of views) {
     view.addEventListener("click", () => showWorkspaceView(view.getAttribute("aria-controls") === dashboard.id));
   }
-  document.querySelector("[data-open-workspace-dashboard]")?.addEventListener("click", event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    showWorkspaceView(true);
-    location.hash = "sample-workspace";
-    views.find(view => view.getAttribute("aria-controls") === dashboard.id).focus({ preventScroll: true });
-  });
+
   control.addEventListener("click", () => {
     if (video.paused) play();
     else video.pause();
@@ -1017,6 +1064,30 @@ for (const widget of document.querySelectorAll("[data-focus-widget]")) {
     });
   }
 }
+</script>
+<script type="module">
+const anatomy = document.querySelector(".product-anatomy");
+function loadAnatomy() {
+  import("./examples-studio/organ-explorer.js")
+    .then(({ mountOrganExplorer }) => mountOrganExplorer({
+      visualOnly: true,
+      H(tag, attributes = {}, text = "") {
+        const element = document.createElement(tag);
+        for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+        element.textContent = text;
+        return element;
+      }
+    }))
+    .catch(() => { anatomy.querySelector(".model-status").textContent = "The anatomy viewer could not load."; });
+}
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    loadAnatomy();
+  }, { rootMargin: "300px" });
+  observer.observe(anatomy);
+} else loadAnatomy();
 </script>
 </body>
 </html>
