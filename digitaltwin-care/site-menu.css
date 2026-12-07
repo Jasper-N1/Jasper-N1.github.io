@@ -32,15 +32,3 @@
     .bar { padding-inline: 12px !important; gap: 4px; }
     .bar .sign { padding-inline: 11px !important; gap: 5px; font-size: 13px !important; }
   }
-
-  .primary-examples { position: relative; }
-  .primary-examples-trigger { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; font: 500 15px var(--sans); cursor: pointer; }
-  .primary-examples-trigger svg { width: 14px; height: 14px; fill: none; stroke: var(--blue, #006e9c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .primary-examples-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
-  .primary-examples-trigger:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-  .primary-example-options { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: max-content; min-width: 190px; padding: 4px; border: 1px solid #c9cbc1; border-radius: 8px; background: #faf7ee; box-shadow: 0 8px 22px #1c1b1726; }
-  .primary-links .primary-example-options a { min-height: 40px; padding: 6px 10px; border-radius: 5px; white-space: nowrap; }
-  .primary-links .primary-example-options a:is(:hover,:focus-visible) { background: #e4eeeb; color: #005d7d; text-decoration: none; }
-  @media (max-width: 800px) {
-    .primary-example-options { position: static; transform: none; min-width: 0; border: 0; box-shadow: none; }
-  }
