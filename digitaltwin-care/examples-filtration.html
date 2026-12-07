@@ -123,7 +123,12 @@ motion-study::part(anatomy-marker-active){background:#006e9c;box-shadow:0 0 0 5p
   .story-controls{gap:8px}
   .story-date{min-width:0;max-width:9ch;font-size:14px;white-space:normal}
   motion-study::part(canvas),motion-study::part(hotspots){top:43%}
-  .story-controls .timeline-draw{font-size:9px}
+  .story-controls .timeline-draw{font-size:0}
+  .story-controls .timeline-draw::after{content:attr(data-short-date);display:block;font-size:9px}
+  .story-controls .timeline-draw:last-of-type::after{transform:translateX(8px)}
+  .analysis-table table{min-width:0;table-layout:fixed;font-size:12px}
+  .analysis-table th,.analysis-table td{padding:7px 4px;overflow-wrap:anywhere}
+  .analysis-table th:first-child{width:38%}
 }
 .activity-feed{box-sizing:border-box;position:absolute;top:clamp(8px,2vw,22px);right:clamp(8px,2vw,22px);z-index:3;width:min(440px,calc(100% - 16px));padding:13px;border:1px solid #d8d5c6;border-radius:9px;background:#fbf9eff7;box-shadow:0 4px 20px #1c1b1733;color:var(--ink)}
 .activity-feed h2{font:600 23px/1 Newsreader,serif;margin:0 0 8px;padding:0 5px;color:var(--ink)}
@@ -263,9 +268,9 @@ html:not(.embedded) .findings-grid li{border-color:var(--dark-line)}
         <div class="timeline-track">
       <div class="timeline-line"></div><div class="timeline-progress"></div>
       <input class="timeline-scrubber" type="range" min="0" max="1000" step="1" value="0" aria-label="Scrub lab timeline" aria-valuetext="22 May 2025" disabled>
-      <button class="timeline-draw" type="button" data-draw="0" aria-current="step">22 May 2025</button>
-      <button class="timeline-draw" type="button" data-draw="1">11 May 2026</button>
-      <button class="timeline-draw" type="button" data-draw="2">18 Nov 2026</button>
+      <button class="timeline-draw" type="button" data-draw="0" data-short-date="May ’25" aria-current="step">22 May 2025</button>
+      <button class="timeline-draw" type="button" data-draw="1" data-short-date="May ’26">11 May 2026</button>
+      <button class="timeline-draw" type="button" data-draw="2" data-short-date="Nov ’26">18 Nov 2026</button>
       <span class="creatine-band" data-start="2026-08-31" data-end="2026-10-10" aria-hidden="true"></span>
       <span class="creatine-band" data-start="2026-10-17" data-end="2026-11-18" aria-hidden="true"></span>
     </div>
