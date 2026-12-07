@@ -1006,60 +1006,21 @@
     #plat .prow { gap: 26px !important; }
   }
   #s5.story-section { --story-edge: var(--showcase-edge); --story-gap: clamp(20px, 3vw, 66px);
-    --story-focus: clamp(32px, 23vw, 455px); --story-width: clamp(360px, 28.5vw, 620px);
-    padding-inline: 0 !important; background: #edece2; scroll-margin-top: calc(var(--bar) + 12px); }
-  .story-heading, .story-navigation { margin-inline: var(--story-edge); }
-  .story-heading { max-width: 42rem; margin-inline-start: var(--story-focus); margin-bottom: var(--section-heading-gap); }
+    padding-inline: var(--story-edge) !important; background: #edece2; scroll-margin-top: calc(var(--bar) + 12px); }
+  .story-heading { max-width: 42rem; margin-bottom: var(--section-heading-gap); }
   .story-heading .kick { margin: 0 0 10px; }
-  .story-note { margin: 12px 0 0; color: #59594e; font: 400 14px/1.4 var(--sans); }
-  .story-reel { display: flex; overflow-x: auto; scroll-snap-type: x proximity;
-    scroll-padding-inline-start: var(--story-focus); scrollbar-width: none; gap: var(--story-gap);
-    padding: 0 max(20px, calc(100% - var(--story-focus) - var(--story-width))) 4px var(--story-focus); }
-  .story-reel::-webkit-scrollbar { display: none; }
-  .story-reel:focus-visible { outline: 2px solid var(--blue-text); outline-offset: -2px; }
-  .story { flex: 0 0 var(--story-width); margin: 0; min-width: 0; scroll-snap-align: start; }
-  .story-photo { display: block; width: 100%; aspect-ratio: 1.62; object-fit: cover; border-radius: 5px; background: #e1dfd4;
-    opacity: .46; transition: opacity .45s ease; }
-  .story.is-current .story-photo { opacity: 1; }
-  .story:not(.is-current) figcaption { opacity: .77; }
+  .story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--story-gap); }
+  @media (max-width: 800px) { .story-grid { grid-template-columns: 1fr; gap: 32px; } }
+  .story { margin: 0; min-width: 0; }
+  .story-photo { display: block; width: 100%; aspect-ratio: 1.62; object-fit: cover; border-radius: 5px; background: #e1dfd4; }
   .story figcaption { padding: 17px 0 0; }
   .story-topic { margin: 0; color: var(--blue-text); font: 500 11px/1.35 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
-  .story-nameplate { display: grid; place-items: center; background: #e7e2d6; color: #6d6255; }
-  .story-nameplate span { font: 400 clamp(52px, 8vw, 116px)/1 var(--serif); }
   .story-source { display: inline-block; color: var(--action, #006e9c); margin-top: 8px; font-size: 13px; text-underline-offset: 3px; }
   .story-source-context { margin: 7px 0 0; font-size: 12px; }
   .story-profile .story-photo { object-position: center 25%; }
   .story-profile h3 { margin: 0; color: var(--ink); font: 400 clamp(23px, 1.9vw, 32px)/1.2 var(--serif); }
   .story-profile .story-example { margin: 8px 0 0; max-width: 52ch; color: var(--ink); font: 400 clamp(15px, 1.15vw, 18px)/1.45 var(--sans); }
   .story blockquote { margin: 10px 0 16px; color: var(--ink); font: 400 clamp(19px, 1.65vw, 29px)/1.24 var(--serif); }
-  .story-caption { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 6px 18px;
-    justify-content: space-between; padding: 12px 0 0; border-top: 1px solid #d3d2c7; }
-  .story-caption p { margin:0; font: 400 12px/1.45 var(--sans); }
-  .story-caption span, .story-caption strong { display: block; }
-  .story-person span, .story-metric span { color: #59594e; }
-  .story-metric { text-align: end; }
-  .story-metric strong { font: 500 14px var(--mono); color: var(--blue-text); }
-  .story-navigation { display: flex; gap: 10px; align-items: center; margin: 24px var(--story-edge) 0 var(--story-focus); }
-  .story-progress { display: flex; gap: 5px; width: min(30vw, 520px); }
-  .story-navigation button { min-width: 44px; height: 44px; padding: 0 10px; border: 1px solid #b3b4a8; border-radius: 22px;
-    color: var(--ink); background: transparent; font: 500 14px var(--sans); cursor: pointer; }
-  .story-navigation button:hover { background: #fffdf2; }
-  .story-navigation button:focus-visible { outline: 2px solid var(--blue-text); outline-offset: 2px; }
-  .story-navigation .story-segment { flex: 1; position: relative; min-width: 0; padding: 0; border: 0; background: none; }
-  .story-segment::before, .story-segment::after { content: ""; display: block; position: absolute; left: 0; top: 21px; height: 3px; border-radius: 2px; }
-  .story-segment::before { width: 100%; background: #c6c8bd; }
-  .story-segment::after { width: var(--story-played, 0%); background: #006d91; }
-  .story-segment[aria-current="true"] { flex-grow: 2.1; }
-  .story-segment[aria-current="true"]::before { background: #91acaa; }
-  .story-count { color: #59594e; font: 500 12px var(--mono); white-space: nowrap; }
-  .story-navigation .story-prev, .story-navigation .story-next { font-size: 18px; }
-  @media (max-width: 800px) {
-    #s5.story-section { --story-focus: 20px; --story-width: min(81vw, 550px); --story-gap: 14px; }
-    .story-navigation { flex-wrap: wrap; }
-    .story-progress { flex: 1 1 100%; width: auto; }
-  }
-  @media (prefers-reduced-motion: reduce) { .story-photo { transition: none; } }
-
   .twin-bento { display: block; height: auto; min-height: 0; cursor: auto; position: relative; z-index: 3; padding: var(--marketing-space) var(--showcase-edge);
     background: var(--bg); scroll-margin-top: calc(var(--bar) + 12px); }
   .twin-bento-title { max-width: 1500px; margin: 0 auto var(--section-heading-gap);
@@ -1298,8 +1259,8 @@
     <p class="kick">In practice</p>
     <h2 id="s5h">What people learn from their twin</h2>
   </header>
-  <div class="story-reel" id="story-reel" role="region" aria-label="Health stories" tabindex="0">
-      <figure class="story story-profile is-current">
+  <div class="story-grid">
+      <figure class="story story-profile">
         <img class="story-photo" src="twin-hero-portrait-extended.webp" alt="Jasper Middendorp" loading="lazy" decoding="async">
         <figcaption>
           <p class="story-topic">Weight &amp; health optimisation</p>
@@ -1326,21 +1287,6 @@
           <a class="story-source" href="https://www.technologynetworks.com/drug-discovery/blog/the-future-of-ocd-treatments-with-dr-nick-sireau-407859">Read the interview ↗</a>
         </figcaption>
       </figure>
-      <figure class="story story-profile">
-        <div class="story-photo story-nameplate" aria-hidden="true"><span>S</span></div>
-        <figcaption>
-          <p class="story-topic">Living with chronic issues · Draft story</p>
-          <h3>Serge</h3>
-          <p class="story-example">For ongoing care, the useful view is a timeline of symptoms, medication changes, and tests. A dated view can help someone review what changed after a medication adjustment and bring specific questions to the next appointment.</p>
-        </figcaption>
-      </figure>
-  </div>
-  <div class="story-navigation" aria-label="Testimonial navigation">
-    <div class="story-progress" role="group" aria-label="Choose a story"></div>
-    <span class="story-count">1 / 4</span>
-    <button type="button" class="story-pause" aria-label="Pause story autoplay" aria-pressed="false">Pause</button>
-    <button type="button" class="story-prev" aria-label="Previous story" aria-controls="story-reel">←</button>
-    <button type="button" class="story-next" aria-label="Next story" aria-controls="story-reel">→</button>
   </div>
 </section>
 <section class="s6 twin-signup" id="s6" aria-labelledby="s6h">
@@ -2872,140 +2818,6 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.querySelectorAll("#body-video, #body-video-light").forEach(v => { if (!v.src || v.hidden) return; if (v.readyState === 0 && v.networkState !== 2) { v.preload = "auto"; v.load(); } if (v.paused) v.play().catch(() => {}); }); }, 900); })();
 </script>
 
-<script>
-(() => {
-  const reel = document.getElementById("story-reel");
-  const stories = [...reel.querySelectorAll(".story")];
-  const nav = document.querySelector(".story-navigation");
-  const prev = nav.querySelector(".story-prev"), next = nav.querySelector(".story-next");
-  const pause = nav.querySelector(".story-pause"), count = nav.querySelector(".story-count");
-  const progress = nav.querySelector(".story-progress");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const duration = 5800, buffer = 2;
-  function copy(story) {
-    const clone = story.cloneNode(true);
-    clone.classList.remove("is-current");
-    clone.setAttribute("aria-hidden", "true");
-    clone.inert = true;
-    return clone;
-  }
-  reel.prepend(...stories.slice(-buffer).map(copy));
-  reel.append(...stories.slice(0, buffer).map(copy));
-  const track = [...reel.querySelectorAll(".story")];
-  const dots = stories.map((_, index) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "story-segment";
-    button.setAttribute("aria-label", "Go to story " + (index + 1));
-    button.addEventListener("click", () => go(index + buffer));
-    progress.append(button);
-    return button;
-  });
-  let places = [], active = buffer, pending = null, settleTimer = 0;
-  let visible = false, hovered = false, focused = false, paused = false, gesturing = false;
-  let elapsed = 0, lastTime = 0, raf = 0, gestureTimer = 0;
-  const logical = index => (index - buffer + stories.length) % stories.length;
-  function mark(index) {
-    if (index !== active) elapsed = 0;
-    active = index;
-    const story = logical(index);
-    track.forEach((el, i) => el.classList.toggle("is-current", i === index));
-    dots.forEach((dot, i) => {
-      if (i === story) dot.setAttribute("aria-current", "true");
-      else { dot.removeAttribute("aria-current"); dot.style.removeProperty("--story-played"); }
-    });
-    count.textContent = (story + 1) + " / " + stories.length;
-    dots[story].style.setProperty("--story-played", elapsed / duration * 100 + "%");
-    track[index].querySelector("img").loading = "eager";
-    if (track[index + 1]) track[index + 1].querySelector("img").loading = "eager";
-  }
-  function place() {
-    const focus = parseFloat(getComputedStyle(reel).paddingLeft);
-    const origin = reel.getBoundingClientRect().left;
-    places = track.map(slide => slide.getBoundingClientRect().left - origin + reel.scrollLeft - focus);
-    active = logical(active) + buffer;
-    pending = null;
-    reel.scrollTo({ left: places[active], behavior: "instant" });
-    mark(active);
-  }
-  function go(index) {
-    if (index < 0 || index >= track.length) return;
-    pending = index;
-    elapsed = 0;
-    mark(index);
-    reel.scrollTo({ left: places[index], behavior: reduced.matches ? "instant" : "smooth" });
-    queueSettle();
-  }
-  function settle() {
-    const nearest = places.reduce((best, pos, i) =>
-      Math.abs(pos - reel.scrollLeft) < Math.abs(places[best] - reel.scrollLeft) ? i : best, 0);
-    const actual = logical(nearest) + buffer;
-    if (nearest !== actual) reel.scrollTo({ left: places[actual], behavior: "instant" });
-    pending = null;
-    mark(actual);
-  }
-  function queueSettle() {
-    clearTimeout(settleTimer);
-    settleTimer = setTimeout(settle, 140);
-  }
-  function tick(now) {
-    raf = 0;
-    if (!visible || paused || hovered || focused || gesturing || reduced.matches || document.hidden) { lastTime = 0; return; }
-    if (lastTime && pending === null) elapsed += Math.min(100, now - lastTime);
-    lastTime = now;
-    if (elapsed >= duration) go(active + 1);
-    else dots[logical(active)].style.setProperty("--story-played", elapsed / duration * 100 + "%");
-    raf = requestAnimationFrame(tick);
-  }
-  function refreshPlayback() {
-    lastTime = 0;
-    if (raf) cancelAnimationFrame(raf);
-    raf = 0;
-    pause.hidden = reduced.matches;
-    if (visible && !paused && !hovered && !focused && !gesturing && !reduced.matches && !document.hidden) raf = requestAnimationFrame(tick);
-  }
-  const step = direction => go((pending ?? active) + direction);
-  prev.addEventListener("click", () => step(-1));
-  next.addEventListener("click", () => step(1));
-  pause.addEventListener("click", () => {
-    paused = !paused;
-    pause.textContent = paused ? "Play" : "Pause";
-    pause.setAttribute("aria-label", paused ? "Play story autoplay" : "Pause story autoplay");
-    pause.setAttribute("aria-pressed", String(paused));
-    refreshPlayback();
-  });
-  const section = reel.closest("section");
-  reel.addEventListener("pointermove", event => { if (!hovered && event.pointerType === "mouse") { hovered = true; refreshPlayback(); } });
-  reel.addEventListener("pointerleave", () => { if (hovered) { hovered = false; refreshPlayback(); } });
-  section.addEventListener("focusin", () => { focused = true; refreshPlayback(); });
-  section.addEventListener("focusout", event => { if (!section.contains(event.relatedTarget)) { focused = false; refreshPlayback(); } });
-  reel.addEventListener("scroll", queueSettle, { passive: true });
-  reel.addEventListener("wheel", event => {
-    if (!gesturing) { gesturing = true; refreshPlayback(); }
-    clearTimeout(gestureTimer);
-    gestureTimer = setTimeout(() => { gesturing = false; refreshPlayback(); }, 850);
-    // Keep mostly vertical trackpad gestures from being captured by the horizontal reel.
-    if (event.cancelable && !event.ctrlKey && !event.shiftKey && event.deltaMode === 0
-      && event.deltaX !== 0 && Math.abs(event.deltaY) > 2 * Math.abs(event.deltaX)) {
-      event.preventDefault();
-      window.scrollBy({ top: event.deltaY, behavior: "instant" });
-    }
-  }, { passive: false });
-  reel.addEventListener("keydown", event => {
-    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-    event.preventDefault();
-    step(event.key === "ArrowRight" ? 1 : -1);
-  });
-  document.addEventListener("visibilitychange", refreshPlayback);
-  reduced.addEventListener("change", refreshPlayback);
-  new ResizeObserver(place).observe(reel);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.intersectionRatio >= .35;
-    refreshPlayback();
-  }, { threshold: .35 }).observe(reel);
-  place();
-})();
-</script>
 
 
 <script src="site-menu.js?v=8" defer></script>
