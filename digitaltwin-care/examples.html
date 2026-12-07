@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
-<link rel="stylesheet" href="site-menu.css?v=8">
+<link rel="stylesheet" href="site-menu.css?v=9">
 <link rel="stylesheet" href="site-footer.css?v=1">
 <link rel="stylesheet" href="example-workspace.css">
 <script src="health-review.js"></script>
@@ -768,7 +768,7 @@ button.report-source{background:none;border:0;padding:0;text-decoration:underlin
 
 /* One-screen record workspace */
 body{height:100dvh;overflow:hidden}
-.examples-layout{width:100%;height:calc(100dvh - var(--bar));min-height:0;align-items:stretch;grid-template-columns:clamp(180px,17vw,248px) minmax(0,1fr);grid-template-rows:34px minmax(0,1fr)}
+.examples-layout{width:100%;height:calc(100dvh - var(--bar));min-height:0;align-items:stretch;grid-template-columns:clamp(180px,17vw,248px) minmax(0,1fr);grid-template-rows:var(--workspace-tabs-height,34px) minmax(0,1fr)}
 .examples-layout>.example-tools{grid-row:2;grid-column:1;top:0;height:100%;min-height:0;overflow:auto}
 .examples-layout>.examples-main{grid-row:2;grid-column:-2/-1;display:grid;grid-template-rows:48px minmax(0,1fr);height:100%;min-height:0;overflow:hidden}
 body:is([data-timeline-workspace],[data-anatomy-workspace],[data-summary-workspace]) .examples-main{grid-template-rows:minmax(0,1fr)}
@@ -796,7 +796,7 @@ body[data-goals-workspace] .goal-rail,body[data-stats-workspace] .stats-rail{dis
 .goal-chart .digest-value{font-size:25px}
 .goal-context{margin:0 0 14px;color:var(--ink2);font-size:14px}
 @media(max-width:760px){
- body:is([data-goals-workspace],[data-stats-workspace]) .workspace-bar{display:block;position:absolute;top:calc(var(--bar) + 39px);left:15px;min-height:0;padding:0;border:0;background:transparent}
+ body:is([data-goals-workspace],[data-stats-workspace]) .workspace-bar{display:block;position:absolute;top:calc(var(--bar) + var(--workspace-tabs-height,34px) + 5px);left:15px;min-height:0;padding:0;border:0;background:transparent}
  body:is([data-goals-workspace],[data-stats-workspace]) .workspace-bar>span{display:none}
  .examples-main>:is(#goals,#stats){padding-top:43px}
  #goal-evidence .digest-grid{grid-template-columns:minmax(0,1fr)}
@@ -847,7 +847,7 @@ body[data-summary-workspace] :is(.examples-layout>.example-tools,.workspace-bar)
 body[data-anatomy-workspace] .workspace-bar{display:none}
 body[data-timeline-workspace] .workspace-bar{display:none}
 @media(max-width:760px){
-  body:is([data-timeline-workspace],[data-anatomy-workspace]) .workspace-bar{display:block;position:absolute;top:calc(var(--bar) + 39px);left:15px;min-height:0;padding:0;border:0;background:transparent}
+  body:is([data-timeline-workspace],[data-anatomy-workspace]) .workspace-bar{display:block;position:absolute;top:calc(var(--bar) + var(--workspace-tabs-height,34px) + 5px);left:15px;min-height:0;padding:0;border:0;background:transparent}
   body:is([data-timeline-workspace],[data-anatomy-workspace]) .workspace-bar>span{display:none}
 }
 .examples-main>.workspace-bar{top:0}
@@ -856,8 +856,11 @@ body:is([data-timeline-workspace],[data-anatomy-workspace],[data-summary-workspa
 .examples-main>section:not([data-workspace-active]){display:none!important}
 body>.page-note,body>.endcta,body>footer{display:none}
 @media(max-width:760px){
+ body{--workspace-tabs-height:44px}
+ .workspace-view-tabs{justify-content:safe center;overflow-x:auto;font-size:12px}
+ .workspace-view-tabs a{flex:none;padding-inline:5px}
  .examples-layout,.examples-layout:has(.example-tools[hidden]){display:grid;grid-template-columns:minmax(0,1fr)}
- .examples-layout>.example-tools{position:absolute;top:calc(var(--bar) + 34px);left:0;width:min(86vw,310px);height:calc(100dvh - var(--bar) - 34px);z-index:20;box-shadow:0 6px 20px #1c1b1730}
+ .examples-layout>.example-tools{position:absolute;top:calc(var(--bar) + var(--workspace-tabs-height));left:0;width:min(86vw,310px);height:calc(100dvh - var(--bar) - var(--workspace-tabs-height));z-index:20;box-shadow:0 6px 20px #1c1b1730}
 }
 </style>
 <link rel="stylesheet" href="examples-studio/heartbeat-timeline.css">

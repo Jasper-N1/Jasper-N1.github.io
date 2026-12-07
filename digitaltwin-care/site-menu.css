@@ -24,7 +24,7 @@
     .bar { gap: 8px; padding-inline: 20px; }
     .primary-menu-toggle { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; margin-left: auto;
       padding: 0 6px; border: 0; color: inherit; background: transparent; font: 600 13px var(--sans); cursor: pointer; }
-    .primary-links { display: none; top: calc(100% - 1px); left: auto; right: 20px; transform: none; min-width: 160px;
+    .primary-links { display: none; top: calc(100% - 1px); left: auto; right: 20px; transform: none; min-width: 160px; max-height: calc(100dvh - var(--bar) - 12px); overflow-y: auto; overscroll-behavior: contain;
       padding: 4px 12px; border: 1px solid #c9cbc1; border-radius: 6px; color: var(--ink); background: #faf7ee; box-shadow: 0 8px 28px #172b311c; }
     .primary-menu-toggle[aria-expanded="true"] + .primary-links { display: block; }
   }
