@@ -926,11 +926,10 @@
   /* headline sits just above their heads, centred between the man (~22.7%) and his twin (~63%) */
   .fs { padding-top: calc(var(--bar) + 2vh) !important; }
   .fs-title { top: 3% !important; left: 50% !important; right: auto !important; width: max-content; max-width: 92vw; padding: 0 !important; transform: translateX(-50%); }
+  .fs-portrait { position: relative; }
   @media (max-width: 800px) {
-    .fs-pin { --hero-title-space: clamp(54px, 10vw, 70px); padding-top: var(--hero-title-space); }
-    .fs-title { left: 50% !important; top: 2% !important; white-space: normal; width: 90vw; }
-    .fs-pin .fs-slot { top: calc(9.9% + var(--hero-title-space) * .901) !important;
-      height: calc(83.9% - var(--hero-title-space) * .839) !important; }
+    .fs-title { position: relative; inset: auto !important; transform: none;
+      width: 90vw; margin: 0 auto 14px; white-space: normal; }
   }
 
   /* "your health" travels from the header into the blue */
@@ -1145,9 +1144,11 @@
 
 <section class="fs" id="fs" aria-labelledby="fsh">
   <div class="fs-pin">
-    <img class="fs-bg" src="twin-scene-wide.webp" width="3200" height="2600" alt="A smiling man in a black T-shirt with his arms crossed, standing beside his glowing digital twin." decoding="async">
     <h1 class="fs-title" id="fsh">The <em>digital model</em> of <span class="yh">your health</span>.</h1>
-    <div class="fs-slot" aria-hidden="true"></div>
+    <div class="fs-portrait">
+      <img class="fs-bg" src="twin-scene-wide.webp" width="3200" height="2600" alt="A smiling man in a black T-shirt with his arms crossed, standing beside his glowing digital twin." decoding="async">
+      <div class="fs-slot" aria-hidden="true"></div>
+    </div>
     <div class="fs-veil" aria-hidden="true"></div>
   </div>
 </section>
