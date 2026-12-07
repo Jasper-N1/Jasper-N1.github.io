@@ -4,7 +4,7 @@ document.currentScript.insertAdjacentHTML("beforebegin", `
 <footer class="foot" id="foot">
   <div class="foot-in">
     <div class="top">
-      <div><h2>Your health,<br><em>in one living model.</em></h2><a class="go" href="./#s6">Build my free twin <span aria-hidden="true">→</span></a></div>
+      <div><h2>Your health,<br><em>in one living model.</em></h2><a class="go" href="https://app.n1.care">Build my free twin <span aria-hidden="true">→</span></a></div>
       <nav aria-label="Product"><h3>Product</h3><a href="./#s3">How it works</a><a href="./#fs">Your twin</a><a href="examples.html">Examples</a><a href="pricing.html">Pricing</a></nav>
       <nav aria-label="Company"><h3>Company</h3><a href="about.html">About us</a><a href="about.html#contact">Contact</a></nav>
       <nav aria-label="Resources"><h3>Resources</h3><a href="./#s7">FAQ</a><a href="https://trust.n1.care/">Trust Centre</a></nav>
