@@ -10,7 +10,7 @@ document.currentScript.insertAdjacentHTML("beforebegin", `
       <nav aria-label="Resources"><h3>Resources</h3><a href="./#s7">FAQ</a><a href="https://trust.n1.care/">Trust Centre</a></nav>
       <nav aria-label="Legal"><h3>Legal</h3><a href="privacy.html">Privacy</a><a href="https://n1.care/terms.html">Terms of use</a></nav>
     </div>
-    <div class="mark" aria-hidden="true">digitaltwin<span>.care</span></div>
-    <div class="legal"><p>Your twin helps you understand your health. It is not a medical device and does not diagnose or treat any condition. Always talk to a qualified healthcare professional about medical decisions.</p><span>© 2026 digitaltwin.care</span></div>
+    <div class="mark" aria-hidden="true">Digital <span>Twin</span></div>
+    <div class="legal"><p>Your twin helps you understand your health. It is not a medical device and does not diagnose or treat any condition. Always talk to a qualified healthcare professional about medical decisions.</p><span>© 2026 twin.com.ai</span></div>
   </div>
 </footer>`);
