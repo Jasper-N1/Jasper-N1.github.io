@@ -9,13 +9,13 @@ footer.foot .top { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat
 footer.foot h2 { max-width: 9em; margin: 0; color: #fff; font: 400 clamp(36px, 3.9vw, 64px)/1.06 "Newsreader", Georgia, serif; letter-spacing: -.03em; opacity: 1; transform: none; }
 footer.foot h2 em { color: #fff; font-style: italic; }
 footer.foot .go { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #fff; color: #005A80; font: 500 16px "DM Sans", "Helvetica Neue", Arial, sans-serif; text-decoration: none; }
-footer.foot .go:hover { background: #eaf6fc; }
+footer.foot .go:hover { background: #f0f8fc; }
 footer.foot nav { position: static; display: block; height: auto; margin: 0; padding: 0; background: none; }
 footer.foot nav h3 { margin: 8px 0 18px; color: #fff; font: 500 12px "DM Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; }
 footer.foot nav a { display: block; padding: 6px 0; font-size: 16px; text-decoration: none; opacity: .92; }
 footer.foot nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
 footer.foot .mark { margin: clamp(40px, 5vw, 70px) 0 clamp(24px, 3vw, 40px); color: #fff; font: 500 clamp(44px, 12.4vw, 232px)/.85 "DM Sans", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.05em; white-space: nowrap; }
-footer.foot .mark span { color: rgba(255,255,255,.45); }
+footer.foot .mark span { color: rgba(255,255,255,.72); }
 footer.foot .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; color: #fff; font: 400 14px/1.5 "DM Sans", "Helvetica Neue", Arial, sans-serif; }
 footer.foot .legal p { margin: 0; max-width: 46em; color: #fff; }
 @media (max-width: 1100px) { footer.foot .top { grid-template-columns: 1fr 1fr; gap: 36px 20px; } footer.foot .top > :first-child { grid-column: 1 / -1; } }

@@ -4,17 +4,20 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy · Digital Twin</title>
+<title>Privacy · Twin.com.ai</title>
 <meta name="description" content="Learn how twin.com.ai handles your health information and how to manage your privacy.">
 <meta name="theme-color" content="#F3F2E9">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23F3F2E9'/%3E%3Cg stroke='%230096D6' stroke-width='2'%3E%3Cpath d='M7 10h18M5 15h22M7 20h18M10 25h12'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
-<link rel="stylesheet" href="site-menu.css?v=9">
-<link rel="stylesheet" href="site-footer.css?v=1">
+<link rel="stylesheet" href="site-menu.css?v=10">
+<link rel="stylesheet" href="site-footer.css?v=2">
 <style>
-:root{--bg:#F3F2E9;--ink:#1C1B17;--blue:#0096D6;--action:#006e9c;--muted:#545b52;--paper:#fffcf2;--line:#1c1b1724;--space:clamp(64px,8vw,120px);--sans:"DM Sans",Arial,sans-serif;--serif:"Newsreader",Georgia,serif;--mono:"DM Mono",monospace}
+:root{--bg:#F3F2E9;--ink:#1C1B17;--blue:#0096D6;--action:#006e9c;--muted:#595d53;--paper:#f7f6f0;--line:#1c1b1724;--space:clamp(64px,8vw,120px);--sans:"DM Sans",Arial,sans-serif;--serif:"Newsreader",Georgia,serif;--mono:"DM Mono",monospace}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 .wrap{width:calc(100% - 2 * clamp(20px,3.3vw,64px));max-width:1200px;margin-inline:auto}
@@ -35,7 +38,7 @@ p{margin:12px 0 0;color:var(--muted)}
 .promises{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .promise{padding:clamp(20px,2.5vw,32px);background:var(--paper);border:1px solid var(--line);border-radius:8px}
 .promise h2{font-size:30px}
-.never{margin-top:16px;padding:clamp(20px,2.5vw,32px);border-radius:8px;background:#c8e5eb;color:#23404a}
+.never{margin-top:16px;padding:clamp(20px,2.5vw,32px);border-radius:8px;background:#dce5ea;color:#002b3d}
 .never h2{font:600 15px var(--sans);letter-spacing:0}
 .never ul{display:flex;flex-wrap:wrap;gap:8px 28px;margin:12px 0 0;padding:0;list-style:none;font-size:17px}
 .never li::before{content:"✕";margin-right:8px;color:var(--action);font-size:13px}
@@ -46,14 +49,14 @@ p{margin:12px 0 0;color:var(--muted)}
 .rows dt{font-weight:600}
 .rows dd{margin:4px 0 0;color:var(--muted)}
 .where{margin-left:8px;font:500 12px var(--mono);letter-spacing:.04em;color:var(--action)}
-.contact{margin:var(--space) 0;padding:clamp(22px,4vw,42px);border-radius:8px;background:#dceef1}
+.contact{margin:var(--space) 0;padding:clamp(22px,4vw,42px);border-radius:8px;background:#e3f1f8}
 @media(max-width:800px){.wrap{width:calc(100% - 40px)}.sect{grid-template-columns:1fr}}
 @media(max-width:650px){.promises{grid-template-columns:1fr}.never ul{flex-direction:column}}
 </style>
 </head>
 <body>
 <nav class="bar" aria-label="Main navigation">
-  <a class="logo" href="index.html"><span>Digital</span> <span class="c">Twin</span></a>
+  <a class="logo" href="index.html" aria-label="Twin.com.ai home"><img class="logo-mark" src="logo-mark.png" width="44" height="44" alt=""><span class="lw">Twin<span class="c">.com.ai</span></span></a>
   <button class="primary-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation">Menu</button>
   <ul class="primary-links" id="primary-menu">
     <li><a href="product.html">Product</a></li>
@@ -143,7 +146,7 @@ p{margin:12px 0 0;color:var(--muted)}
     </div>
   </section>
 </main>
-<script src="site-footer.js?v=3"></script>
+<script src="site-footer.js?v=4"></script>
 <script src="site-menu.js?v=8" defer></script>
 </body>
 </html>
