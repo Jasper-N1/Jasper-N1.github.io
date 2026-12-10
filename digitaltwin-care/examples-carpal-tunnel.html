@@ -3,10 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Maya’s carpal tunnel case · Digital Twin</title>
+<title>Maya’s carpal tunnel case · Twin.com.ai</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,600&amp;display=swap">
 <style>
-:root{color-scheme:dark;--bg:#09090b;--paper:#17171c;--ink:#f2f1ed;--muted:#c3c1c8;--blue:#82d8f8;--line:#34353d}
+:root{color-scheme:dark;--bg:#0c0d0e;--paper:#1d1e20;--ink:#f7f6f0;--muted:#c9c8c0;--blue:#6cc6f0;--line:#1d1e20}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",sans-serif}
 main{width:min(990px,calc(100% - 32px));margin:auto;padding:24px 0 60px}
@@ -17,27 +21,27 @@ h2{font-size:30px;margin:0 0 8px}
 h3{font-size:23px;margin:0 0 7px}
 .kicker,.label{font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.07em;text-transform:uppercase}
 .intro{max-width:65ch;margin-bottom:22px;color:var(--muted)}
-.study{position:relative;background:#090509;border-radius:9px;overflow:hidden;width:min(100%,640px,max(285px,calc((100svh - 100px) * .747)));margin-inline:auto;padding-bottom:63px}
+.study{position:relative;background:#0C0D0E;border-radius:9px;overflow:hidden;width:min(100%,640px,max(285px,calc((100svh - 100px) * .747)));margin-inline:auto;padding-bottom:63px}
 .stage-heading{position:absolute;z-index:1;inset:0 12px auto;pointer-events:none}
-.stage-heading{color:#fafaf7;inset-inline:0;padding:8px 12px 28px;background:linear-gradient(#09090bd9,#09090b8c 68%,transparent)}
-.stage-heading .kicker,.stage-heading .intro{color:#f2f2e8}
+.stage-heading{color:#f7f6f0;inset-inline:0;padding:8px 12px 28px;background:linear-gradient(#09090bd9,#09090b8c 68%,transparent)}
+.stage-heading .kicker,.stage-heading .intro{color:#f3f2e9}
 .stage-heading h1{font-size:clamp(26px,3.5vw,45px)}
 .stage-heading p{margin:3px 0}
-.hand{position:relative;overflow:hidden;width:100%;margin:0;background:#090509}
+.hand{position:relative;overflow:hidden;width:100%;margin:0;background:#0C0D0E}
 .hand .specimen{position:relative;aspect-ratio:1036/1386;transition:transform 650ms cubic-bezier(.25,.75,.25,1);transform-origin:var(--focus-x,50%) var(--focus-y,50%);transform:translate(var(--move-x,0%),var(--move-y,0%)) scale(var(--zoom,1))}
 @media(prefers-reduced-motion:reduce){.hand .specimen{transition:none}}
 .hand video{display:block;width:100%;aspect-ratio:1036/1386;object-fit:contain}
 .hand .markers{position:absolute;inset:0;pointer-events:none}
 .hand .markers span{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:13px;height:13px;border:2px solid #fff;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px #3a9ec080}
-.hand .markers span[data-kind="pressure"]{width:24px;height:15px;background:#efab6740;border:1px solid #ffc28c;box-shadow:0 0 0 3px #ffac6b48}
-.hand .markers span[data-kind="nerve"]{background:#f6d487;box-shadow:0 0 0 3px #f6d48765}
-.hand .markers span[data-kind="roof"]{background:#8adcc8}
+.hand .markers span[data-kind="pressure"]{width:24px;height:15px;background:#efab6740;border:1px solid #e1a48a;box-shadow:0 0 0 3px #ffac6b48}
+.hand .markers span[data-kind="nerve"]{background:#d9b15e;box-shadow:0 0 0 3px #f6d48765}
+.hand .markers span[data-kind="roof"]{background:#9db5c8}
 .inspector .chapter-next{margin-top:5px}
 .inspector,.visit{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:15px}
 .inspector p{margin:7px 0}
 .tabs,.playback{display:flex;flex-wrap:wrap;gap:6px}
 button{padding:5px 9px;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);font:600 13px "DM Sans",sans-serif;cursor:pointer}
-button[aria-pressed="true"],#play{background:var(--blue);border-color:var(--blue);color:#09151c}
+button[aria-pressed="true"],#play{background:var(--blue);border-color:var(--blue);color:#0c0d0e}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 #explanation{position:absolute;z-index:2;top:56%;left:12px;width:min(34%,215px);padding:9px 10px;background:#17171ceb;backdrop-filter:blur(10px)}
 #explanation h2{font-size:clamp(15px,2.1vw,23px)}

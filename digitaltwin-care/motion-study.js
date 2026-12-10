@@ -128,7 +128,7 @@ function mount(scope, study, manifest) {
     if (split < tint.width) {
       ctx.drawImage(tint, split, 0, tint.width - split, tint.height, canvas.width * divide, 0, canvas.width * (1 - divide), canvas.height);
     }
-    ctx.fillStyle = '#e8f4ef';
+    ctx.fillStyle = '#f7f6f0';
     ctx.fillRect(canvas.width * divide - 1, 0, 2, canvas.height);
   }
 
@@ -157,7 +157,7 @@ function mount(scope, study, manifest) {
     const [zoom, cx, cy] = camera;
     const scale = Math.min(width / tracking.sw, height / tracking.sh) * zoom;
     const x = width / 2 - cx * scale, y = height / 2 - cy * scale;
-    ctx.fillStyle = '#0e191b';
+    ctx.fillStyle = '#1d1e20';
     ctx.fillRect(0, 0, width, height);
     const source = video.readyState >= 2 ? video : poster;
     if (source !== poster || poster.complete && poster.naturalWidth) {
@@ -170,7 +170,7 @@ function mount(scope, study, manifest) {
         ctx.beginPath();
         ctx.rect(split, 0, width - split, height);
         ctx.clip();
-        ctx.strokeStyle = '#a8e5e7';
+        ctx.strokeStyle = '#b8e0f3';
         ctx.fillStyle = 'rgba(124, 225, 229, .18)';
         ctx.lineWidth = 2;
         for (const {anchor, radius, rotation} of outlines) {
@@ -181,7 +181,7 @@ function mount(scope, study, manifest) {
           ctx.stroke();
         }
         ctx.restore();
-        ctx.fillStyle = '#e8f4ef';
+        ctx.fillStyle = '#f7f6f0';
         ctx.fillRect(split - 1, 0, 2, height);
       }
       if (leverage) {
@@ -192,7 +192,7 @@ function mount(scope, study, manifest) {
         const [ex, ey] = point(leverage.pivot);
         const [hx, hy] = point(leverage.load);
         ctx.lineWidth = 2;
-        ctx.strokeStyle = '#b8f0ed';
+        ctx.strokeStyle = '#9db5c8';
         ctx.setLineDash([5, 5]);
         ctx.beginPath();
         ctx.moveTo(ex, ey);
@@ -200,7 +200,7 @@ function mount(scope, study, manifest) {
         ctx.lineTo(hx, hy);
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.strokeStyle = '#ffd59b';
+        ctx.strokeStyle = '#d9b15e';
         ctx.beginPath();
         leverage.pull.forEach((key, index) => {
           if (index === 0) ctx.moveTo(...point(key));

@@ -262,7 +262,7 @@ export function mountOrganExplorer({ H, byName, fd, BP, WEIGHT, openDrawer, visu
       depthWrite: false,
       depthFunc: THREE.EqualDepth,
       side: THREE.DoubleSide,
-      uniforms: {tint: {value: new THREE.Color("#35a8ec")}},
+      uniforms: {tint: {value: new THREE.Color("#0096d6")}},
       vertexShader: `
         varying vec3 viewNormal;
         void main() {

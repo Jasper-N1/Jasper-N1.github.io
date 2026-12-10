@@ -1,9 +1,9 @@
 .health-dashboard {
   --dash-ink: #1c1b17;
-  --dash-muted: #505f58;
-  --dash-blue: #006d99;
-  --dash-border: #cad8d3;
-  background: #f9faf4;
+  --dash-muted: #595d53;
+  --dash-blue: #006e9c;
+  --dash-border: #c9c8c0;
+  background: #f7f6f0;
   color: var(--dash-ink);
   border: 1px solid var(--dash-border);
   border-radius: 10px;
@@ -27,7 +27,7 @@
   cursor: pointer;
 }
 .health-dashboard .metric-group button:hover { border-color: var(--dash-blue); }
-.health-dashboard .metric-group button[aria-pressed=true] { border-color: var(--dash-blue); background: #e6f1f4; }
+.health-dashboard .metric-group button[aria-pressed=true] { border-color: var(--dash-blue); background: #e3f1f8; }
 .health-dashboard .metric-group button span { font-size: .8125rem; color: var(--dash-muted); }
 .health-dashboard .metric-group strong { font-size: clamp(1rem, 1.9vw, 1.35rem); }
 .health-dashboard .metric-group small { font-size: .75rem; font-weight: 500; color: var(--dash-muted); }
@@ -39,9 +39,9 @@
 .health-dashboard .dashboard-chart { margin-top: .8rem; }
 .health-dashboard .dashboard-chart svg { display: block; width: 100%; height: auto; max-height: 280px; }
 .health-dashboard .dashboard-axis { font: 12px "DM Mono", monospace; fill: var(--dash-muted); }
-.health-dashboard .dashboard-gridline { stroke: #dbe4df; }
-.health-dashboard .dashboard-line { fill: none; stroke: #007da7; stroke-width: 2; stroke-linejoin: round; }
-.health-dashboard .dashboard-dot { fill: #007da7; }
+.health-dashboard .dashboard-gridline { stroke: #dce5ea; }
+.health-dashboard .dashboard-line { fill: none; stroke: #006e9c; stroke-width: 2; stroke-linejoin: round; }
+.health-dashboard .dashboard-dot { fill: #006e9c; }
 .health-dashboard .dashboard-dot.selected { stroke: #fff; stroke-width: 1.4; }
 .health-dashboard .dashboard-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 14px; margin-top: .55rem; font-size: .875rem; }
 .health-dashboard .dashboard-controls label { display: grid; gap: 4px; max-width: 100%; }
